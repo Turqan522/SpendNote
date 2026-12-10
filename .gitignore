@@ -6,3 +6,13 @@ node_modules/
 spendnote-*.json
 spendnote-xercler-*.csv
 .DS_Store
+
+*.sqlite3
+*.sqlite3-*
+*.db
+spendnote-encrypted-*.json
+spendnote-telegram.csv
+spendnote-report-*.csv
+spendnote-week-*.txt
+.env.*
+!.env.example
