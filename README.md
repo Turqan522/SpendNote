@@ -14,7 +14,7 @@ Install Ollama separately and download a local model (example: `ollama pull qwen
 
 ## New in 4.0 — Autonomous Financial Intelligence prototype
 
-**AI Gələcək:** 30/60/90-day digital twin, paired baseline/purchase simulations, empirical daily-spending bootstrap (400 seeded paths when history is sufficient), negative cash-flow risk, early budget depletion date, historical counterfactual, explainable health score and seven deterministic analysis modules. These are not autonomous LLM agents, calibrated financial predictions, or a credit score. Enter starting cash and future income assumptions manually.
+**AI Gələcək:** 30/60/90-day digital twin, paired baseline/purchase simulations, empirical daily-spending bootstrap (400 seeded paths when history is sufficient), negative cash-flow risk, early budget depletion date, historical counterfactual, explainable health score and seven deterministic analysis modules. These deterministic modules are not autonomous agents, calibrated financial predictions, or a credit score. An optional local Ollama workflow runs four grouped specialist prompts and a supervisor for explanations. Enter starting cash and future income assumptions manually.
 
 **Vərdişlər:** rule-based Spending DNA, spending leak scenarios, subscription review, weekly report, XP/achievements and student/freelancer/family modes. No trained clustering model or automatic cancellation. User-entered goals remain local.
 
@@ -43,7 +43,7 @@ Use a private chat, confirm entries with /yes, export with /export, and import t
 
 ### Release status and limitations
 
-The static v4 feature code, PWA assets, and optional sync/bot source are committed. Live account hosting, actual Telegram credentials, certified open-banking provider access, background push delivery, production security review and real LLM agent orchestration are **not** configured. Open Banking is supported only by a manual normalized expense CSV workflow; no API consent flow or connection is claimed. Ollama remains an optional local explanation layer. Real OCR, browser install, notification permission, encrypted cross-device sync and bot API flows need end-to-end testing. The deterministic twin, payment scheduling, split allocation, JavaScript syntax and markup references were checked in isolation.
+The static v4 feature code, PWA assets, and optional sync/bot source are committed. Live account hosting, actual Telegram credentials, certified open-banking provider access, background push delivery, production security review and hosted autonomous LLM agent orchestration are **not** configured. Open Banking is supported only by a manual normalized expense CSV workflow; no API consent flow or connection is claimed. Ollama remains an optional local explanation layer, including a specialist-team review under AI Gələcək when served via python server.py. Voice Copilot supports browser speech recognition and speech synthesis; Azerbaijani availability depends on the device. Real OCR, browser install, notification permission, encrypted cross-device sync and bot API flows need end-to-end testing. The deterministic twin, payment scheduling, split allocation, JavaScript syntax, markup references, receipt parsing, startup/render with a mocked DOM, reset and new navigation were checked in isolation. The full browser suite and Python services have not been executed here.
 
 ## New in 3.0 — Financial Command Center
 
@@ -110,6 +110,7 @@ pip install playwright
 playwright install chromium
 python tests/test_browser.py
 python tests/test_planner.py
+python tests/test_v4.py
 ```
 
 With system Chromium on Linux, set `CHROMIUM_PATH=/usr/bin/chromium` if needed. Checks cover parsing, categorization, feedback, unknown input, batch confirmation, Copilot, what-if, anomaly/recurrence fixtures, deterministic forecast and mobile layout. The Python bridge was syntax-checked; actual Ollama generation requires an installed model and was not tested here.
