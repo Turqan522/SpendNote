@@ -1,4 +1,4 @@
-# SpendNote Intelligence 3.0
+# SpendNote Intelligence 4.0
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,39 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## New in 4.0 — Autonomous Financial Intelligence prototype
+
+**AI Gələcək:** 30/60/90-day digital twin, paired baseline/purchase simulations, empirical daily-spending bootstrap (400 seeded paths when history is sufficient), negative cash-flow risk, early budget depletion date, historical counterfactual, explainable health score and seven deterministic analysis modules. These are not autonomous LLM agents, calibrated financial predictions, or a credit score. Enter starting cash and future income assumptions manually.
+
+**Vərdişlər:** rule-based Spending DNA, spending leak scenarios, subscription review, weekly report, XP/achievements and student/freelancer/family modes. No trained clustering model or automatic cancellation. User-entered goals remain local.
+
+**Çeklər:** optional browser OCR using Tesseract.js 5.1.1 (Azerbaijani + English), receipt text parsing, editable line items, reviewed total and historical line-amount comparison. OCR assets load from third-party services on consent; the external script is trusted to execute within the app. Do not use sensitive receipts unless comfortable with this dependency. No OCR accuracy benchmark; quantities/unit prices, discounts and totals require review.
+
+**Həyat planı:** emergency fund, debt balance and payment schedule (no amortization/interest engine), local family allocations, cent-exact equal split and settlement tracking, manual currency conversion. No bank transfers, shared live family accounts or live FX feed.
+
+**Bağlantılar:** manifest and service worker for offline PWA, foreground browser risk notifications, AES-GCM encrypted portable backups (PBKDF2-SHA256, 600,000 iterations), optional self-hosted account/snapshot API and Telegram CSV capture companion.
+
+### Optional service deployment
+
+The GitHub Pages version runs without credentials. For the sync service:
+```bash
+pip install -r requirements-sync.txt
+export SPENDNOTE_ALLOWED_ORIGINS=https://turqan522.github.io
+export SPENDNOTE_OPEN_REGISTRATION=1
+uvicorn services.sync_server:app --host 127.0.0.1 --port 8787
+```
+Expose the service only behind a correctly configured HTTPS reverse proxy with request limits, access controls, backups and monitoring. Close registration after creating accounts. Enter its HTTPS origin in Bağlantılar; account passwords are separate from the backup passphrase. Snapshots are encrypted client-side, sessions expire after one hour, and sync is explicit last-write-wins upload/restore. The prototype has not undergone security review; do not use it for sensitive production data. The GitHub Pages origin itself is shared by all projects under the same account. Local storage is unencrypted.
+
+For the Telegram bot, create a bot using BotFather, provide its token and an explicit authorized numeric user-ID allowlist in environment variables, then:
+```bash
+python services/telegram_bot.py
+```
+Use a private chat, confirm entries with /yes, export with /export, and import the CSV using the planner. Bot messages pass through Telegram and the bot host. Bot records are separate from the app until CSV import. Do not commit tokens or databases.
+
+### Release status and limitations
+
+The static v4 feature code, PWA assets, and optional sync/bot source are committed. Live account hosting, actual Telegram credentials, certified open-banking provider access, background push delivery, production security review and real LLM agent orchestration are **not** configured. Open Banking is supported only by a manual normalized expense CSV workflow; no API consent flow or connection is claimed. Ollama remains an optional local explanation layer. Real OCR, browser install, notification permission, encrypted cross-device sync and bot API flows need end-to-end testing. The deterministic twin, payment scheduling, split allocation, JavaScript syntax and markup references were checked in isolation.
 
 ## New in 3.0 — Financial Command Center
 
@@ -70,6 +103,8 @@ The embedded scripts in `index.html` are the runtime source of truth; synchroniz
 
 ## Tests
 
+The inline `index.html` remains the runtime source of truth; `dev/v4-*.js`, HTML and CSS are readable development reference copies. `services/` contains optional backends. Run browser tests with Playwright on a local machine.
+
 ```bash
 pip install playwright
 playwright install chromium
@@ -88,7 +123,7 @@ The source is available at [Turqan522/SpendNote](https://github.com/Turqan522/Sp
 ```bash
 git init -b main
 git add .
-git commit -m "Release SpendNote Intelligence 3.0"
+git commit -m "Release SpendNote Intelligence 4.0"
 git remote add origin https://github.com/Turqan522/SpendNote.git
 git push -u origin main
 ```
