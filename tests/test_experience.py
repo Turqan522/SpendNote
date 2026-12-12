@@ -24,7 +24,10 @@ with sync_playwright() as p:
             page.locator(f'[data-view="{view}"]').click()
             assert page.locator(f"#view-{view}").is_visible(),view
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,view)
+    page.locator("#snMobileMenu").click()
+    assert page.locator("#snMobileMenu").get_attribute("aria-expanded")=="true"
     page.locator('[data-view="dashboard"]').click()
+    assert page.locator("#snMobileMenu").get_attribute("aria-expanded")=="false"
     page.locator("#v3Theme").click()
     assert page.locator("html").get_attribute("data-sn-theme")=="dark"
     page.locator('[data-view="action"]').click()
