@@ -1,4 +1,4 @@
-# SpendNote Intelligence 5.3 — Aurora
+# SpendNote Intelligence 5.4 — Lumen
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,10 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Lumen 5.4 — cinematic visual refinement
+
+Two local silent background films share one video player. The original Aurora is retained; the new Lumen ribbon film is an original procedurally rendered seamless 6-second VP9 WebM (160×90, 10 fps, 3,570 bytes), assigned to the overview, savings lab and AI analytics. The other workspaces retain Aurora. Every hero has a decorative animated SVG signal constellation, in its group color; it is explicitly illustrative, not financial data. A contextual group rail links the existing tools, and card, chart and quick-entry surfaces have been refined. The motion switch, reduced-motion handling, visibility pause, data-saving behavior and static fallback are preserved. Both clips are cached for offline playback. No finance logic, data schema or new finance capability was added. See `tests/test_aurora.py` for video decoding and existing workflow regressions; independent device performance and live Pages deployment remain unverified.
 
 ## Aurora 5.3 — cinematic presentation and workflow navigation
 

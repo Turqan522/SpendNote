@@ -11,9 +11,11 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
     page.wait_for_function("document.querySelector('#auroraFilm').readyState>=2",timeout=10000)
-    assert page.evaluate("document.querySelector('#auroraFilm').videoWidth")==320
-    assert page.evaluate("document.querySelector('#auroraFilm').duration")==4
+    assert page.evaluate("document.querySelector('#auroraFilm').videoWidth")==160
+    assert page.evaluate("document.querySelector('#auroraFilm').duration")==6
     assert page.locator(".aurora-hero").count()==14
+    assert page.locator(".lumen-constellation").count()==14
+    assert page.locator(".lumen-route-chip[aria-current=page]").inner_text()=="İcmal"
     assert page.locator("#auroraFilm").count()==1
     assert page.locator("#view-dashboard #auroraFilm").count()==1
     assert page.locator("#view-dashboard .aurora-step").count()==3
@@ -30,6 +32,12 @@ with sync_playwright() as p:
     page.locator(".aurora-step[data-go='planner']").click()
     expect(page.locator("#view-planner")).to_be_visible()
     assert page.locator("#view-planner #auroraFilm").count()==1
+    page.wait_for_function("document.querySelector('#auroraFilm').readyState>=2 && document.querySelector('#auroraFilm').videoWidth===320",timeout=10000)
+    assert page.locator(".lumen-route-chip[aria-current=page]").inner_text()=="Planlayıcı"
+    page.locator(".lumen-route-chip[data-lumen-route=life]").click()
+    expect(page.locator("#view-life")).to_be_visible()
+    page.locator(".lumen-route-chip[data-lumen-route=planner]").click()
+    expect(page.locator("#view-planner")).to_be_visible()
     assert "Plan və qənaət" in page.locator(".aurora-trail").inner_text()
     outline=page.locator("#view-planner .aurora-outline")
     expect(outline).to_be_visible()

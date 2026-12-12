@@ -1,7 +1,7 @@
 /* Cache only the static app shell, never finance data or API requests. */
-const CACHE='spendnote-shell-v53-aurora-20261212';
+const CACHE='spendnote-shell-v54-lumen-20261212';
 const scope=new URL(self.registration.scope);
-const shell=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./assets/aurora.webm'];
+const shell=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./assets/aurora.webm','./assets/lumen.webm'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('spendnote-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
@@ -11,9 +11,9 @@ self.addEventListener('fetch',event=>{
  if(event.request.mode==='navigate'&&(rel===''||rel==='index.html')){
   event.respondWith(fetch(event.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put('./index.html',r.clone());}return r;}).catch(()=>caches.match('./index.html')));return;
  }
- if(rel==='assets/aurora.webm'){
+ if(['assets/aurora.webm','assets/lumen.webm'].includes(rel)){
   event.respondWith((async()=>{
-   const cached=await caches.match('./assets/aurora.webm');
+   const cached=await caches.match('./'+rel);
    if(!cached)return fetch(event.request);
    const range=event.request.headers.get('range');if(!range)return cached;
    const bytes=await cached.arrayBuffer(),size=bytes.byteLength;
