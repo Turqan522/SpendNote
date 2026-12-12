@@ -1,4 +1,4 @@
-# SpendNote Intelligence 5.6 — Atlas
+# SpendNote Intelligence 5.7 — Spectra
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,10 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Spectra 5.7 — visual studio and spending calendar
+
+A local appearance dialog offers Auto, Lumen, Aurora and static background modes, plus comfortable or compact density. Existing films are reused and the motion pause and reduced-motion preferences remain effective. All 14 existing heroes gain finite SVG prism highlights. The daily-expenses chart now has a second, optional calendar visualization with exact recorded totals, future-dated records clearly distinguished, and selectable dates. It is a presentation of existing data, not a forecast or a new finance feature. Appearance preferences use a separate localStorage key; no financial data is changed. `dev/spectra.css` and `dev/spectra.js` are reference copies. See CI for browser results; live Pages and real-device performance are not independently verified.
 
 ## Atlas 5.6 — cinematic depth, accessible data and direct navigation
 

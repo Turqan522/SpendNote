@@ -1,5 +1,5 @@
 /* Cache only the static app shell, never finance data or API requests. */
-const CACHE='spendnote-shell-v56-atlas-20261212';
+const CACHE='spendnote-shell-v57-spectra-20261212';
 const scope=new URL(self.registration.scope);
 const shell=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./assets/aurora.webm','./assets/lumen.webm'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
