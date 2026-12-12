@@ -26,4 +26,5 @@ jobs:
       - run: python tests/test_v5.py
       - run: python tests/test_experience.py
       - run: python tests/test_motion_studio.py
+      - run: python tests/test_aurora.py
       - run: python tests/test_family_sync.py
