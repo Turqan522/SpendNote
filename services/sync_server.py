@@ -42,6 +42,8 @@ with db() as c:
     CREATE TABLE IF NOT EXISTS users(username TEXT PRIMARY KEY, salt BLOB NOT NULL, digest BLOB NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token_hash BLOB PRIMARY KEY, username TEXT NOT NULL REFERENCES users(username), expiry INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS snapshots(username TEXT PRIMARY KEY REFERENCES users(username), document TEXT NOT NULL, updated INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS family_groups(id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL REFERENCES users(username), document TEXT, revision INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS family_members(group_id TEXT NOT NULL REFERENCES family_groups(id), username TEXT NOT NULL REFERENCES users(username), role TEXT NOT NULL CHECK(role IN (\'owner\',\'editor\',\'viewer\')), PRIMARY KEY(group_id,username));
     """)
 
 def digest(password, salt):
@@ -172,3 +174,91 @@ async def push(request:Request):
         c.execute("INSERT INTO snapshots VALUES(?,?,?) ON CONFLICT(username) DO UPDATE SET document=excluded.document,updated=excluded.updated",
                   (user,json.dumps(data,separators=(",",":")),int(time.time())))
     return {"ok":True}
+
+# Optional family workspace: encrypted payload, server-enforced membership and optimistic revision.
+def family_role(c, group_id, username):
+    row=c.execute("SELECT role FROM family_members WHERE group_id=? AND username=?", (group_id,username)).fetchone()
+    if row is None:
+        raise HTTPException(404,"Group unavailable")
+    return row[0]
+
+def validate_envelope(data):
+    try:
+        if not isinstance(data,dict) or set(data)!={"format","salt","iv","cipher"} or data["format"]!="spendnote-encrypted-v1":
+            raise ValueError()
+        salt=base64.b64decode(data["salt"],validate=True)
+        iv=base64.b64decode(data["iv"],validate=True)
+        cipher=base64.b64decode(data["cipher"],validate=True)
+        if len(salt)!=16 or len(iv)!=12 or not 17<=len(cipher)<=1_000_016:
+            raise ValueError()
+    except (ValueError,TypeError,KeyError):
+        raise HTTPException(400,"Invalid encrypted envelope")
+    return json.dumps(data,separators=(",",":"))
+
+@app.post("/api/family")
+async def family_create(request:Request):
+    user,_=authenticated(request)
+    data=await read_json(request,4096)
+    name=data.get("name")
+    if not isinstance(name,str) or not 1<=len(name.strip())<=80:
+        raise HTTPException(400,"Invalid group name")
+    gid=secrets.token_hex(16)
+    with db() as c:
+        count=c.execute("SELECT count(*) FROM family_groups WHERE owner=?",(user,)).fetchone()[0]
+        if count>=20:
+            raise HTTPException(409,"Group limit")
+        c.execute("INSERT INTO family_groups(id,name,owner) VALUES(?,?,?)",(gid,name.strip(),user))
+        c.execute("INSERT INTO family_members VALUES(?,?,?)",(gid,user,"owner"))
+    return {"id":gid,"role":"owner","revision":0}
+
+@app.get("/api/family")
+def family_list(request:Request):
+    user,_=authenticated(request)
+    with db() as c:
+        rows=c.execute("SELECT g.id,g.name,m.role,g.revision FROM family_groups g JOIN family_members m ON g.id=m.group_id WHERE m.username=?",(user,)).fetchall()
+    return {"groups":[dict(zip(("id","name","role","revision"),row)) for row in rows]}
+
+@app.post("/api/family/{gid}/member")
+async def family_member(gid:str,request:Request):
+    user,_=authenticated(request)
+    data=await read_json(request,4096)
+    member,role=data.get("username"),data.get("role")
+    if not isinstance(member,str) or not re.fullmatch(r"[A-Za-z0-9_.-]{3,64}",member) or role not in ("editor","viewer","remove"):
+        raise HTTPException(400,"Invalid membership")
+    member=member.lower()
+    with db() as c:
+        c.execute("BEGIN IMMEDIATE")
+        if family_role(c,gid,user)!="owner" or member==user:
+            raise HTTPException(403,"Owner permission required")
+        if role=="remove":
+            c.execute("DELETE FROM family_members WHERE group_id=? AND username=? AND role!='owner'",(gid,member))
+        else:
+            if c.execute("SELECT 1 FROM users WHERE username=?",(member,)).fetchone() is None:
+                raise HTTPException(404,"Member account unavailable")
+            c.execute("INSERT INTO family_members VALUES(?,?,?) ON CONFLICT(group_id,username) DO UPDATE SET role=excluded.role WHERE family_members.role!='owner'",(gid,member,role))
+    return {"ok":True}
+
+@app.get("/api/family/{gid}")
+def family_read(gid:str,request:Request):
+    user,_=authenticated(request)
+    with db() as c:
+        role=family_role(c,gid,user)
+        row=c.execute("SELECT name,document,revision FROM family_groups WHERE id=?",(gid,)).fetchone()
+    return {"name":row[0],"snapshot":json.loads(row[1]) if row[1] else None,"revision":row[2],"role":role}
+
+@app.put("/api/family/{gid}")
+async def family_write(gid:str,request:Request):
+    user,_=authenticated(request)
+    data=await read_json(request,1_400_000)
+    revision=data.get("revision")
+    if type(revision) is not int or revision<0:
+        raise HTTPException(400,"Invalid revision")
+    document=validate_envelope(data.get("snapshot"))
+    with db() as c:
+        c.execute("BEGIN IMMEDIATE")
+        if family_role(c,gid,user) not in ("owner","editor"):
+            raise HTTPException(403,"Editor permission required")
+        result=c.execute("UPDATE family_groups SET document=?,revision=revision+1 WHERE id=? AND revision=?",(document,gid,revision))
+        if result.rowcount!=1:
+            raise HTTPException(409,"Group changed; reload before publishing")
+    return {"ok":True,"revision":revision+1}
