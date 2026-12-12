@@ -1,4 +1,4 @@
-# SpendNote Intelligence 5.2 — Motion Studio
+# SpendNote Intelligence 5.3 — Aurora
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,14 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Aurora 5.3 — cinematic presentation and workflow navigation
+
+The 14 existing workspaces retain their finance functions and records. Four visually themed groups (daily management, planning and savings, intelligent analytics, settings) now have numbered navigation and current-section breadcrumbs. The dashboard's three-step workflow (record, plan, optimize) links to existing tools. Long workspaces and Qənaət Lab tabs expose expandable section outlines with keyboard-focusable jump targets; no financial actions are automated or moved into destructive shortcuts.
+
+An original silent 4-second **WebM** abstract Aurora background (`assets/aurora.webm`, VP9, 320×180, 12 fps, 3,815 bytes) is shared by the active hero, with four CSS color treatments and a contrast scrim. It was procedurally rendered as abstract light waves, not recorded user information. One video element is reused; playback pauses when the hero is outside the viewport or the document is hidden. Reduced motion, data-saving preferences, unsupported codecs and autoplay restrictions fall back to a static gradient. The global animation control saves only a separate UI preference. It also disables the existing motion scenes and transitions. The existing 14 illustrative motion scenes remain, plus clearer section transitions and numbered tabs.
+
+The service worker caches the static local video and handles byte ranges for offline playback. No third-party video service, additional font, or new financial function was introduced. `dev/aurora.css` and `dev/aurora.js` document the presentation code; inline HTML is the runtime source. `tests/test_aurora.py` tests actual video decoding, reduced motion, UI preference persistence, workflow and section navigation, unchanged financial state and responsive layout. See GitHub Actions for actual test results. Mobile device and cross-browser performance are not independently audited.
 
 ## Motion Studio 5.2 — visual refinement only
 
@@ -159,6 +167,7 @@ python tests/test_v4.py
 python tests/test_v5.py
 python tests/test_experience.py
 python tests/test_motion_studio.py
+python tests/test_aurora.py
 node tests/test_v5_core.cjs
 ```
 
