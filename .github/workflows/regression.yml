@@ -1,0 +1,27 @@
+name: SpendNote regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node tests/test_v5_core.cjs
+      - run: python -m pip install playwright httpx -r requirements-sync.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m py_compile server.py services/sync_server.py services/telegram_bot.py services/model_lab.py
+      - run: python tests/test_browser.py
+      - run: python tests/test_planner.py
+      - run: python tests/test_v4.py
+      - run: python tests/test_v5.py
+      - run: python tests/test_family_sync.py
