@@ -11,7 +11,7 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
     page.wait_for_function("document.querySelector('#auroraFilm').readyState>=2",timeout=10000)
-    assert page.evaluate("document.querySelector('#auroraFilm').videoWidth")==160
+    assert page.evaluate("document.querySelector('#auroraFilm').videoWidth")==240
     assert page.evaluate("document.querySelector('#auroraFilm').duration")==6
     assert page.locator(".aurora-hero").count()==14
     assert page.locator(".lumen-constellation").count()==14

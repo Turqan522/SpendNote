@@ -46,7 +46,7 @@ with sync_playwright() as p:
     assert page.evaluate("JSON.stringify(state)")==before
     page.emulate_media(reduced_motion="reduce")
     assert page.evaluate("getComputedStyle(document.querySelector('#view-future .prism-beam')).animationName")=="none"
-    assert page.evaluate("document.querySelector('#auroraFilm').paused")
+    page.wait_for_function("document.querySelector('#auroraFilm').paused")
     assert not errors,errors
     browser.close()
 print("PASS: Prism search and keyboard navigation, mobile dock, 14 art layers, reduced motion and financial state isolation")
