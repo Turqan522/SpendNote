@@ -1,4 +1,4 @@
-# SpendNote Intelligence 4.0
+# SpendNote Intelligence 5.0
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,33 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## New in 5.0 — Predict · Optimize · Recover
+
+Open **Qənaət Lab**. The existing 4.0 features are retained. Six workspaces:
+
+| Workspace | Implemented features |
+|---|---|
+| Pulunu geri al | VAT recovery estimator (17.5% cashless / 5% cash of eligible VAT), 12-character fiscal-ID candidate extraction from receipt text, 90-day registration and 30-day waiting dates, duplicate check, manual official-portal status, refunds/cashback, user-confirmed vs potential savings |
+| Maaş və risk | Next-payday runway, 15-day salary-delay scenario, payday allocation, user-approved budget rescue scenarios, six financial stress scenarios, savings-goal purchase impact |
+| Ağıllı alış | Exact bounded store-subset basket optimization (up to 10 stores), latest manually recorded offers and travel fees, matched-product fixed-quantity personal price index, fee/subscription increase signals |
+| Maliyyə inbox | Text, copied SMS, voice, receipt and manual bank-entry queue; edit/confirm/link existing expense or save a new one; financial graph linking expense, goal and account label |
+| Həyat və hədəflər | Installment comparison and overlapping monthly schedule, annual/life event plans, freelancer receivables, warranty and price-watch reminders, purchase cooling-off, recorded assets/debts, family planning |
+| AI & məxfilik | Closed-period forecast snapshots and MAE/WAPE, explainability, contextual financial lessons, consent notice, JSON and encrypted backup, v5 deletion |
+
+**VAT source:** Azerbaijan State Tax Service, [official guidance](https://www.taxes.gov.az/az/page/ticaret-ve-ya-iase-obyektlerinden-alinmis-mallara-gore-odenilmis-edv-nin-qaytarilmasi), checked 12 December 2026. Eligibility depends on transaction type and official confirmation. The tool uses the eligible VAT printed on the receipt, not total purchase amount. It never sends fiscal IDs or submits claims to the portal. Open the official portal yourself. Other recoveries are not added automatically to cash balance. The savings dashboard shows user-confirmed results, not independent verification.
+
+### Optional family collaboration
+
+The existing self-hosted sync service now has `/api/family` endpoints with authenticated owner/editor/viewer roles, membership removal and optimistic revisions. Enter the same sync server in Bağlantılar and log in. In Qənaət Lab → Həyat və hədəflər, create a group, list groups, invite already registered accounts, and read or publish with a separate family passphrase. Only family allocations and family-tagged plans are shared, encrypted in the browser. No personal expense or receipt data is automatically shared. Sharing is manual; removed members may retain previously downloaded copies. Rotate the family key after membership changes. This is not a hosted production service, and its security and real-device flow still require review.
+
+### Model lab and startup validation
+
+`services/model_lab.py` provides optional offline experiments: a TF-IDF character-ngram logistic regression with grouped holdout and Macro F1 vs majority baseline; chronological daily forecast baseline comparison with MAE/WAPE. Install `requirements-model-lab.txt` and use consented, anonymized datasets described in the script. It is not connected to the runtime, and no accuracy score is claimed without data. See `docs/V5_PRODUCT_VALIDATION.md` for a proposed 12-week pilot, success metrics, pricing hypotheses and integration gates.
+
+### v5 boundaries
+
+No real-time bank connection, automatic VAT claim, live market feed, automatic price-drop polling, paid subscription billing or server push delivery has been activated. Basket prices and price-watch observations are user inputs. Rescue is constrained arithmetic, not an autonomous money-moving AI. The financial graph is a local relational linking prototype. OCR and voice remain browser-dependent. The family server code is included but not deployed. Tests in `tests/test_v5_core.cjs`, `tests/test_v5.py` and `tests/test_family_sync.py` cover isolated algorithms, browser workflows and optional service role checks. Inline syntax, eight calculation checks, mock-DOM startup/reset, VAT and inbox form handlers and family payload validation passed during development; real browser/backend tests have not yet been executed in this environment.
 
 ## New in 4.0 — Autonomous Financial Intelligence prototype
 
@@ -111,6 +138,8 @@ playwright install chromium
 python tests/test_browser.py
 python tests/test_planner.py
 python tests/test_v4.py
+python tests/test_v5.py
+node tests/test_v5_core.cjs
 ```
 
 With system Chromium on Linux, set `CHROMIUM_PATH=/usr/bin/chromium` if needed. Checks cover parsing, categorization, feedback, unknown input, batch confirmation, Copilot, what-if, anomaly/recurrence fixtures, deterministic forecast and mobile layout. The Python bridge was syntax-checked; actual Ollama generation requires an installed model and was not tested here.
@@ -124,7 +153,7 @@ The source is available at [Turqan522/SpendNote](https://github.com/Turqan522/Sp
 ```bash
 git init -b main
 git add .
-git commit -m "Release SpendNote Intelligence 4.0"
+git commit -m "Release SpendNote Intelligence 5.0"
 git remote add origin https://github.com/Turqan522/SpendNote.git
 git push -u origin main
 ```
