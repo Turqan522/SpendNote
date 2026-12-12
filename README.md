@@ -1,4 +1,4 @@
-# SpendNote Intelligence 5.0
+# SpendNote Intelligence 5.1 — Experience
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,14 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Experience 5.1 — design refinement, not a feature expansion
+
+The 14 existing views and all finance workflows remain. This release reworks presentation: grouped navigation, responsive hierarchy, consistent light/dark tokens, dashboard overview, original local SVG motion illustration, finite transitions, focus-visible controls, tables, forms and empty states. Motion honors reduced-motion preferences. No external video/font/animation library was introduced; the hero is animated SVG rather than a video file.
+
+Charts use recorded values and existing calculation results: daily recorded expenses, future-dated expense records, budget and forecast, six-month income/expenses, subscriptions, twin example trajectory, health coverage, VAT/refund recovery, potential versus user-confirmed savings, personal price index and confirmed forecast comparisons. Existing what-if, salary runway, payday allocation, rescue, stress, basket and installment results also receive visual comparisons. Labels preserve the distinction between recorded, planned, simulated and confirmed amounts.
+
+The local data schema, finance engine, forecast assumptions and backend integrations are not expanded. The UI does not fabricate chart data. The inline HTML remains the runtime source of truth; `dev/experience.css`, `dev/experience-motion.html` and `dev/experience-charts.js` are readable design reference copies. The PWA cache revision is updated. JavaScript syntax and mock-DOM startup, blank/demo state, all 14 views and chart state isolation passed. `tests/test_experience.py` adds desktop/tablet/mobile, reduced-motion and dark-theme checks to GitHub Actions. Inspect the latest Actions run for real browser results.
 
 ## New in 5.0 — Predict · Optimize · Recover
 
@@ -139,6 +147,7 @@ python tests/test_browser.py
 python tests/test_planner.py
 python tests/test_v4.py
 python tests/test_v5.py
+python tests/test_experience.py
 node tests/test_v5_core.cjs
 ```
 
