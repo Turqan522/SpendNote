@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: node tests/test_v5_core.cjs
+      - run: node tests/test_neural_core.cjs
       - run: python -m pip install playwright httpx -r requirements-sync.txt
       - run: python -m playwright install --with-deps chromium
       - run: python -m py_compile server.py services/sync_server.py services/telegram_bot.py services/model_lab.py
@@ -32,4 +33,5 @@ jobs:
       - run: python tests/test_spectra.py
       - run: python tests/test_infinity.py
       - run: python tests/test_language.py
+      - run: python tests/test_neural.py
       - run: python tests/test_family_sync.py
