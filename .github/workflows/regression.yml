@@ -31,4 +31,5 @@ jobs:
       - run: python tests/test_atlas.py
       - run: python tests/test_spectra.py
       - run: python tests/test_infinity.py
+      - run: python tests/test_language.py
       - run: python tests/test_family_sync.py

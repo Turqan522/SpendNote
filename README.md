@@ -1,4 +1,4 @@
-# SpendNote Intelligence 6.0 — Infinity
+# SpendNote Intelligence 6.1 — Infinity (AZ / EN)
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,10 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Bilingual interface 6.1 — Azerbaijani / English
+
+Use AZ / EN in the top bar. The choice persists in a separate localStorage key; language changes preserve financial records, entered form values, category IDs and all existing video/motion functionality. The English dictionary covers navigation, common forms, main panels, labels, validation and many generated messages across the 14 views and six Savings Lab tabs. English natural-language expense entry supports numeric AZN amounts, common date words and existing categories. Local English Copilot covers common finance intents using the existing calculation engines. Optional local LLM output, user-entered names/notes, exported reports, external browser services and less-common generated messages may remain in their original language. No cloud translation service is used; amounts remain AZN. `dev/i18n-en.js` and `dev/i18n.js` are reference source copies; inline HTML is the runtime. See CI for the actual bilingual regression results.
 
 ## Infinity 6.0 — cinematic composition
 
