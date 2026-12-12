@@ -46,7 +46,10 @@ function snVizDraw(){
 const snVizPreviousRender=render;
 render=()=>{snVizPreviousRender();snVizDraw();};
 const snVizPreviousGo=go;
-go=v=>{snVizPreviousGo(v);const el=$('view-'+v);if(el&&!el.hidden){el.classList.remove('sn-enter');void el.offsetWidth;el.classList.add('sn-enter');}if(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 850px)').matches){const active=document.querySelector('.nav button.active');if(active&&typeof active.scrollIntoView==='function')active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});}};
+function snSetMobileMenu(open){const b=$('snMobileMenu');b.setAttribute('aria-expanded',String(open));document.querySelector('.sidebar').classList.toggle('sn-menu-open',open);}
+$('snMobileMenu').onclick=()=>snSetMobileMenu($('snMobileMenu').getAttribute('aria-expanded')!=='true');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('snMobileMenu').getAttribute('aria-expanded')==='true'){snSetMobileMenu(false);$('snMobileMenu').focus();}});
+go=v=>{snSetMobileMenu(false);snVizPreviousGo(v);const el=$('view-'+v);if(el&&!el.hidden){el.classList.remove('sn-enter');void el.offsetWidth;el.classList.add('sn-enter');}if(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 850px)').matches){const active=document.querySelector('.nav button.active');if(active&&typeof active.scrollIntoView==='function')active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});}};
 /* Preserve existing numerical results; richer SVG for the existing paired Digital Twin. */
 v4TwinChart=curves=>{
  if(!curves.length)return empty('Qrafik üçün ssenari yoxdur.');
