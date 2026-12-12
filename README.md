@@ -1,4 +1,4 @@
-# SpendNote Intelligence 5.4 — Lumen
+# SpendNote Intelligence 5.5 — Prism
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,12 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Prism 5.5 — purposeful motion and mobile-first navigation
+
+Prism retains both local cinematic background films (Aurora and Lumen) and all fourteen existing financial workspaces. Every hero gains a finite animated SVG light-ribbon layer, while the main dashboard places its existing financial KPIs and charts before the three-step navigation flow. A five-action mobile dock exposes overview, expenses, the existing expense dialog, savings and tools. A searchable tool directory with Ctrl/Cmd+K, keyboard selection and Escape uses only static names and descriptions of existing views; it does not search or transmit private financial records. A thin scroll-position indicator, exact-value KPI change feedback, layered hero transitions and refined chart surfaces improve orientation without inventing numbers. Motion controls and reduced-motion preferences remain supported.
+
+No financial calculations, data schema, external integrations or financial capabilities were expanded. Both previously created videos remain in the offline app shell. New presentation reference files: `dev/prism.css` and `dev/prism.js`. Inline HTML is the runtime source. The new `tests/test_prism.py` checks navigation, search, keyboard access, mobile dock, video presence, reduced motion and unchanged financial state. See CI for actual test results; live Pages deployment and device performance are separate checks.
 
 ## Lumen 5.4 — cinematic visual refinement
 
