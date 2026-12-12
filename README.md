@@ -1,4 +1,4 @@
-# SpendNote Intelligence 5.1 — Experience
+# SpendNote Intelligence 5.2 — Motion Studio
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -11,6 +11,16 @@ Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; se
 ### Optional local LLM (Ollama)
 
 Install Ollama separately and download a local model (example: `ollama pull qwen2.5:3b`). Start Ollama, then run `python server.py`. Open `http://127.0.0.1:8765` and select **Lokal LLM ilə əlavə izah** in AI Copilot. The bridge calls Ollama's local `/api/chat` endpoint. Change the model with the `SPENDNOTE_MODEL` environment variable. The default Copilot is deterministic; the optional LLM expands its answer using computed statistics. LLM output may be inaccurate; the separately computed numbers are the reference. The question and selected computed context are sent to the loopback bridge only when opted in. The server is not intended for public hosting. GitHub Pages supports the static version only.
+
+## Motion Studio 5.2 — visual refinement only
+
+The fourteen existing workspaces now have distinct, original, lightweight SVG motion scenes (the existing dashboard artwork plus thirteen contextual scenes): expense ledger, recurring payments, analytics, AI, planner, digital twin, spending DNA, receipt scanner, life finance, connectivity, recovery lab, alerts and preferences. Six existing Qənaət Lab tabs receive contextual intro panels. Illustrations are decorative and contain no fabricated user financial data.
+
+Motion: staged card entrances as they intersect the viewport, finite scene reveal and scan animations, replay controls, button feedback, result/chat/toast transitions, tab choreography and keyboard/pointer/touch chart inspection. Exact data labels come from existing chart points; no financial results are interpolated or modified. Short transitions use opacity and transforms where practical. Illustrations finish within a few seconds; reduced-motion preferences suppress animation and replay controls. Dark and light themes remain supported. No remote font, animation library, video file or new financial feature was introduced.
+
+Sources informing the motion choices: [Material motion](https://m1.material.io/motion/material-motion.html), [Fluent motion](https://fluent2.microsoft.design/motion/), [NN/g purposeful animation](https://www.nngroup.com/articles/animation-purpose-ux/), [web.dev animation performance](https://web.dev/articles/animations-guide) and [reduced motion](https://web.dev/articles/prefers-reduced-motion). These are design references, not external dependencies or evidence of a measured performance improvement.
+
+The embedded HTML remains the runtime source of truth. `dev/motion-studio.css` and `dev/motion-studio.js` are readable reference copies. `tests/test_motion_studio.py` covers scene count, replay, chart pointer/keyboard feedback, state isolation, reduced motion and responsive/dark views. Check CI for actual regression results; no independent device usability or performance audit is claimed.
 
 ## Experience 5.1 — design refinement, not a feature expansion
 
@@ -148,6 +158,7 @@ python tests/test_planner.py
 python tests/test_v4.py
 python tests/test_v5.py
 python tests/test_experience.py
+python tests/test_motion_studio.py
 node tests/test_v5_core.cjs
 ```
 
