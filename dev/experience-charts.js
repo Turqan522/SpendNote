@@ -2,7 +2,7 @@
 function snVizEsc(s){return esc(String(s));}
 function snVizNum(n){return Number.isFinite(n)?n:0;}
 function snVizMoney(n){return money(snVizNum(n));}
-function snVizScale(n){if(n>=1000000)return (n/1000000).toLocaleString('az-AZ',{maximumFractionDigits:1})+'m';if(n>=1000)return (n/1000).toLocaleString('az-AZ',{maximumFractionDigits:1})+'k';return n.toLocaleString('az-AZ',{maximumFractionDigits:1});}
+function snVizScale(n){if(Math.abs(n)>=1000000)return (n/1000000).toLocaleString('az-AZ',{maximumFractionDigits:1})+'m';if(Math.abs(n)>=1000)return (n/1000).toLocaleString('az-AZ',{maximumFractionDigits:1})+'k';return n.toLocaleString('az-AZ',{maximumFractionDigits:1});}
 function snVizMeasures(items){const max=Math.max(1,...items.map(x=>Math.abs(snVizNum(x.value))));return '<div class="sn-amount-list">'+items.map(x=>'<div class="sn-measure"><div class="sn-measure-head"><span>'+snVizEsc(x.label)+'</span><strong>'+snVizEsc(snVizMoney(x.value))+'</strong></div><div class="sn-measure-track"><span class="'+(x.tone||'')+'" style="width:'+Math.max(0,Math.min(100,Math.abs(snVizNum(x.value))/max*100)).toFixed(3)+'%"></span></div></div>').join('')+'</div>';}
 function snVizChart(id,items,series,label,opts={}){
  if(!items.length)return empty('Qrafik üçün hələ məlumat yoxdur.');
