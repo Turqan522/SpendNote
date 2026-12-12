@@ -120,7 +120,8 @@ document.addEventListener('click',e=>{
  const tab=e.target?.closest?.('[data-v5-tab]');if(tab){const panel=document.getElementById('v5page-'+tab.dataset.v5Tab);snStudioRestart(panel,'sn-studio-tab');}
  const btn=e.target?.closest?.('.btn');if(btn&&!btn.disabled&&!btn.closest('.v5tabs'))snStudioRestart(btn,'sn-studio-press');
 });
-window.addEventListener('scroll',()=>{if(snStudioPoint&&document.activeElement===snStudioPoint&&snStudioPoint.isConnected)snStudioShowTip(snStudioPoint);else snStudioHideTip();},{passive:true});window.addEventListener('resize',snStudioHideTip,{passive:true});
+window.addEventListener('scroll',()=>{if(snStudioPoint&&snStudioPoint.isConnected&&(document.activeElement===snStudioPoint||snStudioPoint.matches(':hover')))snStudioShowTip(snStudioPoint);else snStudioHideTip();},{passive:true});window.addEventListener('resize',snStudioHideTip,{passive:true});
+document.addEventListener('pointermove',e=>{const p=snStudioFindPoint(e);if(p&&e.pointerType!=='touch')snStudioShowTip(p,e);},{passive:true});
 const snStudioPrevGo=go;go=v=>{snStudioHideTip();snStudioPrevGo(v);snStudioActivate(document.getElementById('view-'+v));};
 const snStudioPrevRender=render;render=()=>{snStudioHideTip();snStudioPrevRender();};
 snStudioPrepare();snStudioWatch();
