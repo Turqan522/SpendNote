@@ -49,6 +49,7 @@ function snStudioArt(key){
  }
  return '<figure class="sn-studio-scene"><svg aria-hidden="true" focusable="false" viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg">'+orbit+scene+'</svg><figcaption aria-hidden="true">İllüstrativ vizual</figcaption><button class="sn-motion-replay" type="button" data-sn-replay aria-label="İllüstrasiya animasiyasını təkrarla" title="Animasiyanı təkrarla"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></button></figure>';
 }
+const snStudioTabMeta={recover:['wallet','Geri ödənişlər və qənaət','Alınan, gözlənilən və potensial məbləğləri ayrı nəzərdən keçir.'],runway:['chart','Maaş və maliyyə riski','Növbəti gəlirədək büdcəni və alternativ ssenariləri müqayisə et.'],shop:['list','Alış-veriş və qiymətlər','Səbətin dəyərini, qiymət dəyişmələrini və komissiyaları nəzərdən keçir.'],inbox:['list','Maliyyə qeydləri','Namizədləri yoxla, əlaqələndir və yalnız təsdiqdən sonra saxla.'],plan:['wallet','Həyat planları','Taksitlər, ailə planları, aktivlər və qarşıdakı tarixlər.'],trust:['spark','AI nəticələri və məxfilik','Proqnozların dəqiqliyini, fərziyyələri və məlumat idarəetməsini yoxla.']};
 function snStudioPrepare(){
  for(const viewEl of document.querySelectorAll('.view')){
   const key=viewEl.id.slice(5);
@@ -67,6 +68,7 @@ function snStudioPrepare(){
   hero.classList.add('sn-studio-hero');const copy=document.createElement('div');copy.className='sn-studio-copy';
   while(hero.firstChild)copy.appendChild(hero.firstChild);hero.appendChild(copy);hero.insertAdjacentHTML('beforeend',snStudioArt(key));
  }
+ for(const [key,[iconName,title,desc]] of Object.entries(snStudioTabMeta)){const panel=document.getElementById('v5page-'+key);if(panel)panel.insertAdjacentHTML('afterbegin','<div class="sn-tab-intro"><span class="sn-tab-icon" aria-hidden="true"><svg class="icon"><use href="#i-'+iconName+'"/></svg></span><div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div></div>');}
  const icons=['wallet','chart','spark'];document.querySelectorAll('.sn-shortcuts .ai-banner').forEach((x,i)=>{const first=x.firstElementChild;if(first)first.insertAdjacentHTML('afterbegin','<span class="sn-shortcut-art" aria-hidden="true"><svg class="icon"><use href="#i-'+icons[i]+'"/></svg></span>');});
 }
 const snStudioReduced=()=>typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -118,7 +120,7 @@ document.addEventListener('click',e=>{
  const tab=e.target?.closest?.('[data-v5-tab]');if(tab){const panel=document.getElementById('v5page-'+tab.dataset.v5Tab);snStudioRestart(panel,'sn-studio-tab');}
  const btn=e.target?.closest?.('.btn');if(btn&&!btn.disabled&&!btn.closest('.v5tabs'))snStudioRestart(btn,'sn-studio-press');
 });
-window.addEventListener('scroll',snStudioHideTip,{passive:true});window.addEventListener('resize',snStudioHideTip,{passive:true});
+window.addEventListener('scroll',()=>{if(snStudioPoint&&document.activeElement===snStudioPoint&&snStudioPoint.isConnected)snStudioShowTip(snStudioPoint);else snStudioHideTip();},{passive:true});window.addEventListener('resize',snStudioHideTip,{passive:true});
 const snStudioPrevGo=go;go=v=>{snStudioHideTip();snStudioPrevGo(v);snStudioActivate(document.getElementById('view-'+v));};
 const snStudioPrevRender=render;render=()=>{snStudioHideTip();snStudioPrevRender();};
 snStudioPrepare();snStudioWatch();
