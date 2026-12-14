@@ -1,6 +1,6 @@
 # SpendNote Accounts — deployment guide
 
-GitHub Pages remains a static guest build. Its account dialog does not submit credentials or pretend to send a code. Deploy the whole application with the same-origin FastAPI host and use that host's HTTPS URL for real verified accounts.
+GitHub Pages remains a static guest build. Its account dialog allows fictional inputs for a local form-validation preview, but does not submit credentials, create accounts or pretend to send a code. Deploy the whole application with the same-origin FastAPI host and use that host's HTTPS URL for real verified accounts.
 
 ## Configuration
 

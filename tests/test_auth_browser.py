@@ -59,7 +59,16 @@ with tempfile.TemporaryDirectory() as tmp:
             assert not errors,errors
             page.goto(Path(__file__).resolve().parents[1].joinpath("index.html").as_uri())
             page.locator("#snAccountTrigger").click()
-            expect(page.locator("#snAuthForm button[type=submit]")).to_be_disabled()
+            page.locator('[data-auth-mode=register]').click()
+            expect(page.locator("#snAuthEmail")).to_be_enabled()
+            page.locator("#snAuthEmail").fill("preview@example.invalid")
+            page.locator("#snAuthPassword").fill("FictionalPassword2026!")
+            page.locator('#snAuthForm [name=confirm]').fill("FictionalPassword2026!")
+            page.locator("#snAuthForm button[type=submit]").click()
+            expect(page.locator("#snAuthStatus")).to_contain_text("No account was created")
+            expect(page.locator("#snAuthPassword")).to_have_value("")
+            assert len(delivered)==1
+            assert not page.evaluate("Object.values(localStorage).some(v=>v.includes('FictionalPassword2026!'))")
             page.locator("#snAuthGuest").click()
             expect(page.locator("#snAuthDialog")).to_be_hidden()
             browser.close()
