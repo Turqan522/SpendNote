@@ -23,7 +23,7 @@ function authRender(){
  const emailLabel=authDialog.querySelector('.sn-auth-account-email');if(emailLabel)emailLabel.textContent=signed?snAuthEmail:authEmail;
  if($('snAuthEmail'))$('snAuthEmail').value=authEmail;
  if(authDialog.querySelector('[name=remember]'))authDialog.querySelector('[name=remember]').checked=authRemember;
- authStatus(authMessage,authError);authSetBusy(authBusy);if(!snAuthHosted)authDialog.querySelectorAll('button[type=submit]').forEach(x=>x.disabled=true);
+ authStatus(authMessage,authError);authSetBusy(authBusy);if(!snAuthHosted)authDialog.querySelectorAll('button[type=submit],#snAuthForm input,#snAuthShowPassword').forEach(x=>x.disabled=true);
  authFilmUpdate();
 }
 function authFilmUpdate(){const video=$('snAuthFilm');if(!video)return;if(!authDialog.open||!auroraAllowed()||document.hidden||navigator.connection?.saveData){video.pause();return;}if(!video.getAttribute('src'))video.src='./assets/nebula.webm';video.play().then(()=>{if(!authDialog.open||!auroraAllowed()||document.hidden)video.pause();}).catch(()=>{});}

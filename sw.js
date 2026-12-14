@@ -1,5 +1,5 @@
 /* Cache only the static app shell, never finance data or API requests. */
-const CACHE='spendnote-shell-v70-neural-20261212';
+const CACHE='spendnote-shell-v71-accounts-20261214';
 const scope=new URL(self.registration.scope);
 const shell=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./assets/aurora.webm','./assets/lumen.webm','./assets/nebula.webm'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
@@ -9,7 +9,7 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  const rel=url.pathname.slice(scope.pathname.length);
  if(event.request.mode==='navigate'&&(rel===''||rel==='index.html')){
-  event.respondWith(fetch(event.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put('./index.html',r.clone());}return r;}).catch(()=>caches.match('./index.html')));return;
+  event.respondWith(fetch(event.request).then(async r=>{if(r.ok&&r.headers.get('X-SpendNote-Auth-Host')!=='1'){const c=await caches.open(CACHE);await c.put('./index.html',r.clone());}else if(r.headers.get('X-SpendNote-Auth-Host')==='1'){await caches.delete(CACHE);await self.registration.unregister();}return r;}).catch(()=>caches.match('./index.html')));return;
  }
  if(['assets/aurora.webm','assets/lumen.webm','assets/nebula.webm'].includes(rel)){
   event.respondWith((async()=>{

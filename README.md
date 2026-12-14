@@ -1,8 +1,12 @@
-# SpendNote Intelligence 7.0 — Neural (AZ / EN)
+# SpendNote Intelligence 7.1 — Accounts (AZ / EN)
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
 Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. The static app needs no API key or cloud backend.
+
+## Accounts 7.1 — verified email sign-in
+
+The new cinematic AZ/EN account dialog includes sign-in, registration, email verification, resend, password-manager autocomplete, optional 30-day session and sign-out. The separate FastAPI host in `services/auth_server.py` provides real email verification via configured SMTP and salted password hashing. Account financial data is separated by browser-local account key, not synced to the cloud. The static GitHub Pages build retains guest mode; credential submission is disabled there. For actual accounts, deploy the same-origin HTTPS host using [the deployment guide](docs/AUTH_DEPLOYMENT.md) and `Dockerfile.auth`. Do not commit any SMTP credential. Real delivery, hosting, password recovery and production security review are not included in the initial release.
 
 ## Quick start
 
