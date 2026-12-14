@@ -52,7 +52,7 @@ function authRender(){
   main=heading(device?at('Cihaz profili','Device profile'):at('Hesabım','Your account'),device?at('Qeydlər bu brauzerdə şifrələnir.','Records are encrypted in this browser.'):at('E-poçt təsdiqlənib.','Email verified.'))+
   `<div class="sn-auth-account-email"></div><p class="sn-auth-account-scope">${device?snDeviceWarning():snCloudWarning()+' '+at('Yerli yaddaş şifrələnmir.','Local storage is unencrypted.')}</p><button id="snAuthSignOut" class="btn" type="button">${at('Hesabdan çıx','Sign out')}</button>`;
  }else if(link||verify){
-  main=heading(at('E-poçtunu təsdiqlə','Verify your email'),link?at('Məktubdakı keçidi aç, sonra buraya qayıdıb təsdiqi yoxla.','Open the link in your email, then return here and check verification.'):at('6 rəqəmli kod 10 dəqiqə qüvvədədir. Spam qovluğunu da yoxla.','The 6-digit code lasts 10 minutes. Check spam too.'))+
+  main=heading(at('E-poçtunu təsdiqlə','Verify your email'),link?at('Məktubdakı keçidi aç. Təsdiq mesajını görəndən sonra bu səhifəyə qayıt.','Open the email link. Return here after you see the confirmation message.'):at('6 rəqəmli kod 10 dəqiqə qüvvədədir. Spam qovluğunu da yoxla.','The 6-digit code lasts 10 minutes. Check spam too.'))+
   `<p class="sn-auth-account-email"></p><form id="snAuthForm" class="sn-auth-form">
    ${link?'':'<label class="sn-auth-code">'+at('Təsdiq kodu','Verification code')+'<input name="code" id="snAuthCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>'}
    ${submit(link?at('Təsdiqi yoxla','Check verification'):at('Təsdiqlə və daxil ol','Verify & sign in'))}</form>

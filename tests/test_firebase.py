@@ -39,6 +39,7 @@ def stub(route):
     else:
         assert action=='sendOobCode'
         if body['requestType']=='VERIFY_EMAIL':
+            assert "continueUrl" not in body
             assert body['idToken']=='synthetic-id-token'
             if sent.count(action)==1:
                 status=400
@@ -74,7 +75,7 @@ with sync_playwright() as p:
     expect(page.locator('#snAuthStatus')).to_contain_text('Open the link')
     assert page.evaluate('state.demo && !snSigned()')
     verified=True
-    click(submit)
+    page.evaluate("window.dispatchEvent(new Event('focus'))")
     expect(page.locator('#snAccountTrigger')).to_contain_text('Account')
     assert page.evaluate("!state.demo && STORE.startsWith('spendnote.firebase.')")
     page.evaluate('state.budget=829;save()')

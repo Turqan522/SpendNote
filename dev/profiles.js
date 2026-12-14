@@ -103,7 +103,7 @@ async function snCheckLink(){
  return true;
 }
 async function snSendLink(){
- const sent=await snFirebaseRequest('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:snPendingToken,continueUrl:'https://turqan522.github.io/SpendNote/?signin=1'});
+ const sent=await snFirebaseRequest('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:snPendingToken});
  if(sent.email?.toLowerCase()!==authEmail.toLowerCase())throw Error('PROVIDER');
  authResendAt=Date.now()+60000;
  authStatus(at('Təsdiq məktubu göndərildi. Spam qovluğunu da yoxla.','Verification email sent. Check spam too.'));

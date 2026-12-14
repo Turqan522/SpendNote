@@ -28,3 +28,14 @@ async function snRestoreTab(){
  }
 }
 queueMicrotask(snRestoreTab);
+// Returning to the original tab triggers the same provider check as the button.
+// A focus event alone is never proof that the mailbox was verified.
+let snLastLinkCheck=0;
+function snReturnFromMail(){
+ if(document.hidden||!authDialog.open||authMode!=='link'||authBusy||!snPendingToken)return;
+ if(Date.now()-snLastLinkCheck<1600)return;
+ snLastLinkCheck=Date.now();
+ $('snAuthForm')?.requestSubmit();
+}
+window.addEventListener('focus',snReturnFromMail);
+document.addEventListener('visibilitychange',snReturnFromMail);

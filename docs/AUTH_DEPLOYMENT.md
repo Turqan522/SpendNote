@@ -2,7 +2,7 @@
 
 ## GitHub Pages
 
-The public web settings in `auth-config.json` identify the SpendNote Firebase project. Use a Firebase-only browser key. Keep all admin credentials and mail credentials out of the repository. Email/Password must be enabled. Authorize `turqan522.github.io` for the return link. When forking, set up your own project, adjust both continuation URLs in the profiles source and rebuild the inline script. See [Firebase REST](https://firebase.google.com/docs/reference/rest/auth) and [API key restrictions](https://firebase.google.com/docs/projects/api-keys).
+The public web settings in `auth-config.json` identify the SpendNote Firebase project. Use a Firebase-only browser key. Keep all admin credentials and mail credentials out of the repository. Email/Password must be enabled. Authorize `turqan522.github.io` for the return link. When forking, set up your own project, adjust the reset continuation URL in the profiles source and rebuild the inline script. See [Firebase REST](https://firebase.google.com/docs/reference/rest/auth) and [API key restrictions](https://firebase.google.com/docs/projects/api-keys).
 
 Sign-up requests VERIFY_EMAIL. An unverified user can sign in to request another message. The dashboard switches to the UID-scoped local budget only after the provider confirms emailVerified. The short-lived ID token is rechecked on reload and held only in sessionStorage. Passwords and refresh tokens are never persisted by the app. Sign-out clears the tab session. Firebase verification gates this UI, it does not encrypt localStorage, protect data from other scripts sharing the origin, or sync records. Keep this in mind on shared devices. Any future server must verify tokens and enforce authorization independently.
 
