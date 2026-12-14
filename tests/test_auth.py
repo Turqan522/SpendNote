@@ -18,9 +18,12 @@ with tempfile.TemporaryDirectory() as tmp:
         headers={"Origin":"https://testserver"}
         def post(path,data):
             return c.post("/auth/"+path,json=data,headers=headers)
-        details={"email":"person@example.com","password":"StrongPassphrase2026!","language":"en"}
+        details={"email":"person@example.com","password":"əğıöüşçş","language":"en"}
         assert c.post("/auth/register",json=details,headers={"Origin":"https://evil.example"}).status_code==403
         assert post("register",dict(details,password="short")).status_code==400
+        assert a.password_value("abcdefgh")=="abcdefgh"
+        assert a.password_value("əğıöüşçş")=="əğıöüşçş"
+        assert c.get("/healthz").json()=={"status":"ok","email_configured":True}
         result=post("register",details)
         assert result.status_code==200,result.text
         assert len(delivered)==1 and "code" not in result.json()

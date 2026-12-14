@@ -98,7 +98,7 @@ def normalize_email(value):
     return email
 
 def password_value(value):
-    if not isinstance(value, str) or not 12 <= len(value) <= 200 or len(value.encode()) > 800:
+    if not isinstance(value, str) or not 8 <= len(value) <= 200 or len(value.encode()) > 800:
         raise HTTPException(400, "INVALID_INPUT")
     return value
 
@@ -143,8 +143,13 @@ def limit(request, action, identity, cap, window):
         raise HTTPException(429, "TRY_LATER")
 
 def smtp_ready():
-    return all(os.environ.get(k) for k in ("SPENDNOTE_SMTP_HOST", "SPENDNOTE_SMTP_USER",
-                                           "SPENDNOTE_SMTP_PASSWORD", "SPENDNOTE_SMTP_FROM"))
+    if not all(os.environ.get(k) for k in ("SPENDNOTE_SMTP_HOST", "SPENDNOTE_SMTP_USER",
+                                           "SPENDNOTE_SMTP_PASSWORD", "SPENDNOTE_SMTP_FROM")):
+        return False
+    try:
+        return 1 <= int(os.environ.get("SPENDNOTE_SMTP_PORT", "465")) <= 65535 and os.environ.get("SPENDNOTE_SMTP_TLS", "implicit") in ("implicit", "starttls")
+    except ValueError:
+        return False
 
 def send_code(email, code, language):
     if not smtp_ready():
@@ -242,6 +247,10 @@ def retired_worker():
     # A hosted account page is network-only, including for installations from older builds.
     return Response("self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('spendnote-shell-')).map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));",
                     media_type="application/javascript")
+
+@app.get("/healthz")
+def health():
+    return {"status": "ok", "email_configured": smtp_ready()}
 
 @app.get("/auth/me")
 def me(request: Request):
