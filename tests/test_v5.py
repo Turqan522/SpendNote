@@ -9,6 +9,8 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
     page.goto(Path(__file__).resolve().parents[1].joinpath("index.html").as_uri())
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     page.locator("#clearDemo").click()
     page.locator('[data-view="action"]').click()
     assert page.locator("#view-action").is_visible()

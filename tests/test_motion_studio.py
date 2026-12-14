@@ -10,6 +10,8 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     assert page.locator(".view .sn-studio-scene").count()==13
     assert page.locator(".view [data-sn-replay]").count()==14
     assert page.locator("#view-dashboard").evaluate("(el)=>el.classList.contains('sn-motion-active')")

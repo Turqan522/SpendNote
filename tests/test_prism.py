@@ -9,6 +9,8 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     assert page.locator(".prism-light").count()==14
     assert page.locator("#auroraFilm").count()==1
     assert page.locator("#view-dashboard .sn-dashboard-visuals").evaluate("(el)=>!!(el.compareDocumentPosition(document.querySelector('.aurora-flow')) & Node.DOCUMENT_POSITION_FOLLOWING)")

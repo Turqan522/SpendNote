@@ -58,6 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert not page.evaluate("Object.values(localStorage).some(v=>v.includes('abcdefğş'))")
             assert not errors,errors
             page.goto(Path(__file__).resolve().parents[1].joinpath("index.html").as_uri())
+            page.locator("#snTryDemo").click()
             page.locator("#snAccountTrigger").click()
             page.locator('[data-auth-lang=en]').click()
             page.locator('[data-auth-mode=register]').click()

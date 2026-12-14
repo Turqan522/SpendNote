@@ -34,6 +34,19 @@ const snPatterns=[
  [/^Son müşahidə: (.+) · dəyişmə (.+)$/u,'Latest observation: $1 · change $2']
 ];
 function snTranslateCore(value){
+ if(value==='Abunəliklər əlavə olunduqda məbləğ bölgüsü görünəcək.')return 'Add subscriptions to see the breakdown.';
+ if(value==='Xərc geri alındı.')return 'Expense undone.';
+ if(typeof value==='string'&&value.includes(' · ')){
+  const parts=value.split(' · ');
+  if(parts.length===2 && Object.values(CATS).some(c=>c.name===parts[0])){
+   return snTranslateCore(parts[0])+' · '+snTranslateCore(parts[1]);
+  }
+  const due=parts[1].match(/^(\d+) gün (qalıb|gecikib)$/);
+  if(parts.length===2 && (due||parts[1]==='Bu gün')){
+   const status=due?due[1]+(due[1]==='1'?' day ':' days ')+(due[2]==='qalıb'?'left':'overdue'):'Today';
+   return snTranslateCore(parts[0])+' · '+status;
+  }
+ }
  const s=String(value);if(Object.hasOwn(SN_EN,s))return SN_EN[s];
  for(const [pat,replacement] of snPatterns)if(pat.test(s))return s.replace(pat,replacement);
  let out=s.replace(snLongRegex,k=>SN_EN[k]);
@@ -46,7 +59,7 @@ function snTranslateCore(value){
 function snTr(value){if(snLanguage!=='en'||typeof value!=='string')return value;const trimmed=value.trim();if(!trimmed)return value;const out=snTranslateCore(trimmed);return value.slice(0,value.indexOf(trimmed))+out+value.slice(value.indexOf(trimmed)+trimmed.length);}
 function snLocaleSearch(value){return snLanguage==='en'?value+' '+snTr(value):value;}
 const snOriginalTexts=new Map(),snOriginalAttrs=new Map();
-const snTextSkip='script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot';
+const snTextSkip='[lang=az]:not(html),[lang=en]:not(html),#dayBalance,.day-row,script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
 function snUserStrings(){const out=new Set();function walk(v){if(!v||typeof v!=='object')return;for(const [k,x] of Object.entries(v)){if(typeof x==='string'&&['name','store','product','account','note','memory','evidence','detail','unit','text','description','username'].includes(k)&&x.trim())out.add(x.trim());else if(typeof x==='object')walk(x);}}walk(state);return out;}
 function snProtectText(parent,value,users){
  if(!parent)return value;
@@ -75,7 +88,7 @@ function snApplyEnglish(){
   if(next!==before){snOriginalTexts.set(node,{az:before,en:next});node.nodeValue=next;}else if(old)snOriginalTexts.delete(node);
  }
  for(const el of document.body.querySelectorAll(snAttrs.map(a=>'['+a+']').join(','))){
-  if(el.closest('#snLanguage')||el.closest('.chat-msg.user'))continue;
+  if(el.closest('#snLanguage')||el.closest('.chat-msg.user')||el.closest('.neural,.sn-auth,.sn-account-trigger'))continue;
   let records=snOriginalAttrs.get(el)||new Map();
   for(const attr of snAttrs){const val=el.getAttribute(attr);if(val===null)continue;const old=records.get(attr);if(old&&val===old.en)continue;const next=snTr(val);if(next!==val){records.set(attr,{az:val,en:next});el.setAttribute(attr,next);}else records.delete(attr);}
   if(records.size)snOriginalAttrs.set(el,records);else snOriginalAttrs.delete(el);

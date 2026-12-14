@@ -1,8 +1,8 @@
-# SpendNote 7.2 — AZ / EN
+# SpendNote 7.4 — AZ / EN
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
-Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. The static app needs no API key or cloud backend.
+Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. Guest budgeting works offline. Hosted email sign-in uses Firebase Authentication.
 
 ## Accounts and storage
 
@@ -12,7 +12,11 @@ For an encrypted offline profile choose **Cihaz profilini aç**. On a standalone
 
 ## Quick start
 
-Open `index.html` in Chrome or Edge. The initial dataset is labeled **demo**; select **Öz büdcəmlə başla** to start from an empty budget. Data is saved per browser origin in localStorage. Export a JSON backup before changing origins or clearing browser storage.
+Open `index.html` in Chrome or Edge. New profiles start with no transactions. In **Sadə / Simple**, set your monthly budget (600 AZN is the editable default). Type a short note such as “kofe 4,50”, review the suggested amount and category, then save. Tap a recent transaction to edit it, or a suggestion to repeat it. A new single expense can be undone for seven seconds while the budget is unchanged.
+
+To explore with sample data, choose **Nümunəyə bax / Try a demo** from an untouched guest profile. **Tam / Full** restores the complete workspace. Both views share the same records and the view preference is remembered on this device. Use the gear next to sign-in to switch languages and appearance in Simple mode.
+
+Data is saved per browser origin in localStorage. Export a JSON backup before changing origins or clearing browser storage.
 
 ### Optional local LLM (Ollama)
 
@@ -26,7 +30,7 @@ Personalized ML fits a shrinkage weekday model on up to 90 recorded days, exclud
 
 ## Bilingual interface 6.1 — Azerbaijani / English
 
-Use AZ / EN in the top bar. The choice persists in a separate localStorage key; language changes preserve financial records, entered form values, category IDs and all existing video/motion functionality. The English dictionary covers navigation, common forms, main panels, labels, validation and many generated messages across the 14 views and six Savings Lab tabs. English natural-language expense entry supports numeric AZN amounts, common date words and existing categories. Local English Copilot covers common finance intents using the existing calculation engines. Optional local LLM output, user-entered names/notes, exported reports, external browser services and less-common generated messages may remain in their original language. No cloud translation service is used; amounts remain AZN. `dev/i18n-en.js` and `dev/i18n.js` are reference source copies; inline HTML is the runtime. See CI for the actual bilingual regression results.
+Use AZ / EN under the gear in Simple mode or directly in the top bar in Full mode. The choice persists in a separate localStorage key; language changes preserve financial records, entered form values, category IDs and all existing video/motion functionality. The English dictionary covers navigation, common forms, main panels, labels, validation and many generated messages across the 14 views and six Savings Lab tabs. English natural-language expense entry supports numeric AZN amounts, common date words and existing categories. Local English Copilot covers common finance intents using the existing calculation engines. Optional local LLM output, user-entered names/notes, exported reports, external browser services and less-common generated messages may remain in their original language. No cloud translation service is used; amounts remain AZN. `dev/i18n-en.js` and `dev/i18n.js` are reference source copies; inline HTML is the runtime. See CI for the actual bilingual regression results.
 
 ## Infinity 6.0 — cinematic composition
 

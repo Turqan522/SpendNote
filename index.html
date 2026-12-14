@@ -396,6 +396,175 @@ html[lang=az] .coast-more summary [lang=en],html[lang=en] .coast-more summary [l
 #snNav button.active{background:#d9ddff;color:#242b54}
 @media(max-width:620px){#view-dashboard .hero .coast{height:136px}#view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(0deg,#121d43 41%,transparent 49%),linear-gradient(90deg,#111c42 0%,#171d49c9 32%,transparent 72%)}}
 
+/* Everyday view. The full workspace and secondary screens use the existing app. */
+:root{--day-accent:#5145bf;--day-pale:#eeecff;--day-ink:#393477}
+html[data-sn-theme=dark]{--day-pale:#31315a;--day-ink:#dedaff}
+html[lang=en] :is(#dayMode,#dayNav,#dayEntry,#daySetup) [lang=az],
+html[lang=az] :is(#dayMode,#dayNav,#dayEntry,#daySetup) [lang=en],
+html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
+.day-simple :is(#snNav,#snMobileMenu,.lumen-routebar,.footer,.aurora-trail),
+.day-simple #view-dashboard>:not(.hero,.dayLists,#dayEntry),
+.day-simple #view-dashboard .hero :is(.sn-hero-copy,.sn-motion),
+.day-simple :is(#view-expenses,#view-subscriptions,#view-settings,#view-analytics)>:is(.hero,.aurora-outline),
+.day-simple #view-settings>.card:last-child,
+.day-simple .main:has(#view-dashboard:not([hidden])) #newExpense,
+.day-simple .top #prismFind{display:none!important}
+#dayMode{display:flex;align-items:center;gap:3px;padding:4px;border-radius:13px;border:1px solid #ffffff24;background:#08122e54;flex:none;margin:0 4px 16px}
+#dayMode button{flex:1;padding:9px 8px;font-size:13px;color:#d3d9ee;font-weight:650;border-radius:9px;background:transparent}
+#dayMode button[aria-pressed=true]{background:#f2f3ff;color:#292650;box-shadow:0 4px 9px #060d2629}
+.day-simple .sidebar{background:linear-gradient(167deg,#22284f,#151e3c 48%,#16213c);padding-inline:19px}
+.day-simple .sidebar .brand{margin-bottom:25px;padding:6px 4px;font-size:24px}
+.day-simple .brand small{display:none}
+#dayNav{display:flex;flex-direction:column;gap:6px}
+#dayNav button{background:none;color:#d1d6ec;padding:14px 15px;display:flex;align-items:center;gap:13px;font-size:15px;line-height:1.3;font-weight:570;text-align:left;border-radius:13px}
+#dayNav button:hover{background:#ffffff16}
+#dayNav button[aria-current=page]{color:#282955;background:#e0e1ff;font-weight:700}
+#dayNav .icon{width:20px;height:20px}
+#dayNav #dayMore{border:1px solid #ffffff2e;margin-top:17px}
+.day-simple .main{max-width:1250px;margin-inline:auto;width:100%;padding:26px clamp(18px,3.3vw,56px) 45px}
+.day-simple .main .top{border:0;padding:0;margin-bottom:20px;align-items:center}
+.day-simple .top h1{font-size:clamp(24px,2vw,30px);letter-spacing:-1px}
+.day-simple .top .eyebrow{font-size:11px;letter-spacing:1px}
+.day-simple .top-actions{position:relative;z-index:8}
+#dayPrefs{width:42px;height:42px;display:grid;place-items:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:13px;order:10}
+#dayPrefs .icon{width:20px;height:20px}
+#dayOptions:not([hidden]){display:flex;position:absolute;right:0;top:calc(100% + 8px);background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #1b144425;padding:12px;gap:9px;align-items:center}
+#dayOptions button{min-height:39px;min-width:38px}
+.day-simple #view-dashboard .hero.sn-hero-grid{display:flex;align-items:center;padding:30px clamp(26px,3vw,44px);min-height:246px;border-radius:25px;margin:0}
+.day-simple #view-dashboard .hero .coast{width:76%;height:100%;top:0}
+.day-simple #view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(90deg,#101b40 24%,#171e48ed 36%,#1a205439 59%,transparent 72%)}
+#daySummary{position:relative;z-index:3;width:min(49%,435px);min-width:0;color:white}
+#daySummary h2{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.9px;line-height:1.18;margin:0 0 18px;color:white;text-wrap:balance}
+.day-limit{display:flex;align-items:center;gap:8px;background:white;padding:5px;border-radius:15px;color:#242346}
+.day-limit label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.day-limit input{min-width:0;width:100%;background:white;color:#232447;font-size:24px;font-weight:650;border:0;outline:0;padding:6px 8px}
+.day-limit:focus-within,#dayEntry .quick:focus-within{outline:3px solid #a6a1ff;outline-offset:3px}
+.day-limit b{margin-right:8px;font-size:20px}
+.day-limit button,#view-dashboard #dayEntry .quick button[type=submit]{background:#5247bc;color:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:12px 20px;border-radius:11px;font-size:14px;font-weight:650;white-space:nowrap}
+.day-limit button:hover,#view-dashboard #dayEntry .quick button[type=submit]:hover{background:#383298}
+.day-presets{display:flex;gap:7px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.day-presets button,#dayEdit{border-radius:20px;border:1px solid #ffffff45;background:#ffffff12;color:#fff;font-size:13px;font-weight:550;min-height:36px;padding:6px 13px}
+.day-presets button:hover,#dayEdit:hover{background:#ffffff30}
+.day-presets #snTryDemo{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}
+#dayError:not(:empty){margin-top:9px;color:#ffdaad;font-size:13px}
+.day-balance-title{display:flex;gap:16px;align-items:center;font-size:16px;color:#e1e4fa}
+#dayEdit{display:inline-flex;align-items:center;gap:5px;font-size:12px;min-height:32px;padding:5px 10px}
+#dayEdit .icon{width:14px;height:14px}
+#dayBalance>strong{display:block;font-size:clamp(36px,4vw,58px);letter-spacing:-1.9px;line-height:1.12;overflow-wrap:anywhere;margin:9px 0 21px;font-variant-numeric:tabular-nums}
+.day-track{background:#ffffff38;border-radius:30px;height:8px;overflow:hidden}
+.day-track i{display:block;height:100%;border-radius:inherit;animation:coastGrow .5s ease-out;transform-origin:left}
+.day-values{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#d6d9ec;flex-wrap:wrap;margin-top:12px}
+.day-values b{color:white;margin-left:4px}
+#dayBalance small{display:block;margin-top:9px;color:#d0d1ed}
+#dayEntry,.day-simple #view-dashboard .dayLists>.card{border:1px solid var(--line);border-radius:21px;background:var(--paper);box-shadow:0 6px 18px #1a254206;padding:22px 24px;min-width:0}
+#dayEntry{margin:18px 0}
+#dayEntry .day-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 11px}
+#dayEntry h2,.day-simple #view-dashboard .dayLists h2{margin:0;font-size:19px;letter-spacing:-.5px}
+#dayManual,.day-simple .dayLists .card-title button{background:transparent;display:flex;align-items:center;gap:6px;color:var(--day-ink);font-size:13px;font-weight:650;padding:6px 0}
+#dayManual .icon{width:16px;height:16px}
+#view-dashboard #dayEntry #quickForm{display:flex;align-items:center;background:var(--sn-surface);box-shadow:none;border:1px solid var(--line);gap:6px;padding:5px;border-radius:15px}
+#view-dashboard #dayEntry #quickInput{min-width:0;height:45px;flex:1;font-size:16px;color:var(--ink)}
+#view-dashboard #dayEntry #quickInput::placeholder{color:var(--muted)}
+#view-dashboard #dayEntry #micBtn{height:44px;width:44px;padding:0;color:var(--day-ink);background:var(--day-pale);display:grid;place-items:center}
+#view-dashboard #dayEntry #micBtn.listening{background:#ffdedb;color:#983326}
+#dayHint:not(:empty){color:var(--day-ink);font-weight:650;font-size:13px;margin-top:12px}
+#view-dashboard #dayEntry .examples{align-items:center;gap:9px;color:var(--muted);font-size:13px;margin-top:14px;flex-wrap:wrap}
+#view-dashboard #dayEntry .examples button{background:var(--day-pale);color:var(--day-ink);padding:8px 13px;font-size:13px;border:0;white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+#view-dashboard #dayEntry .examples button:hover{box-shadow:inset 0 0 0 1px #8a7de1}
+#dayEntry:has(#quickInput:not(:placeholder-shown)) .examples{display:none!important}
+.day-simple #view-dashboard .dayLists{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}
+.day-simple .dayLists .card-title{margin-bottom:10px;padding-bottom:0;border:0}
+.day-simple .dayLists .row{position:relative;padding:13px 0}
+.day-simple .dayLists .row-main b,.day-simple .dayLists .row-amount{font-size:14px}
+.day-simple .dayLists .row-main small{font-size:12px}
+.day-row{position:absolute;inset:0;width:100%;border-radius:10px;background:transparent}
+.day-row:hover{background:#6253ce0a}
+.day-empty{border-radius:14px;border:1px dashed var(--line);min-height:102px;display:grid;place-content:center;gap:10px;width:100%;background:var(--sn-surface);color:var(--muted);font-size:14px}
+.day-empty b{color:var(--day-ink);display:flex;justify-content:center;align-items:center;gap:6px}
+.day-empty .icon{width:17px;height:17px}
+.day-simple .modal{border-radius:22px}
+.day-simple .modal .field input,.day-simple .modal .field select{font-size:16px;min-height:46px}
+.day-simple .modal .btn{min-height:44px}
+#toast.show:has(button){display:flex;align-items:center;gap:16px;background:#181f42;color:#fff;pointer-events:auto}
+#toast button{padding:7px 11px;border-radius:9px;background:#dedcff;color:#211e4e;font-weight:700}
+.day-simple :is(button,input,select):focus-visible{outline:3px solid #918bf2;outline-offset:2px}
+@media(max-width:1050px){.day-simple #view-dashboard .hero .coast{width:95%}#daySummary{width:53%}.day-simple .main{padding:20px}.day-simple #view-dashboard .dayLists{gap:13px}.day-simple #view-dashboard .dayLists>.card{padding:15px}}
+@media(max-width:850px){
+ #dayMode{position:absolute;right:120px;top:6px;margin:0;border-radius:11px;gap:1px;padding:2px}
+ #dayMode button{font-size:12px;padding:6px 10px;min-height:30px}
+ .sidebar .brand small{display:none}
+ .day-simple .sidebar{min-height:55px;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .day-simple .sidebar .brand{margin:0;padding:0;font-size:19px}
+ .day-simple #dayMode{position:static}
+ #dayNav{display:none}
+ .day-simple .main{padding:16px 14px calc(90px + env(safe-area-inset-bottom,0px))}
+ .day-simple .main .top{flex-direction:row;flex-wrap:nowrap;align-items:center;margin-bottom:13px}
+ .day-simple .main .top>div:first-child{display:block;min-width:0}
+ .day-simple .main .top h1{font-size:22px;margin:2px 0;line-height:1.15}
+ .day-simple .main .top-actions{width:auto;max-width:none;gap:7px;flex:none}
+ .day-simple .main .top-actions #snAccountTrigger{flex:auto;min-height:39px;font-size:13px}
+ #dayPrefs{height:39px;width:39px}
+ #toast.show{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .day-simple .prism-dock .prism-add{background:#5247bc}
+}
+@media(max-width:650px){
+ .day-simple .main{padding-inline:12px}
+ .day-simple #view-dashboard .hero.sn-hero-grid{min-height:202px;padding:19px 16px;display:flex;align-items:center;border-radius:20px}
+ .day-simple #view-dashboard .hero .coast{width:100%;height:145px;top:0}
+ .day-simple #view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(0deg,#111c41 27%,transparent 41%),linear-gradient(90deg,#111c42 1%,#171e49dc 30%,#171d4959 59%,transparent 82%)}
+ #daySummary{width:100%}
+ #daySummary h2{font-size:21px;width:66%;min-height:50px;letter-spacing:-.65px;margin:0 0 16px;line-height:1.2;text-align:left;text-wrap:initial}
+ #dayBalance>strong{font-size:clamp(29px,7.7vw,38px);max-width:75%;margin:9px 0 32px;text-shadow:0 1px 10px #091436}
+ #dayBalance .day-balance-title{font-size:14px;gap:9px}
+ #dayEdit{background:#161c42a6;font-size:11px}
+ .day-values{font-size:12px;gap:5px}
+ .day-values b{margin:0;display:block;margin-top:4px;font-size:14px}
+ .day-values>span:last-child{text-align:right}
+ .day-limit button,#view-dashboard #dayEntry .quick button[type=submit]{padding:9px 13px;min-height:42px;font-size:14px}
+ .day-limit input{font-size:20px}
+ .day-presets{gap:5px;margin-top:11px}
+ .day-presets button,.day-presets #snTryDemo{font-size:12px;min-height:33px;padding:6px 9px}
+ .day-presets #snTryDemo{padding-inline:4px}
+ #dayEntry,.day-simple #view-dashboard .dayLists>.card{padding:15px;border-radius:18px}
+ #dayEntry{margin:13px 0}
+ #dayEntry h2,.day-simple #view-dashboard .dayLists h2{font-size:17px}
+ #view-dashboard #dayEntry #quickInput{padding:4px 6px}
+ #view-dashboard #dayEntry #micBtn{height:40px;width:35px;min-width:35px}
+ #view-dashboard #dayEntry #quickForm{gap:3px;padding:4px}
+ #view-dashboard #dayEntry .examples{gap:6px;margin-top:11px}
+ #view-dashboard #dayEntry .examples>span{display:none}
+ #view-dashboard #dayEntry .examples button{display:block;font-size:12px;padding:8px 10px}
+ .day-simple #view-dashboard .dayLists{grid-template-columns:minmax(0,1fr)}
+ .day-simple .dayLists .row-main b{font-size:14px}
+ .day-empty{min-height:74px;font-size:13px}
+}
+@media(max-width:395px){
+ html:not(.day-simple) .sidebar .brand{font-size:15px;gap:5px;padding-right:0}
+ html:not(.day-simple) .sidebar .logo{display:none}
+ html:not(.day-simple) #dayMode{right:111px}
+ html:not(.day-simple) #dayMode button{padding-inline:6px}
+ #view-dashboard #dayEntry .examples button{font-size:11px;padding-inline:8px}
+ #daySummary h2{font-size:20px}
+ .day-presets button,.day-presets #snTryDemo{font-size:11px}
+}
+@media(max-width:355px){.day-presets button{padding:6px}.day-presets #snTryDemo{padding-inline:0}.day-simple .main .top h1{font-size:18px}#daySummary h2{font-size:18px}#view-dashboard #dayEntry .examples button{font-size:10.5px;padding-inline:6px}}
+
+#daySpent:not(:empty){margin-top:10px;font-size:14px}
+#view-dashboard #dayEntry #quickForm{max-width:none;width:100%}
+#view-dashboard #dayEntry #quickForm button[type=submit]{flex:0 0 auto;width:auto}
+@media(max-width:850px){
+ .day-simple .shell .sidebar{flex-direction:row;flex-wrap:nowrap}
+ .day-simple .shell .sidebar .brand{width:auto;flex:0 1 auto}
+ .day-simple .shell .sidebar #dayMode{margin-left:auto}
+}
+#dayLimit{color-scheme:light;background:white!important;color:#232447!important}
+html[lang=az] #dayFromReport [lang=en],html[lang=en] #dayFromReport [lang=az],
+html:not(.day-simple.day-unset) #dayFromReport,
+.day-simple.day-unset #view-analytics .card:has(#forecast)>:is(#forecast,.note),
+.day-simple.day-unset #view-analytics .card:has(#forecast) .tag{display:none!important}
+#dayFromReport{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.day-track i{animation:none}}
+
 </style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 012-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 01-2 2H3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 3 5-7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2m-7 9v3m-3 0h6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l13-3v3m5 6h-6a2 2 0 000 4h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 12-12-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol></svg>
 <div class="shell"><aside class="sidebar"><div class="brand"><div class="logo"><svg class="icon"><use href="#i-logo"/></svg></div><div>SpendNote<small>SMART FINANCE</small></div></div><button class="sn-mobile-menu" id="snMobileMenu" type="button" aria-controls="snNav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Bölmələr</button><div class="nav-label">İDARƏETMƏ</div><nav class="nav" id="snNav" aria-label="Menyu"><div class="sn-nav-group" role="group" aria-label="GÜNDƏLİK İDARƏETMƏ"><div class="sn-nav-group-label" aria-hidden="true">GÜNDƏLİK İDARƏETMƏ</div><button data-view="dashboard" class="active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>İcmal</button><button data-view="expenses"><svg class="icon"><use href="#i-list"/></svg>Xərclər</button><button data-view="subscriptions"><svg class="icon"><use href="#i-repeat"/></svg>Abunəliklər</button><button class="v4nav" data-view="receipts"><svg class="icon"><use href="#i-list"/></svg>Çeklər</button></div><div class="sn-nav-group" role="group" aria-label="PLAN VƏ QƏNAƏT"><div class="sn-nav-group-label" aria-hidden="true">PLAN VƏ QƏNAƏT</div><button class="v5nav" data-view="action"><svg class="icon"><use href="#i-spark"/></svg>Qənaət Lab</button><button class="v3nav" data-view="planner"><svg class="icon"><use href="#i-wallet"/></svg>Planlayıcı</button><button class="v4nav" data-view="life"><svg class="icon"><use href="#i-wallet"/></svg>Həyat planı</button><button class="v4nav" data-view="habits"><svg class="icon"><use href="#i-chart"/></svg>Vərdişlər</button></div><div class="sn-nav-group" role="group" aria-label="AĞILLI ANALİTİKA"><div class="sn-nav-group-label" aria-hidden="true">AĞILLI ANALİTİKA</div><button data-view="intelligence"><svg class="icon"><use href="#i-spark"/></svg>AI Copilot</button><button class="v4nav" data-view="future"><svg class="icon"><use href="#i-spark"/></svg>AI Gələcək</button><button data-view="analytics"><svg class="icon"><use href="#i-chart"/></svg>Analitika</button></div><div class="sn-nav-group" role="group" aria-label="TƏNZİMLƏMƏ"><div class="sn-nav-group-label" aria-hidden="true">TƏNZİMLƏMƏ</div><button data-view="alerts"><svg class="icon"><use href="#i-bell"/></svg>Bildirişlər</button><button class="v4nav" data-view="connect"><svg class="icon"><use href="#i-settings"/></svg>Bağlantılar</button><button data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>Ayarlar</button></div></nav><div class="side-bottom"><div class="side-card"><strong>✦ SpendNote Intelligence</strong><p>Xərclərini anla, sabahını planla. Kiçik addımlar böyük fərq yaradır.</p></div><div class="side-footer">SpendNote · 7.2 · AZN</div></div></aside>
@@ -503,10 +672,11 @@ const labels=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','S
 const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, dateOf=s=>new Date(s+'T12:00:00'), today=()=>iso(new Date()), month=()=>today().slice(0,7), daysIn=(y,m)=>new Date(y,m+1,0).getDate(), shiftDay=(s,n)=>{let d=dateOf(s);d.setDate(d.getDate()+n);return iso(d)}, diff=(a,b)=>Math.round((Date.UTC(...a.split('-').map((x,i)=>Number(x)-(i===1?1:0)))-Date.UTC(...b.split('-').map((x,i)=>Number(x)-(i===1?1:0))))/86400000), nextMonth=(s,anchor)=>{let d=dateOf(s), y=d.getFullYear(),m=d.getMonth()+1; if(m===12){m=0;y++}return iso(new Date(y,m,Math.min(anchor,daysIn(y,m)),12))}, cents=n=>Math.round(Number(n)*100), sum=xs=>xs.reduce((a,x)=>a+cents(x.amount),0)/100, money=n=>new Intl.NumberFormat('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' ₼', fmtDate=s=>{let d=dateOf(s);return `${d.getDate()} ${labels[d.getMonth()]}`}, uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(dateOf(s))&&iso(dateOf(s))===s, validAmount=x=>typeof x==='number'&&Number.isFinite(x)&&x>=.01&&x<=1e8;
 const snBootAccount=document.querySelector('meta[name=spendnote-account-id]')?.content||'';
 let STORE=/^[a-f0-9]{32}$/.test(snBootAccount)?'spendnote.account.'+snBootAccount+'.v1':'spendnote.v1';
+function freshBudget(){return {...blank(),needsBudget:true}}
 function blank(){return {version:1,demo:false,budget:600,threshold:80,reminderDays:3,expenses:[],subs:[],learned:[]}}
 function demo(){let s=blank();s.demo=true;s.budget=350;let t=today(), day=dateOf(t).getDate();let data=[['Market alış-verişi',45.6,'shopping',0],['Bolt taksi',8.5,'transport',0],['Kofe və desert',6.2,'food',1],['Universitet naharı',12.8,'food',2],['Metro balansı',10,'transport',3],['Python kursu',39,'education',4],['Aptek',15.5,'health',5],['Bravo market',32.7,'shopping',6],['Netflix',12.99,'subscriptions',7],['Kino bileti',11,'entertainment',8]];s.expenses=data.map(([name,amount,category,ago])=>({id:uid(),name,amount,category,date:shiftDay(t,-Math.min(ago,day-1))}));s.subs=[['Spotify',9.99,2],['ChatGPT Plus',34,5],['Ev interneti',25,9]].map(([name,amount,n])=>{let next=shiftDay(t,n);return{id:uid(),name,amount,next,anchor:dateOf(next).getDate()}});return s}
 function validate(s){if(!v5Valid(s?.v5))return false;if(!v4Valid(s?.v4))return false;if(!v3Valid(s?.v3))return false;if(!s||s.version!==1||typeof s.demo!=='boolean'||!validAmount(s.budget)||s.budget<1||!Number.isInteger(s.threshold)||s.threshold<1||s.threshold>100||!Number.isInteger(s.reminderDays)||s.reminderDays<0||s.reminderDays>30||!Array.isArray(s.expenses)||!Array.isArray(s.subs)||!Array.isArray(s.learned))return false;let ids=new Set();for(let x of [...s.expenses,...s.subs]){if(!x||typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.name!=='string'||!x.name.trim()||x.name.length>160||!validAmount(x.amount))return false;ids.add(x.id)}return s.expenses.every(x=>Object.hasOwn(CATS,x.category)&&validDate(x.date)&&(!x.subId||typeof x.subId==='string')&&(!x.period||validDate(x.period)))&&s.subs.every(x=>validDate(x.next)&&Number.isInteger(x.anchor)&&x.anchor>=1&&x.anchor<=31)&&s.learned.every(x=>x&&typeof x.text==='string'&&x.text.length<=160&&Object.hasOwn(CATS,x.category))}
-let storageOK=true, state;try{let raw=localStorage.getItem(STORE);if(raw){state=JSON.parse(raw);if(!validate(state))throw Error('invalid')}else state=snBootAccount?blank():demo()}catch(e){state=blank();storageOK=false}
+let storageOK=true, state;try{let raw=localStorage.getItem(STORE);if(raw){state=JSON.parse(raw);if(!validate(state))throw Error('invalid')}else state=freshBudget()}catch(e){state=blank();storageOK=false}
 function save(){if(snPrivate){snPrivateSave(snPrivate);return;}try{localStorage.setItem(STORE,JSON.stringify(state));storageOK=true}catch(e){storageOK=false;toast('Brauzer yaddaşı əlçatan deyil. Ehtiyat nüsxə ixrac et.',true)}}
 let toastTimer;function toast(msg,error=false){let el=$('toast');el.textContent=msg;el.className='toast show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='toast',3500)}
 function normalize(s){return s.toLocaleLowerCase('az').normalize('NFC').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
@@ -532,8 +702,8 @@ let editingSub=null;function openSub(s=null){editingSub=s?.id||null;$('subModalT
 $('newSub').onclick=()=>openSub();$('subForm').addEventListener('submit',e=>{e.preventDefault();let name=$('subName').value.trim(),amount=Number($('subAmount').value),next=$('subDate').value;if(!name||!validAmount(amount)||!validDate(next))return toast('Məlumatları yoxla.',true);let old=state.subs.find(x=>x.id===editingSub),s={id:old?.id||uid(),name,amount,next,anchor:old&&old.next===next?old.anchor:dateOf(next).getDate()};if(old)state.subs=state.subs.map(x=>x.id===old.id?s:x);else state.subs.push(s);save();$('subModal').close();render();toast('Abunəlik yadda saxlanıldı.')});
 function pay(id){let s=state.subs.find(x=>x.id===id);if(!s)return;let period=s.next;if(state.expenses.some(x=>x.subId===id&&x.period===period)){s.next=nextMonth(s.next,s.anchor);save();render();return toast('Bu dövr artıq qeyd edilib. Növbəti tarix yeniləndi.')}if(!confirm(`${s.name} üçün ${money(s.amount)} ödənişini bu gün xərcə əlavə edək?`))return;state.expenses.push({id:uid(),name:s.name,amount:s.amount,date:today(),category:'subscriptions',subId:id,period});s.next=nextMonth(s.next,s.anchor);save();render();toast('Ödəniş qeyd edildi. Növbəti tarix yeniləndi.')}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.view||d.go)go(d.view||d.go);if(d.example){$('quickInput').value=d.example;$('quickInput').focus()}if(d.close)$(d.close).close();if(d.editExp)openExp(state.expenses.find(x=>x.id===d.editExp));if(d.delExp&&confirm('Bu xərc silinsin? Abunəliyin növbəti tarixi avtomatik geri çəkilmir.')){state.expenses=state.expenses.filter(x=>x.id!==d.delExp);save();render();toast('Xərc silindi.')}if(d.editSub)openSub(state.subs.find(x=>x.id===d.editSub));if(d.delSub&&confirm('Abunəlik silinsin? Keçmiş ödənişlər saxlanacaq.')){state.subs=state.subs.filter(x=>x.id!==d.delSub);save();render();toast('Abunəlik silindi.')}if(d.paySub)pay(d.paySub)});
-for(let id of ['searchExpense','filterCategory','filterMonth'])$(id).addEventListener(id==='searchExpense'?'input':'change',renderExpenses);$('settingsForm').addEventListener('submit',e=>{e.preventDefault();state.budget=Number($('budgetInput').value);state.threshold=Number($('thresholdInput').value);state.reminderDays=Number($('daysInput').value);save();render();toast('Ayarlar yadda saxlanıldı.')});
-function reset(s){state=s;v3Data();v4Data();v5Data();v5ResetTransient();if($('chatLog'))$('chatLog').replaceChildren(Object.assign(document.createElement('div'),{className:'chat-msg bot',textContent:'Salam! Yeni büdcən haqqında sual ver.'}));save();go('dashboard');toast(s.demo?'Nümayiş məlumatları yükləndi.':'Yeni büdcə hazırdır.')} $('clearDemo').onclick=()=>{if(confirm('Nümayiş rejimindəki bütün qeydlər (əlavə etdiklərin də) silinəcək. Davam edək?'))reset(blank())};$('demoBtn').onclick=()=>{if(confirm('Mövcud bütün məlumatlar nümunə məlumatları ilə əvəz olunacaq. Davam edək?'))reset(demo())};$('resetBtn').onclick=()=>{if(confirm('Bütün məlumatlar silinsin?'))reset(blank())};
+for(let id of ['searchExpense','filterCategory','filterMonth'])$(id).addEventListener(id==='searchExpense'?'input':'change',renderExpenses);$('settingsForm').addEventListener('submit',e=>{e.preventDefault();delete state.needsBudget;state.budget=Number($('budgetInput').value);state.threshold=Number($('thresholdInput').value);state.reminderDays=Number($('daysInput').value);save();render();toast('Ayarlar yadda saxlanıldı.')});
+function reset(s){state=s;v3Data();v4Data();v5Data();v5ResetTransient();if($('chatLog'))$('chatLog').replaceChildren(Object.assign(document.createElement('div'),{className:'chat-msg bot',textContent:'Salam! Yeni büdcən haqqında sual ver.'}));save();go('dashboard');toast(s.demo?'Nümayiş məlumatları yükləndi.':'Yeni büdcə hazırdır.')} $('clearDemo').onclick=()=>{if(confirm('Nümayiş rejimindəki bütün qeydlər (əlavə etdiklərin də) silinəcək. Davam edək?'))reset(freshBudget())};$('demoBtn').onclick=()=>{if(confirm('Mövcud bütün məlumatlar nümunə məlumatları ilə əvəz olunacaq. Davam edək?'))reset(demo())};$('resetBtn').onclick=()=>{if(confirm('Bütün məlumatlar silinsin?'))reset(freshBudget())};
 function download(name,contents,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([contents],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('backupBtn').onclick=()=>download('spendnote-'+today()+'.json',JSON.stringify(state,null,2),'application/json');$('csvBtn').onclick=()=>{let quote=s=>'"'+String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';let lines=[['Tarix','Ad','Kateqoriya','Məbləğ (AZN)'],...sorted(state.expenses).map(x=>[x.date,x.name,CATS[x.category].name,x.amount.toFixed(2)])];download('spendnote-xercler-'+today()+'.csv','\ufeff'+lines.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw Error();let s=JSON.parse(await f.text());if(!validate(s))throw Error();if(confirm('Cari məlumatlar bu ehtiyat nüsxə ilə əvəz olunsun?')){state=s;v3Data();v4Data();v5Data();v5ResetTransient();$('chatLog').replaceChildren(Object.assign(document.createElement('div'),{className:'chat-msg bot',textContent:'Məlumatlar bərpa edildi. Yeni sual ver.'}));save();render();toast('Məlumatlar bərpa edildi.')}}catch{toast('Ehtiyat nüsxənin formatı düzgün deyil.',true)}finally{e.target.value=''}};
 let recognition=null; $('micBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Bu brauzer səs tanımanı dəstəkləmir. Chrome/Edge-də yoxla və ya mətn yaz.',true);if(recognition){recognition.stop();return}try{let r=new SR();recognition=r;r.lang=document.documentElement.lang==='en'?'en-US':'az-AZ';r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>{$('micBtn').classList.add('listening');$('micBtn').setAttribute('aria-label','Səs yazısını dayandır');toast('Dinləyirəm…')};r.onresult=e=>{$('quickInput').value=e.results[0][0].transcript;$('quickInput').focus();toast('Səs mətnə çevrildi. Təhlil et düyməsini seç.')};r.onerror=e=>toast('Səs tanıma alınmadı ('+e.error+'). Mətnlə davam edə bilərsən.',true);r.onend=()=>{recognition=null;$('micBtn').classList.remove('listening');$('micBtn').setAttribute('aria-label','Səslə daxil et')};r.start()}catch{recognition=null;toast('Mikrofonu işə salmaq mümkün olmadı.',true)}};
 /* SpendNote Intelligence 2 — local, explainable models. No API key required. */
@@ -2505,6 +2675,19 @@ const snPatterns=[
  [/^Son müşahidə: (.+) · dəyişmə (.+)$/u,'Latest observation: $1 · change $2']
 ];
 function snTranslateCore(value){
+ if(value==='Abunəliklər əlavə olunduqda məbləğ bölgüsü görünəcək.')return 'Add subscriptions to see the breakdown.';
+ if(value==='Xərc geri alındı.')return 'Expense undone.';
+ if(typeof value==='string'&&value.includes(' · ')){
+  const parts=value.split(' · ');
+  if(parts.length===2 && Object.values(CATS).some(c=>c.name===parts[0])){
+   return snTranslateCore(parts[0])+' · '+snTranslateCore(parts[1]);
+  }
+  const due=parts[1].match(/^(\d+) gün (qalıb|gecikib)$/);
+  if(parts.length===2 && (due||parts[1]==='Bu gün')){
+   const status=due?due[1]+(due[1]==='1'?' day ':' days ')+(due[2]==='qalıb'?'left':'overdue'):'Today';
+   return snTranslateCore(parts[0])+' · '+status;
+  }
+ }
  const s=String(value);if(Object.hasOwn(SN_EN,s))return SN_EN[s];
  for(const [pat,replacement] of snPatterns)if(pat.test(s))return s.replace(pat,replacement);
  let out=s.replace(snLongRegex,k=>SN_EN[k]);
@@ -2517,7 +2700,7 @@ function snTranslateCore(value){
 function snTr(value){if(snLanguage!=='en'||typeof value!=='string')return value;const trimmed=value.trim();if(!trimmed)return value;const out=snTranslateCore(trimmed);return value.slice(0,value.indexOf(trimmed))+out+value.slice(value.indexOf(trimmed)+trimmed.length);}
 function snLocaleSearch(value){return snLanguage==='en'?value+' '+snTr(value):value;}
 const snOriginalTexts=new Map(),snOriginalAttrs=new Map();
-const snTextSkip='script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
+const snTextSkip='[lang=az]:not(html),[lang=en]:not(html),#dayBalance,.day-row,script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
 function snUserStrings(){const out=new Set();function walk(v){if(!v||typeof v!=='object')return;for(const [k,x] of Object.entries(v)){if(typeof x==='string'&&['name','store','product','account','note','memory','evidence','detail','unit','text','description','username'].includes(k)&&x.trim())out.add(x.trim());else if(typeof x==='object')walk(x);}}walk(state);return out;}
 function snProtectText(parent,value,users){
  if(!parent)return value;
@@ -2769,7 +2952,7 @@ async function snDeviceOpen(name,password,register){
  const salt=register?crypto.getRandomValues(new Uint8Array(16)):v4Bytes(doc.salt);
  const key=await snDeriveKey(password,salt);
  const profile={name,slot,raw,key,salt:v4B64(salt),queue:Promise.resolve(),pending:0};
- let data=blank();
+ let data=freshBudget();
  if(register){
   await snSeal(profile,JSON.stringify(data));
  }else{
@@ -2808,7 +2991,7 @@ async function snCheckLink(){
  if(!u?.localId||u.email?.toLowerCase()!==authEmail.toLowerCase())throw Error('EXPIRED_LINK');
  if(u.emailVerified!==true)return false;
  const slot='spendnote.firebase.'+await snID(snFirebase.projectId+'/'+u.localId);
- const raw=localStorage.getItem(slot),data=raw===null?blank():JSON.parse(raw);
+ const raw=localStorage.getItem(slot),data=raw===null?freshBudget():JSON.parse(raw);
  if(!validate(data))throw Error('STORAGE');
  STORE=slot;
  snCloudUser=u.email;
@@ -3132,7 +3315,7 @@ document.body.append(editBudget);
 $('snBudgetEdit').onclick=()=>{
  editBudget.innerHTML=`<form><h2>${at('Aylıq büdcə','Monthly budget')}</h2><label>${at('Məbləğ','Amount')} (₼)<input required type="number" inputmode="decimal" min="1" max="100000000" step=".01" value="${state.budget}"></label><div><button type="button" class="btn alt">${at('Bağla','Close')}</button><button class="btn" type="submit">${at('Saxla','Save')}</button></div></form>`;
  editBudget.querySelector('button').onclick=()=>editBudget.close();
- editBudget.querySelector('form').onsubmit=e=>{e.preventDefault();state.budget=editBudget.querySelector('input').valueAsNumber;save();render();editBudget.close();};
+ editBudget.querySelector('form').onsubmit=e=>{e.preventDefault();delete state.needsBudget;state.budget=editBudget.querySelector('input').valueAsNumber;save();render();editBudget.close();};
  editBudget.showModal();editBudget.querySelector('input').select();
 };
 const coastRender=render;
@@ -3147,5 +3330,219 @@ render=()=>{
  });
 };
 
-render();snStudioActivate(document.getElementById('view-dashboard'));save();if(!storageOK)toast('Yerli yaddaş əlçatan deyil.',true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+/* The everyday view reuses the same state, account, forms and history as Full. */
+(()=>{
+ const root=document.documentElement,side=document.querySelector('.sidebar');
+ const ui=(parent,tag,id,markup='',first=false)=>{
+  const el=document.createElement(tag);el.id=id;el.innerHTML=markup;
+  if(first)parent.prepend(el);else parent.append(el);
+  return el;
+ };
+ const both=(az,en)=>`<span lang="az">${az}</span><span lang="en">${en}</span>`;
+ const key='spendnote.display.v1';
+ let simple=true;
+ try{simple=localStorage.getItem(key)!=='full';}catch{}
+ const mode=ui(side,'div','dayMode',`<button id="snSimple" type="button">${both('Sadə','Simple')}</button><button id="snFull" type="button">${both('Tam','Full')}</button>`);
+ $('snNav').before(mode);
+ const primary=ui(side,'nav','dayNav');
+ const routes=[['dashboard','home','İcmal','Overview'],['expenses','list','Xərclər','Expenses'],['subscriptions','repeat','Abunəliklər','Subscriptions'],['analytics','chart','Hesabat','Reports'],['settings','settings','Ayarlar','Settings']];
+ primary.innerHTML=routes.map(([id,symbol,az,en])=>`<button data-go="${id}">${icon(symbol)}${both(az,en)}</button>`).join('')+
+ `<button id="dayMore">${icon('spark')}${both('Bütün alətlər','All tools')}</button>`;
+ $('dayMore').onclick=prismOpenSearch;
+ const top=document.querySelector('.top-actions');
+ const preferences=ui(top,'button','dayPrefs',icon('settings'));
+ preferences.type='button';preferences.setAttribute('aria-expanded','false');
+ const prefs=ui(top,'div','dayOptions');prefs.hidden=true;preferences.setAttribute('aria-controls',prefs.id);
+ const options=[$('snLanguage'),$('v3Theme'),$('auroraMotionToggle')];
+ const slots=options.map(el=>{const anchor=document.createComment('original location');el.before(anchor);return anchor;});
+ function closePrefs(){prefs.hidden=true;preferences.setAttribute('aria-expanded','false');}
+ preferences.onclick=()=>{prefs.hidden=!prefs.hidden;preferences.setAttribute('aria-expanded',String(!prefs.hidden));};
+ document.addEventListener('click',e=>{if(!prefs.contains(e.target)&&!preferences.contains(e.target))closePrefs();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prefs.hidden){closePrefs();preferences.focus();}});
+ const subDock=prismDock.querySelector('[data-prism-dock=action]');
+ const dockMarkup=subDock.innerHTML;
+ subDock.addEventListener('click',e=>{if(simple){e.stopPropagation();go('subscriptions');}});
+ // Keep the original illustration and expense form. Move only their visible positions.
+ const hero=coastHome.querySelector('.hero'),copy=hero.querySelector('.sn-hero-copy');
+ const summary=ui(hero,'div','daySummary');
+ const entry=ui(coastHome,'section','dayEntry',`<div class="day-head"><h2>${both('Xərc əlavə et','Add an expense')}</h2><button id="dayManual">${icon('edit')}${both('Əllə yaz','Enter manually')}</button></div>`);
+ hero.after(entry);
+ const quick=$('quickForm'),chips=copy.querySelector('.examples'),check=quick.querySelector('[type=submit]');
+ const oldCheck=check.innerHTML,defaults=chips.innerHTML;
+ const startFromReport=ui($('forecast').parentElement,'button','dayFromReport',both('Büdcəni təyin et','Set your budget'));
+ startFromReport.className='btn';startFromReport.onclick=()=>{go('dashboard');amount.focus();};
+ const hint=ui(entry,'div','dayHint');hint.setAttribute('aria-live','polite');
+ const rows=coastRecent;
+ rows.classList.add('dayLists');
+ const setup=ui(summary,'form','daySetup',`<h2>${both('Bu ay üçün büdcən nə qədərdir?','What’s your budget this month?')}</h2>
+ <div class="day-limit"><label for="dayLimit">${both('Aylıq büdcə','Monthly budget')}</label><input id="dayLimit" inputmode="decimal" maxlength="12" required autocomplete="off" value="600"><b>₼</b>
+ <button type="submit">${both('Başla','Start')} ${icon('arrow')}</button></div>
+ <div class="day-presets">${[300,600,1000].map(n=>'<button type="button" data-limit="'+n+'">'+n+' ₼</button>').join('')}
+ <button type="button" id="snTryDemo">${both('Nümunəyə bax','Try a demo')}</button></div><div id="daySpent"></div><div id="dayError" role="alert"></div>`);
+ const balance=ui(summary,'div','dayBalance');
+ const amount=$('dayLimit');
+ amount.addEventListener('focus',()=>amount.select());
+ const firstData=()=>JSON.stringify({...freshBudget(),v4:v4Blank(),v5:v5Blank(),v3:{income:[],goals:[],limits:{}}});
+ const pristine=()=>state.needsBudget&&!snSigned()&&JSON.stringify(state)===firstData();
+ function updateBalance(){
+  const first=!!state.needsBudget&&!state.demo;
+  root.classList.toggle('day-unset',first);
+  setup.hidden=!first;balance.hidden=first;
+  $('snTryDemo').hidden=!pristine();
+  if(first){
+   const used=metrics().used;
+   $('daySpent').textContent=used?at('Bu ay xərcləmisən','Spent this month')+' · '+money(used):'';
+   return;
+  }
+  const m=metrics(),used=m.used,left=m.remaining,over=left<0;
+  const pct=Math.min(100,Math.round(100*used/state.budget));
+  const planned=sum(m.xs.filter(x=>x.date>today()));
+  balance.innerHTML=`<div class="day-balance-title">${over?at('Büdcədən artıq','Over budget'):at('Bu ay qalıb','Left this month')}
+   <button id="dayEdit">${icon('edit')}${at('Dəyiş','Edit')}</button></div>
+   <strong>${money(Math.abs(left))}</strong>
+   <div class="day-track" aria-hidden="true"><i style="width:${pct}%;background:${over?'#ff9878':'#90eccf'}"></i></div>
+   <div class="day-values"><span>${at('Xərclər','Expenses')} <b>${money(used)}</b></span><span>${at('Büdcə','Budget')} <b>${money(state.budget)}</b></span></div>
+   ${planned?'<small>'+at('Gələcək tarixli xərclər də daxildir','Includes future expenses')+' · '+money(planned)+'</small>':''}`;
+  $('dayEdit').onclick=()=>$('snBudgetEdit').click();
+ }
+ setup.addEventListener('click',e=>{
+  if(e.target.dataset.limit){amount.value=e.target.dataset.limit;$('dayError').textContent='';amount.focus();}
+ });
+ setup.onsubmit=e=>{
+  e.preventDefault();
+  const txt=amount.value.trim().replace(',','.'),n=Number(txt);
+  if(!/^\d+(?:\.\d{1,2})?$/.test(txt)||!validAmount(n)||n<1){
+   $('dayError').textContent=at('1–100 000 000 ₼ arası məbləğ yaz.','Enter an amount from 1 to 100,000,000 AZN.');amount.focus();return;
+  }
+  state.budget=n;delete state.needsBudget;amount.value='600';$('dayError').textContent='';
+  save();render();$('quickInput').focus({preventScroll:true});
+ };
+ $('snTryDemo').onclick=()=>{if(pristine()){amount.value='600';reset(demo());}};
+ $('dayManual').onclick=()=>openExp();
+ function emptyAction(target,title,action,fn){
+  const button=document.createElement('button');button.type='button';button.className='day-empty';
+  button.innerHTML=`<span>${title}</span><b>${icon('plus')}${action}</b>`;
+  button.onclick=fn;target.replaceChildren(button);
+ }
+ function recent(){
+  if(!simple)return;
+  const xs=sorted(state.expenses).slice(0,5),ss=dueSubs().slice(0,5);
+  for(const [list,items,edit] of [[$('recentRows'),xs,openExp],[$('upcomingRows'),ss,openSub]]){
+   list.querySelectorAll('.row').forEach((row,i)=>{
+    row.querySelector('.day-row')?.remove();
+    const b=document.createElement('button');b.type='button';b.className='day-row';
+    b.setAttribute('aria-label',at('Düzəlt','Edit')+' '+items[i].name+' '+money(items[i].amount));
+    b.onclick=()=>edit(items[i]);row.append(b);
+   });
+  }
+  if(!xs.length)emptyAction($('recentRows'),at('Hələ xərcin yoxdur.','No expenses yet.'),at('İlk xərci yaz','Add your first expense'),()=>openExp());
+  if(!ss.length)emptyAction($('upcomingRows'),at('İnternet, telefon, musiqi…','Internet, phone, music…'),at('Abunəlik əlavə et','Add a subscription'),()=>openSub());
+  const seen=new Set();
+  const repeat=xs.filter(x=>{if(x.subId||x.date>today()||seen.has(x.name))return false;seen.add(x.name);return true;}).slice(0,3);
+  chips.replaceChildren();
+  const label=document.createElement('span');
+  label.textContent=repeat.length&&!state.demo?at('Təkrarla','Repeat'):at('Məsələn','Try');
+  chips.append(label);
+  const picks=repeat.length&&!state.demo?repeat:[
+   {name:at('Kofe','Coffee'),amount:4,category:'food'},
+   {name:at('Taksi','Taxi'),amount:8,category:'transport'},
+   {name:at('Market','Groceries'),amount:25,category:'shopping'}];
+  for(const x of picks){
+   const b=document.createElement('button');b.type='button';
+   b.textContent=x.name+' · '+Number(x.amount)+' ₼';
+   b.onclick=()=>openExp(null,{name:x.name,amount:x.amount,category:x.category,date:today(),known:true});
+   chips.append(b);
+  }
+ }
+ function preview(){
+  const raw=$('quickInput').value.trim();hint.textContent='';
+  if(!simple||!raw)return;
+  const items=parseMany(raw),x=items[0];
+  if(!x)return;
+  if(items.length>1)hint.textContent=at('Yoxlanacaq xərclərin sayı','Expenses to review')+' · '+items.length;
+  else if(!x.amount)hint.textContent=at('Məbləği də yaz, məsələn, 4,50 ₼','Add an amount, e.g. 4.50 AZN');
+  else hint.textContent=[money(x.amount),snTr(CATS[x.category].name),x.date===today()?at('Bu gün','Today'):snTr(fmtDate(x.date))].join('  ·  ');
+ }
+ $('quickInput').addEventListener('input',preview);
+ const baseOpen=openExp;
+ let editedCategory=false;
+ openExp=(x=null,p=null)=>{
+  baseOpen(x,p);editedCategory=false;
+  if(!simple)return;
+  const info=$('aiInfo');info.hidden=!p;
+  if(p)info.textContent=p.multiple?at('Bir neçə məbləğ var. İlk məbləği yoxla.','Multiple amounts found. Check the first amount.'):at('Saxlamazdan əvvəl məbləği və kateqoriyanı yoxla.','Check the amount and category before saving.');
+  $('expenseModalTitle').textContent=x?at('Xərci düzəlt','Edit expense'):at('Yeni xərc','New expense');
+  (p?(p.amount?$('expenseForm').querySelector('[type=submit]'):$('expAmount')):$('expName')).focus();
+ };
+ $('expAmount').inputMode='decimal';$('subAmount').inputMode='decimal';
+ $('expCategory').addEventListener('change',()=>editedCategory=true);
+ $('expName').addEventListener('input',()=>{
+  if(!simple||editingExp||editedCategory)return;
+  const guess=classify($('expName').value);
+  $('expCategory').value=guess.known?guess.category:'other';
+ });
+ // Undo only the last new entry, while its exact state still matches.
+ $('expenseForm').addEventListener('submit',()=>{
+  if(!simple||editingExp)return;
+  const owner=state,count=owner.expenses.length,previous=owner.learned.slice();
+  $('expenseForm').addEventListener('submit',()=>{
+   if(owner!==state||owner.expenses.length!==count+1||!storageOK)return;
+   const el=$('toast'),snapshot=JSON.stringify(owner),item=owner.expenses[count];
+   el.textContent=money(item.amount)+' · '+at('Saxlanıldı','Saved');
+   const undo=document.createElement('button');undo.type='button';undo.textContent=at('Geri al','Undo');
+   undo.onclick=()=>{
+    if(owner!==state||JSON.stringify(owner)!==snapshot)return;
+    owner.expenses.pop();owner.learned=previous;save();render();toast(at('Xərc geri alındı.','Expense undone.'));
+   };
+   el.append(undo);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.className='toast';el.replaceChildren();},7000);
+  },{once:true});
+ },true);
+ const oldLanguage=snSetLanguage,oldRender=render;
+ function updateLabels(){
+  preferences.setAttribute('aria-label',at('Dil və görünüş','Language and appearance'));
+  primary.setAttribute('aria-label',at('Əsas menyu','Main navigation'));
+  if(simple){
+   check.innerHTML=at('Yoxla','Review')+icon('arrow');
+   $('quickInput').placeholder=at('Məsələn, kofe 4,50','e.g. coffee 4.50');
+   subDock.innerHTML=icon('repeat')+'<span>'+at('Abunələr','Bills')+'</span>';
+  }
+  if(simple){updateBalance();recent();preview();}
+ }
+ function showMode(){
+  root.classList.toggle('day-simple',simple);
+  $('snFull').setAttribute('aria-pressed',String(!simple));$('snSimple').setAttribute('aria-pressed',String(simple));
+  closePrefs();snSetMobileMenu(false);
+  if(simple){
+   entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
+  }else{
+   copy.append(quick,chips);chips.innerHTML=defaults;check.innerHTML=oldCheck;subDock.innerHTML=dockMarkup;
+   options.forEach((el,i)=>slots[i].after(el));
+   $('quickInput').placeholder=at('Məsələn, kofe 4 ₼','e.g. coffee 4 AZN');
+  }
+  updateLabels();
+ }
+ function choose(value){
+  if(simple===value)return;
+  simple=value;try{localStorage.setItem(key,simple?'simple':'full');}catch{}
+  showMode();render();
+  if(simple&&!routes.some(r=>r[0]===view))go('dashboard');
+ }
+ $('snSimple').onclick=()=>choose(true);$('snFull').onclick=()=>choose(false);
+ snSetLanguage=lang=>{oldLanguage(lang);updateLabels();};
+ let owner=state;
+ render=()=>{
+  oldRender();
+  if(owner!==state){owner=state;amount.value=String(state.budget);$('dayError').textContent='';}
+  for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
+  if(simple){
+   subDock.setAttribute('aria-current',view==='subscriptions'?'page':'false');
+   updateBalance();recent();preview();
+  }
+ };
+ const dockState=prismDockState;
+ prismDockState=v=>{dockState(v);if(simple)subDock.setAttribute('aria-current',v==='subscriptions'?'page':'false');};
+ showMode();
+})();
+
+render();snStudioActivate(document.getElementById('view-dashboard'));if(storageOK)save();if(!storageOK)toast('Yerli yaddaş əlçatan deyil.',true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 </script></body></html>

@@ -42,7 +42,7 @@ document.body.append(editBudget);
 $('snBudgetEdit').onclick=()=>{
  editBudget.innerHTML=`<form><h2>${at('Aylıq büdcə','Monthly budget')}</h2><label>${at('Məbləğ','Amount')} (₼)<input required type="number" inputmode="decimal" min="1" max="100000000" step=".01" value="${state.budget}"></label><div><button type="button" class="btn alt">${at('Bağla','Close')}</button><button class="btn" type="submit">${at('Saxla','Save')}</button></div></form>`;
  editBudget.querySelector('button').onclick=()=>editBudget.close();
- editBudget.querySelector('form').onsubmit=e=>{e.preventDefault();state.budget=editBudget.querySelector('input').valueAsNumber;save();render();editBudget.close();};
+ editBudget.querySelector('form').onsubmit=e=>{e.preventDefault();delete state.needsBudget;state.budget=editBudget.querySelector('input').valueAsNumber;save();render();editBudget.close();};
  editBudget.showModal();editBudget.querySelector('input').select();
 };
 const coastRender=render;

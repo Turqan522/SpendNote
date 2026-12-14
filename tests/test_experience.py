@@ -10,6 +10,8 @@ with sync_playwright() as p:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.on("dialog",lambda d:d.accept())
     page.goto(Path(__file__).resolve().parents[1].joinpath("index.html").as_uri())
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     assert page.locator("#view-dashboard .hero > svg.coast").is_visible()
     assert page.locator("#snDashboardTrend svg").is_visible()
     assert page.locator("#snDashboardBudget .sn-measure").count()==3

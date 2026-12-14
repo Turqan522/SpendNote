@@ -10,6 +10,8 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     page.wait_for_function("document.querySelector('#auroraFilm').readyState>=2",timeout=10000)
     assert page.evaluate("document.querySelector('#auroraFilm').videoWidth")==240
     assert page.evaluate("document.querySelector('#auroraFilm').duration")==6

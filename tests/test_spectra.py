@@ -8,6 +8,8 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(Path(__file__).resolve().parents[1].joinpath("index.html").as_uri())
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     assert page.locator("#spectraLaunch,#spectraDialog").count()==0
     assert page.locator(".spectra-glass").count()==14
     before=page.evaluate("JSON.stringify(state)")

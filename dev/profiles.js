@@ -56,7 +56,7 @@ async function snDeviceOpen(name,password,register){
  const salt=register?crypto.getRandomValues(new Uint8Array(16)):v4Bytes(doc.salt);
  const key=await snDeriveKey(password,salt);
  const profile={name,slot,raw,key,salt:v4B64(salt),queue:Promise.resolve(),pending:0};
- let data=blank();
+ let data=freshBudget();
  if(register){
   await snSeal(profile,JSON.stringify(data));
  }else{
@@ -95,7 +95,7 @@ async function snCheckLink(){
  if(!u?.localId||u.email?.toLowerCase()!==authEmail.toLowerCase())throw Error('EXPIRED_LINK');
  if(u.emailVerified!==true)return false;
  const slot='spendnote.firebase.'+await snID(snFirebase.projectId+'/'+u.localId);
- const raw=localStorage.getItem(slot),data=raw===null?blank():JSON.parse(raw);
+ const raw=localStorage.getItem(slot),data=raw===null?freshBudget():JSON.parse(raw);
  if(!validate(data))throw Error('STORAGE');
  STORE=slot;
  snCloudUser=u.email;

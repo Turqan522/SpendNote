@@ -55,6 +55,7 @@ with sync_playwright() as p:
     page.route('**/*',stub)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base)
+    page.locator("#snTryDemo").click()
     guest=page.evaluate("localStorage.getItem(STORE)")
     def click(id): page.locator(id).click()
     submit='#snAuthForm button[type=submit]'
@@ -78,7 +79,9 @@ with sync_playwright() as p:
     page.evaluate("window.dispatchEvent(new Event('focus'))")
     expect(page.locator('#snAccountTrigger')).to_contain_text('Account')
     assert page.evaluate("!state.demo && STORE.startsWith('spendnote.firebase.')")
-    page.evaluate('state.budget=829;save()')
+    expect(page.locator("#daySetup")).to_be_visible()
+    page.fill("#dayLimit","829")
+    click("#daySetup [type=submit]")
     page.reload()
     expect(page.locator('#snAccountTrigger')).to_contain_text('Account')
     assert page.evaluate('state.budget')==829

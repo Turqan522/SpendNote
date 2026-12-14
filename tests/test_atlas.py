@@ -9,6 +9,8 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url)
+    page.locator("#snTryDemo").click()
+    page.locator("#snFull").click()
     assert page.locator(".atlas-depth").count()==14
     expect(page.locator("#atlasOverview .atlas-meter")).to_have_count(2)
     expected=page.evaluate("money(v3Facts().spent)+' / '+money(state.budget)")
