@@ -1,3 +1,4 @@
+let snLastRecipient='';
 // Static hosting. Only the project owner controls the Firebase configuration.
 // Credentials are never routed to a configurable endpoint.
 let snFirebase=null, snProvider='device', snPrivate=null, snCloudUser='', snPendingToken='';
@@ -105,8 +106,9 @@ async function snCheckLink(){
 async function snSendLink(){
  const sent=await snFirebaseRequest('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:snPendingToken});
  if(sent.email?.toLowerCase()!==authEmail.toLowerCase())throw Error('PROVIDER');
+ snLastRecipient=authEmail.toLowerCase();
  authResendAt=Date.now()+60000;
- authStatus(at('Təsdiq məktubu göndərildi. Spam qovluğunu da yoxla.','Verification email sent. Check spam too.'));
+ authStatus(at('Təsdiq məktubu istənildi. Spam qovluğunu yoxla və Gmail-də in:anywhere from:noreply@spendnote-f2999.firebaseapp.com axtar.','Verification email sent. Check spam too.'));
 }
 async function snFirebaseSubmit(mode,password){
  if(mode==='link'){
@@ -120,11 +122,19 @@ async function snFirebaseSubmit(mode,password){
   authStatus(at('Hesab varsa, şifrəni yeniləmək üçün e-poçtunu yoxla.','If the account exists, check your email to reset the password.'));
   return;
  }
- const result=await snFirebaseRequest(mode==='register'?'signUp':'signInWithPassword',{email:authEmail,password,returnSecureToken:true});
+ let result;
+ try{result=await snFirebaseRequest(mode==='register'?'signUp':'signInWithPassword',{email:authEmail,password,returnSecureToken:true});}
+ catch(e){
+  if(mode!=='register'||e.message!=='ACCOUNT_EXISTS')throw e;
+  authMode='login';authRender();
+  authStatus(at('Bu ünvan artıq qeydiyyatdadır. Şifrəni yazıb daxil ol. Ünvan təsdiqlənməyibsə, yeni məktub göndəriləcək.','Already registered. Sign in to receive a new email if verification is pending.'));
+  return;
+ }
  if(!result.idToken)throw Error('PROVIDER');
  snPendingToken=result.idToken;
  if(mode==='login'&&await snCheckLink())return;
+ if(snLastRecipient!==authEmail.toLowerCase())authResendAt=0;
  authMode='link';authRender();
- if(mode==='register')await snSendLink();
- else authStatus(at('Ünvan təsdiqlənməyib. Lazımdırsa, yeni məktub istə.','Email not verified. Request another email if needed.'));
+ if(mode==='register'||Date.now()>=authResendAt)await snSendLink();
+ else authStatus(at('Son məktubdakı keçidi aç. Spam qovluğunu da yoxla.','Open the latest email link. Check spam too.'));
 }

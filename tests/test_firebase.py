@@ -96,6 +96,17 @@ with sync_playwright() as p:
     click(submit)
     expect(page.locator('#snAccountTrigger')).to_contain_text('Account')
     assert page.evaluate('state.budget')==829
+    click('#snAccountTrigger')
+    click('#snAuthSignOut')
+    page.wait_for_function('!snSigned()')
+    verified=False
+    click('#snAccountTrigger')
+    page.fill('#snAuthEmail',address)
+    page.fill('#snAuthPassword',password)
+    click(submit)
+    expect(page.locator('#snAuthStatus')).to_contain_text('Verification email sent')
+    assert sent[-3:]==['signInWithPassword','lookup','sendOobCode']
+    assert not page.evaluate('snSigned()')
     data=page.evaluate('JSON.stringify([localStorage,sessionStorage])')
     assert password not in data and 'must-never-persist' not in data
     assert not errors,errors
