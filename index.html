@@ -220,12 +220,167 @@ html[lang=en] .sn-nav-group-label{font-size:8.5px;letter-spacing:.7px}html[lang=
 html[lang=en] .sn-account-trigger{font-size:10px}@media(max-width:850px){.sn-account-trigger{min-height:30px;padding:6px 8px}.top-actions .sn-account-trigger span{display:none}.sn-auth-grid{min-height:0}}@media(max-width:620px){.sn-auth{border-radius:17px}.sn-auth-grid{grid-template-columns:minmax(0,1fr)}.sn-auth-art{padding:17px 19px;min-height:132px;gap:8px}.sn-auth-art h2{font-size:21px;margin:0}.sn-auth-art p{font-size:11px;margin-top:5px}.sn-auth-orbit,.sn-auth-footer-art{display:none}.sn-auth-brand{font-size:16px}.sn-auth-brand svg{width:23px;height:23px}.sn-auth-content{padding:16px 19px 20px}.sn-auth h3{font-size:20px}.sn-auth-top{margin-bottom:7px}}
 html.aurora-still .sn-auth-orbit .auth-ring{animation:none!important}@media(prefers-reduced-motion:reduce){.sn-auth[open],.sn-auth-orbit .auth-ring{animation:none!important}}
 
+/* SpendNote dashboard and account layouts */
+body .main{padding-top:24px}
+.main .top{padding-bottom:14px;gap:12px;margin-bottom:16px}
+.main .top h1{font-size:clamp(24px,2.4vw,34px);letter-spacing:-1.3px}
+.main .top .avatar,.top .aurora-trail,.main .top #monthLabel,.side-bottom,.aurora-group-number,.main:has(#view-dashboard:not([hidden])) .lumen-routebar{display:none!important}
+.top-actions #snAccountTrigger{order:8;min-height:40px;border:0;border-radius:12px;background:#10363a;color:#f2fffb;padding:9px 16px;font-size:13px}
+.top-actions #snAccountTrigger span{display:inline}
+.top-actions #snAccountTrigger:hover{background:#086d5e}
+.top-actions #newExpense{min-height:40px;font-size:13px}
+.top-actions #auroraMotionToggle{min-width:38px;justify-content:center}
+.top-actions .aurora-motion-text{display:none}
+.sidebar .nav button{font-size:13px}
+.sidebar .sn-nav-group-label{letter-spacing:1.1px;font-size:10px}
+.sidebar .nav button.active{background:#b6f5d6;color:#0a3734;border-color:transparent}
+.sidebar .nav button.active:before{display:none}
+#demoBanner:not([hidden]){display:flex;align-items:center;justify-content:space-between;color:var(--ink);background:var(--paper);border:1px dashed var(--line);border-radius:15px;padding:9px 12px 9px 17px;font-size:13px;margin:0 0 14px;gap:8px}
+#demoBanner #clearDemo,#snBudgetEdit{border-radius:9px;font-size:12px;text-decoration:none;font-weight:700;padding:8px 12px;background:var(--mint);color:var(--green)}
+#demoBanner #clearDemo:after{content:' →'}
+#view-dashboard .hero.sn-hero-grid{padding:22px 28px 22px 34px;min-height:286px;grid-template-columns:minmax(0,1.44fr) minmax(242px,1fr);border:0;border-radius:26px;background:#092632;isolation:isolate;box-shadow:0 14px 36px -20px #00423482}
+#view-dashboard .hero.aurora-hero>.aurora-scrim{background:radial-gradient(ellipse at 84% 45%,#11bc9040,transparent 43%),linear-gradient(104deg,#061d2afc 5%,#0b303af5 46%,#145a52aa)}
+#view-dashboard .hero .sn-hero-copy{padding:0}
+#view-dashboard .sn-motion>svg{max-width:385px;width:100%;filter:drop-shadow(0 14px 16px #000d1640)}
+#view-dashboard .sn-motion .sn-motion-replay{top:auto;bottom:4px}
+#view-dashboard .sn-hero-copy>p,#view-dashboard .sn-hero-copy>.eyebrow,#view-dashboard .infinity-chapter,#view-dashboard .lumen-film-caption{display:none}
+#view-dashboard .infinity-brandline{margin:0 0 14px;font-size:11px;letter-spacing:1.25px;color:#98efc6;gap:10px;opacity:1}
+#view-dashboard .sn-hero-copy h2{font-size:clamp(29px,2.85vw,44px);letter-spacing:-1.6px;line-height:1.12;margin:0 0 20px}
+#view-dashboard .quick{background:#fff;padding:5px;gap:5px;border:0;box-shadow:0 6px 20px #02162233;border-radius:16px}
+#view-dashboard #quickInput{background:transparent;color:#102d36;font-size:16px;box-shadow:none;border:0;min-width:0;padding-inline:12px}
+#view-dashboard #quickInput::placeholder{color:#577174;opacity:1}
+#view-dashboard .quick:focus-within{outline:3px solid #74f7bc;outline-offset:3px}
+#view-dashboard .quick #micBtn{background:#ebf7f3;color:#0c675a;border:0}
+#view-dashboard .quick button[type=submit]{background:#087b64;color:white;font-size:13px;box-shadow:none}
+#view-dashboard .quick button[type=submit]:hover{background:#075446}
+#view-dashboard .examples{gap:7px;margin-top:14px}
+#view-dashboard .examples button{font-size:12px;padding:8px 11px;border-radius:25px;color:#effff8;border:1px solid #d2fff22b;background:#e5fff509}
+#view-dashboard .examples button:hover{background:#ffffff20}
+#view-dashboard .sn-kpi-section{margin:22px 0 12px}
+#view-dashboard #stats .card{padding:17px 18px;border-top:1px solid var(--line);min-height:128px;box-shadow:0 4px 17px #132a2c06}
+#stats .card:before,#stats .card:after,.atlas-meter:after{display:none}
+#stats .stat-head{font-size:13px}
+#stats .stat-val{font-size:clamp(22px,2.2vw,32px);margin-top:6px;line-height:1.25;font-variant-numeric:tabular-nums}
+#stats .stat-icon{border-radius:11px;border:0;box-shadow:none}
+#stats .card:nth-child(2) .stat-icon{background:#e3eeff;color:#376cc2}
+#stats .card:nth-child(3) .stat-icon{background:#eeeaff;color:#7653c4}
+#stats .card:nth-child(4) .stat-icon{background:#fff0d5;color:#ac5a0b}
+#stats .stat-note{font-size:12px}
+.sn-auth .sn-auth-art{padding:34px;gap:10px;background:#0c3540}
+.sn-auth .sn-auth-art:after{background:radial-gradient(circle at 70% 42%,#0ba77a66,transparent 54%),linear-gradient(145deg,#082430ef,#0f423fa8)}
+.sn-auth .sn-auth-wallet{width:100%;max-height:250px;filter:drop-shadow(0 20px 16px #02232566)}
+.sn-auth .sn-auth-content{padding:25px 30px}
+.sn-auth .sn-auth-content h3{font-size:26px;line-height:1.18;letter-spacing:-.9px}
+.sn-auth .sn-auth-note,.sn-auth .sn-auth-form label,.sn-auth .sn-auth-status{font-size:13px;line-height:1.5}
+.sn-auth .sn-auth-form input:not([type=checkbox]){font-size:16px;font-weight:450}
+.sn-auth .sn-auth-info{font-size:12px}
+.sn-auth .sn-auth-status:empty{display:none}
+.sn-auth .sn-auth-status[data-error=true]{padding:9px 12px;background:#ffefea;color:#932c16;border-radius:9px}
+.sn-auth .sn-text-link{border:0;background:transparent;font-size:13px;font-weight:650;color:var(--green);padding:6px 0;align-self:flex-end}
+.sn-auth #snProvider{display:block;margin:8px auto 0}
+.sn-auth .sn-auth-form .btn,.sn-auth #snAuthGuest,.sn-auth #snAuthSignOut{width:100%;justify-content:center;min-height:45px;font-size:14px}
+.sn-auth .sn-auth-tabs button{padding:10px;font-size:13px}
+.sn-auth button:disabled{opacity:.65;cursor:wait}
+.sn-auth input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+html[data-sn-theme=dark] .top-actions #snAccountTrigger{background:#adf3d6;color:#0c3031}
+@media(max-width:1150px){
+ #view-dashboard .hero.sn-hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(180px,.85fr);padding:24px;gap:12px;min-height:240px}
+ #view-dashboard .examples button{font-size:11px;padding:7px}
+ .top-actions #prismFind kbd{display:none}
+}
+@media(max-width:850px){
+ .main .top{flex-wrap:wrap;padding-bottom:10px;gap:10px;margin-bottom:10px}
+ .main .top-actions{max-width:none;gap:6px}
+ .top-actions #snAccountTrigger{min-height:34px;padding:7px 10px}
+ .main .top h1{font-size:23px}
+ body .main{padding-top:15px}
+ #view-dashboard .hero.sn-hero-grid{padding:20px}
+}
+@media(max-width:620px){
+ .main .top{flex-direction:column;align-items:stretch}
+ .main .top>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .main .top h1{max-width:none;order:-1;font-size:21px;letter-spacing:-.8px}
+ .main .top .eyebrow{margin:0;font-size:9px;white-space:nowrap}
+ .main .top-actions{width:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+ .main .top-actions #newExpense,.main .top-actions #prismFind{display:none}
+ .sidebar .nav button{font-size:11px}
+ .main .top-actions #snAccountTrigger{order:-1;flex:1;max-width:130px}
+ #demoBanner:not([hidden]){font-size:11px;line-height:1.4;padding:7px 9px;margin-bottom:10px}
+ #demoBanner #clearDemo{font-size:11px;padding:7px 8px;flex-shrink:0}
+ #view-dashboard .hero.sn-hero-grid{display:block;min-height:0;position:relative;border-radius:20px;padding:18px 15px}
+ #view-dashboard .hero .sn-motion{position:absolute;top:8px;right:3px;width:35%;height:auto;pointer-events:none}
+ #view-dashboard .sn-motion .sn-motion-replay{display:none}
+ #view-dashboard .infinity-brandline{font-size:9px;margin-bottom:7px;letter-spacing:.6px;gap:5px}
+ #view-dashboard .sn-hero-copy h2{font-size:clamp(22px,6.4vw,29px);letter-spacing:-.8px;max-width:67%;min-height:55px;margin-bottom:12px;text-wrap:balance}
+ #view-dashboard #quickForm{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:4px;gap:3px;border-radius:13px}
+ #view-dashboard #quickInput{width:100%;padding:6px;height:44px}
+ #view-dashboard .quick button[type=submit]{grid-column:auto;width:auto;font-size:12px;padding:6px 11px;min-height:44px}
+ #view-dashboard .quick button[type=submit] svg{display:none}
+ #view-dashboard #micBtn{min-width:34px;padding:7px}
+ #view-dashboard .examples{gap:5px;margin-top:11px}
+ #view-dashboard .examples button{font-size:11px;padding:7px 9px}
+ #view-dashboard .examples button:last-child{display:none}
+ #view-dashboard .sn-kpi-section{margin:14px 0 9px}
+ #view-dashboard .sn-kpi-section h2{font-size:17px}
+ #snBudgetEdit{font-size:11px;padding:7px}
+ #view-dashboard #stats{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-dashboard #stats .card{padding:12px;min-height:108px}
+ #stats .stat-head{font-size:11px;gap:2px}
+ #stats .stat-icon{width:23px;height:23px;flex:none}
+ #stats .stat-icon svg{width:14px;height:14px}
+ #stats .stat-val{font-size:clamp(18px,5.4vw,25px);overflow-wrap:anywhere}
+ #stats .stat-note{font-size:11px}
+ .sn-auth .sn-auth-art{padding:18px 21px;min-height:68px;justify-content:center}
+ .sn-auth .sn-auth-wallet{position:absolute;right:10px;top:3px;width:95px}
+ .sn-auth .sn-auth-art>div:last-child{display:none}
+ .sn-auth .sn-auth-content{padding:14px 20px 18px}
+ .sn-auth .sn-auth-content h3{font-size:23px}
+}
+@media(max-width:360px){#stats .stat-icon{display:none}#demoBanner #clearDemo:after{display:none}#view-dashboard .examples button{font-size:10px;padding:6px}}
+
 </style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 012-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 01-2 2H3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 3 5-7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2m-7 9v3m-3 0h6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l13-3v3m5 6h-6a2 2 0 000 4h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 12-12-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol></svg>
-<div class="shell"><aside class="sidebar"><div class="brand"><div class="logo"><svg class="icon"><use href="#i-logo"/></svg></div><div>SpendNote<small>SMART FINANCE</small></div></div><button class="sn-mobile-menu" id="snMobileMenu" type="button" aria-controls="snNav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Bölmələr</button><div class="nav-label">İDARƏETMƏ</div><nav class="nav" id="snNav" aria-label="Menyu"><div class="sn-nav-group" role="group" aria-label="GÜNDƏLİK İDARƏETMƏ"><div class="sn-nav-group-label" aria-hidden="true">GÜNDƏLİK İDARƏETMƏ</div><button data-view="dashboard" class="active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>İcmal</button><button data-view="expenses"><svg class="icon"><use href="#i-list"/></svg>Xərclər</button><button data-view="subscriptions"><svg class="icon"><use href="#i-repeat"/></svg>Abunəliklər</button><button class="v4nav" data-view="receipts"><svg class="icon"><use href="#i-list"/></svg>Çeklər</button></div><div class="sn-nav-group" role="group" aria-label="PLAN VƏ QƏNAƏT"><div class="sn-nav-group-label" aria-hidden="true">PLAN VƏ QƏNAƏT</div><button class="v5nav" data-view="action"><svg class="icon"><use href="#i-spark"/></svg>Qənaət Lab</button><button class="v3nav" data-view="planner"><svg class="icon"><use href="#i-wallet"/></svg>Planlayıcı</button><button class="v4nav" data-view="life"><svg class="icon"><use href="#i-wallet"/></svg>Həyat planı</button><button class="v4nav" data-view="habits"><svg class="icon"><use href="#i-chart"/></svg>Vərdişlər</button></div><div class="sn-nav-group" role="group" aria-label="AĞILLI ANALİTİKA"><div class="sn-nav-group-label" aria-hidden="true">AĞILLI ANALİTİKA</div><button data-view="intelligence"><svg class="icon"><use href="#i-spark"/></svg>AI Copilot</button><button class="v4nav" data-view="future"><svg class="icon"><use href="#i-spark"/></svg>AI Gələcək</button><button data-view="analytics"><svg class="icon"><use href="#i-chart"/></svg>Analitika</button></div><div class="sn-nav-group" role="group" aria-label="TƏNZİMLƏMƏ"><div class="sn-nav-group-label" aria-hidden="true">TƏNZİMLƏMƏ</div><button data-view="alerts"><svg class="icon"><use href="#i-bell"/></svg>Bildirişlər</button><button class="v4nav" data-view="connect"><svg class="icon"><use href="#i-settings"/></svg>Bağlantılar</button><button data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>Ayarlar</button></div></nav><div class="side-bottom"><div class="side-card"><strong>✦ SpendNote Intelligence</strong><p>Xərclərini anla, sabahını planla. Kiçik addımlar böyük fərq yaradır.</p></div><div class="side-footer">Intelligence · v7.1.2 Accounts · AZN</div></div></aside>
-<main class="main"><header class="top"><div><div class="eyebrow"><span class="mobile-brand">SpendNote · </span><span id="dateLabel"></span></div><h1 id="pageTitle">Büdcənə nəzarət et.</h1></div><div class="top-actions"><span class="pill" id="monthLabel"></span><button class="btn" id="newExpense"><svg class="icon"><use href="#i-plus"/></svg> Yeni xərc</button><button id="v3Theme" class="btn alt v3toggle" type="button" aria-label="Qaranlıq rejim">☾</button><div class="avatar" aria-hidden="true">S</div></div></header><div class="demo-banner" id="demoBanner" hidden><span>✦ Nümayiş rejimi — hazır nümunə məlumatlar göstərilir.</span><button id="clearDemo">Öz büdcəmlə başla</button></div>
-<section class="view" id="view-dashboard"><div class="hero sn-hero-grid"><div class="sn-hero-copy"><div class="eyebrow">✦ Ağıllı xərc qeydi</div><h2>Nəyə pul xərclədin?</h2><p>Bir cümlə yaz və ya danış. SpendNote məbləği, tarixi və kateqoriyanı müəyyən etməyə çalışacaq.</p><form class="quick" id="quickForm"><label class="sr-only" for="quickInput">Xərc mətni</label><input id="quickInput" required autocomplete="off" placeholder="Məsələn, dünən taksiyə 7.50 manat verdim"><button class="btn mic" type="button" id="micBtn" aria-label="Səslə daxil et" title="Səslə daxil et"><svg class="icon"><use href="#i-mic"/></svg></button><button class="btn" type="submit"><svg class="icon"><use href="#i-spark"/></svg> Təhlil et</button></form><div class="examples"><button type="button" data-example="Bu gün kofeyə 4.50 manat">☕ 4.50 ₼ kofe</button><button type="button" data-example="Dünən taksiyə 8 manat">🚕 8 ₼ taksi</button><button type="button" data-example="Marketdə 25 manat">🛒 25 ₼ market</button><button type="button" data-example="Dünən kofeyə 5 manat, taksiyə 8 manat">✦ Birdən çox xərc</button></div></div><figure class="sn-motion" aria-hidden="true"><svg viewBox="0 0 360 248" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="snMotionCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#276d62"/><stop offset="1" stop-color="#153a41"/></linearGradient><linearGradient id="snMotionMint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ceffe1"/><stop offset="1" stop-color="#48cba1"/></linearGradient><linearGradient id="snMotionArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a1f9c8" stop-opacity=".35"/><stop offset="1" stop-color="#a1f9c8" stop-opacity="0"/></linearGradient><radialGradient id="snMotionAura"><stop stop-color="#70e2bb" stop-opacity=".20"/><stop offset="1" stop-color="#70e2bb" stop-opacity="0"/></radialGradient><filter id="snMotionShadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#001d23" flood-opacity=".35"/></filter></defs><ellipse cx="180" cy="126" rx="171" ry="122" fill="url(#snMotionAura)"/><g class="sn-orbit" fill="none" stroke="#a8ead6" stroke-opacity=".23"><ellipse cx="180" cy="122" rx="153" ry="87" transform="rotate(-23 180 122)"/><ellipse cx="180" cy="122" rx="147" ry="105" transform="rotate(27 180 122)" stroke-dasharray="4 7"/><circle cx="180" cy="122" r="103" stroke-opacity=".14"/><circle cx="45" cy="154" r="4.2" fill="#b3fbd1" stroke="none"/><circle cx="301" cy="62" r="3" fill="#75e0b0" stroke="none"/></g><g class="sn-float" filter="url(#snMotionShadow)"><rect x="78" y="43" width="204" height="153" rx="20" fill="url(#snMotionCard)" stroke="#85d6b0" stroke-opacity=".6"/><rect x="92" y="58" width="30" height="30" rx="10" fill="url(#snMotionMint)"/><path d="M99 78l5-6 5 3 6-8" stroke="#154b40" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="132" y="70" fill="#dcfff0" font-size="12" font-weight="700" font-family="system-ui">SpendNote</text><text x="132" y="82" fill="#a8c8c2" font-size="8" font-family="system-ui" letter-spacing="1.1">INTELLIGENCE</text><rect x="96" y="101" width="170" height="78" rx="11" fill="#102e34" fill-opacity=".55"/><path d="M107 119h148m-148 20h148m-148 20h148" stroke="#a2d4c8" stroke-opacity=".17" stroke-dasharray="4 4"/><path d="M108 157L129 149L148 153L170 132L190 139L213 116L232 121L253 105L253 171H108Z" fill="url(#snMotionArea)"/><path class="sn-draw" d="M108 157L129 149L148 153L170 132L190 139L213 116L232 121L253 105" stroke="#aaf8ca" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle class="sn-dot" cx="253" cy="105" r="4" fill="#d6ffe5"/><rect x="105" y="183" width="48" height="3" rx="1.5" fill="#9bd2c3" fill-opacity=".35"/><rect x="159" y="183" width="34" height="3" rx="1.5" fill="#9bd2c3" fill-opacity=".22"/></g><g class="sn-float sn-float-b" filter="url(#snMotionShadow)"><rect x="17" y="95" width="89" height="54" rx="13" fill="#184c48" stroke="#81d9b8" stroke-opacity=".65"/><circle cx="36" cy="115" r="10" fill="#a7f2c6"/><path d="m31 115 4 4 6-8" stroke="#225745" fill="none" stroke-width="2" stroke-linecap="round"/><text x="50" y="114" fill="#d8f9e8" font-size="9" font-family="system-ui" font-weight="700">PROQNOZ</text><rect x="27" y="132" width="68" height="4" rx="2" fill="#77caab" fill-opacity=".23"/><rect x="27" y="132" width="47" height="4" rx="2" fill="#9cf2c6"/></g><g class="sn-float sn-float-c" filter="url(#snMotionShadow)"><rect x="253" y="140" width="91" height="59" rx="13" fill="#18464a" stroke="#81d9b8" stroke-opacity=".65"/><circle cx="272" cy="159" r="11" fill="none" stroke="#47786d" stroke-width="4"/><path d="M272 148a11 11 0 1 1-11 11" stroke="#a7f2c6" stroke-width="4" stroke-linecap="round" fill="none"/><text x="288" y="161" fill="#d8f9e8" font-size="9" font-weight="700" font-family="system-ui">QƏNAƏT</text><rect x="263" y="182" width="13" height="7" rx="2" fill="#7bcdb0"/><rect x="280" y="176" width="13" height="13" rx="2" fill="#8cdebb"/><rect x="297" y="172" width="13" height="17" rx="2" fill="#a5edcb"/><rect x="314" y="169" width="13" height="20" rx="2" fill="#c1f5d5"/></g><path class="sn-dot" d="M299 28v14m-7-7h14M52 37v10m-5-5h10M325 104v10m-5-5h10" stroke="#b7f8d3" stroke-width="1.8" stroke-linecap="round"/></svg><figcaption class="sn-motion-caption">İllüstrativ motion graphic</figcaption></figure></div>
-<div class="sn-kpi-section"><h2>Maliyyə vəziyyətin</h2><span>Bu ay · AZN</span></div><div class="stats" id="stats"></div><div class="sn-dashboard-visuals"><div class="card"><div class="card-title"><h2>Xərc ritmi</h2><span class="tag">Son 7 gün</span></div><div id="snDashboardTrend"></div></div><div class="card"><div class="card-title"><h2>Büdcə və proqnoz</h2><span class="tag">AZN</span></div><div id="snDashboardBudget"></div></div></div><div class="grid2"><div class="card"><div class="card-title"><h2>Xərclərin bölgüsü</h2><small>Bu ay</small></div><div class="ring-content" id="categoryChart"></div></div><div class="card"><div class="card-title"><h2>Aylıq büdcə</h2><button class="btn ghost" data-go="settings">Dəyiş <svg class="icon"><use href="#i-arrow"/></svg></button></div><div id="budgetCard"></div></div></div><div class="grid2"><div class="card"><div class="card-title"><h2>Son əməliyyatlar</h2><button class="btn ghost" data-go="expenses">Hamısı →</button></div><div id="recentRows" class="rows"></div></div><div class="card"><div class="card-title"><h2>Qarşıdakı ödənişlər</h2><button class="btn ghost" data-go="subscriptions">Hamısı →</button></div><div id="upcomingRows" class="rows"></div></div></div><div class="sn-kpi-section"><h2>Maliyyə alətlərin</h2><span>Predict · Optimize · Recover</span></div><div class="sn-shortcuts"><div class="card ai-banner"><div><div class="eyebrow">✦ ACTIONABLE INTELLIGENCE 5.0</div><h2>Qənaəti tap, planla, təsdiqlə.</h2><p class="note">ƏDV, geri ödənişlər, alış səbəti, növbəti maaş və maliyyə riskləri.</p></div><button class="btn" data-go="action">Qənaət Lab →</button></div><div class="card ai-banner"><div><div class="eyebrow">✦ DIGITAL TWIN 4.0</div><h2>Alışdan əvvəl gələcəyini sına.</h2><p class="note">90 günlük maliyyə simulyasiyası, erkən risk siqnalları və alış qərarı.</p></div><button class="btn" data-go="future">AI Gələcək →</button></div><div class="card ai-banner"><div><div class="eyebrow">✦ INTELLIGENCE 5.0</div><h2>AI maliyyə köməkçin hazırdır.</h2><p class="note">Risk simulyasiyası, gündəlik limit, qənaət ssenariləri və ağıllı sual-cavab.</p></div><button class="btn" data-go="intelligence">AI Copilot →</button></div></div><div class="card" id="v3QuickSummary"></div></section>
+<div class="shell"><aside class="sidebar"><div class="brand"><div class="logo"><svg class="icon"><use href="#i-logo"/></svg></div><div>SpendNote<small>SMART FINANCE</small></div></div><button class="sn-mobile-menu" id="snMobileMenu" type="button" aria-controls="snNav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Bölmələr</button><div class="nav-label">İDARƏETMƏ</div><nav class="nav" id="snNav" aria-label="Menyu"><div class="sn-nav-group" role="group" aria-label="GÜNDƏLİK İDARƏETMƏ"><div class="sn-nav-group-label" aria-hidden="true">GÜNDƏLİK İDARƏETMƏ</div><button data-view="dashboard" class="active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>İcmal</button><button data-view="expenses"><svg class="icon"><use href="#i-list"/></svg>Xərclər</button><button data-view="subscriptions"><svg class="icon"><use href="#i-repeat"/></svg>Abunəliklər</button><button class="v4nav" data-view="receipts"><svg class="icon"><use href="#i-list"/></svg>Çeklər</button></div><div class="sn-nav-group" role="group" aria-label="PLAN VƏ QƏNAƏT"><div class="sn-nav-group-label" aria-hidden="true">PLAN VƏ QƏNAƏT</div><button class="v5nav" data-view="action"><svg class="icon"><use href="#i-spark"/></svg>Qənaət Lab</button><button class="v3nav" data-view="planner"><svg class="icon"><use href="#i-wallet"/></svg>Planlayıcı</button><button class="v4nav" data-view="life"><svg class="icon"><use href="#i-wallet"/></svg>Həyat planı</button><button class="v4nav" data-view="habits"><svg class="icon"><use href="#i-chart"/></svg>Vərdişlər</button></div><div class="sn-nav-group" role="group" aria-label="AĞILLI ANALİTİKA"><div class="sn-nav-group-label" aria-hidden="true">AĞILLI ANALİTİKA</div><button data-view="intelligence"><svg class="icon"><use href="#i-spark"/></svg>AI Copilot</button><button class="v4nav" data-view="future"><svg class="icon"><use href="#i-spark"/></svg>AI Gələcək</button><button data-view="analytics"><svg class="icon"><use href="#i-chart"/></svg>Analitika</button></div><div class="sn-nav-group" role="group" aria-label="TƏNZİMLƏMƏ"><div class="sn-nav-group-label" aria-hidden="true">TƏNZİMLƏMƏ</div><button data-view="alerts"><svg class="icon"><use href="#i-bell"/></svg>Bildirişlər</button><button class="v4nav" data-view="connect"><svg class="icon"><use href="#i-settings"/></svg>Bağlantılar</button><button data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>Ayarlar</button></div></nav><div class="side-bottom"><div class="side-card"><strong>✦ SpendNote Intelligence</strong><p>Xərclərini anla, sabahını planla. Kiçik addımlar böyük fərq yaradır.</p></div><div class="side-footer">SpendNote · 7.2 · AZN</div></div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow"><span class="mobile-brand">SpendNote · </span><span id="dateLabel"></span></div><h1 id="pageTitle">Büdcə icmalı</h1></div><div class="top-actions"><span class="pill" id="monthLabel"></span><button class="btn" id="newExpense"><svg class="icon"><use href="#i-plus"/></svg> Yeni xərc</button><button id="v3Theme" class="btn alt v3toggle" type="button" aria-label="Qaranlıq rejim">☾</button><div class="avatar" aria-hidden="true">S</div></div></header><div class="demo-banner" id="demoBanner" hidden><span>Nümunə büdcə</span><button id="clearDemo">Öz büdcəmlə başla</button></div>
+<section class="view" id="view-dashboard"><div class="hero sn-hero-grid"><div class="sn-hero-copy"><div class="eyebrow">✦ Ağıllı xərc qeydi</div><h2>Nəyə pul xərclədin?</h2><p>Bir cümlə yaz və ya danış. SpendNote məbləği, tarixi və kateqoriyanı müəyyən etməyə çalışacaq.</p><form class="quick" id="quickForm"><label class="sr-only" for="quickInput">Xərc mətni</label><input id="quickInput" required autocomplete="off" placeholder="Məsələn, kofe 4 ₼"><button class="btn mic" type="button" id="micBtn" aria-label="Səslə daxil et" title="Səslə daxil et"><svg class="icon"><use href="#i-mic"/></svg></button><button class="btn" type="submit"><svg class="icon"><use href="#i-spark"/></svg> Təhlil et</button></form><div class="examples"><button type="button" data-example="Bu gün kofeyə 4.50 manat">☕ 4.50 ₼ kofe</button><button type="button" data-example="Dünən taksiyə 8 manat">🚕 8 ₼ taksi</button><button type="button" data-example="Marketdə 25 manat">🛒 25 ₼ market</button><button type="button" data-example="Dünən kofeyə 5 manat, taksiyə 8 manat">✦ Birdən çox xərc</button></div></div><figure class="sn-motion" aria-hidden="true"><svg viewBox="0 0 400 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="snJade" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#d0ffe3"/><stop offset=".32" stop-color="#7df7bf"/><stop offset=".7" stop-color="#37c99d"/><stop offset="1" stop-color="#118b78"/></linearGradient>
+<linearGradient id="snPine" x1="0" y1="0" x2=".94" y2="1"><stop stop-color="#196465"/><stop offset="1" stop-color="#051f31"/></linearGradient>
+<linearGradient id="snGold" x1=".2" y1="0" x2=".9" y2="1"><stop stop-color="#fff0a8"/><stop offset=".32" stop-color="#ffcd63"/><stop offset=".68" stop-color="#ffa340"/><stop offset="1" stop-color="#d96a22"/></linearGradient>
+<linearGradient id="snIce" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fafff1"/><stop offset="1" stop-color="#a5e1d3"/></linearGradient>
+<pattern id="snDots" width="4" height="4" patternUnits="userSpaceOnUse"><circle r=".68" fill="#06534c" opacity=".38"/></pattern>
+<g id="snAZN"><circle r="34" cy="4" fill="#b9611d"/><circle r="33" fill="url(#snGold)" stroke="#ffe594" stroke-width="2"/><circle r="26" fill="none" stroke="#ca741e" stroke-width="1.7"/><circle r="24" fill="none" stroke="#ffe294"/><path d="M-14 10Q-14-9 0-9T14 10M-4-15V12M4-15V12" fill="none" stroke="#b35e18" stroke-width="4" stroke-linecap="round"/></g>
+<path id="snGlint" d="M0-13Q1-1 12 0Q1 1 0 13Q-1 1-12 0Q-1-1 0-13" fill="#ecffbe"/>
+</defs>
+<g id="snWalletArt">
+<ellipse cx="210" cy="243" rx="124" ry="12" fill="#001623" opacity=".28"/>
+<g transform="rotate(-7 195 149)">
+<rect x="88" y="66" width="224" height="162" rx="26" fill="#075852" stroke="#65eab8" stroke-width="3"/>
+<rect x="95" y="72" width="210" height="149" rx="21" fill="#052c31"/>
+<g class="sn-float"><g transform="rotate(-13 170 107)">
+<rect x="113" y="35" width="160" height="104" rx="13" fill="url(#snPine)" stroke="#6eddb3" stroke-width="2"/>
+<rect x="129" y="51" width="27" height="21" rx="5" fill="url(#snGold)"/><path d="M137 51v8h-8m19-8v8h8m-19 13v-8h-8m19 8v-8h8" fill="none" stroke="#b57828"/>
+<path d="M205 42Q191 64 204 80M212 42Q198 64 211 80M219 42Q205 64 218 80" stroke="#9cf5ce" opacity=".5" fill="none"/>
+</g></g>
+<g transform="rotate(12 216 100)"><rect x="129" y="54" width="157" height="92" rx="14" fill="url(#snGold)" stroke="#ffe59b" stroke-width="2"/><circle cx="155" cy="77" r="10" fill="#fff5b9"/><circle cx="168" cy="77" r="10" fill="#f77e27" opacity=".74"/></g>
+<g class="sn-float sn-float-b"><g transform="rotate(21 285 69)">
+<path d="M236 20l8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6v108h-80Z" fill="url(#snIce)"/>
+<g stroke-linecap="round" fill="none"><path d="M251 42h34M251 52h49M251 62h25M292 62h8M251 72h24M292 72h8" stroke="#559c91" stroke-width="3"/><path d="M250 83h51" stroke="#389184" stroke-dasharray="2 4" stroke-width="2"/></g></g></g>
+<rect x="85" y="94" width="235" height="143" rx="26" fill="#087161"/>
+<rect x="85" y="89" width="235" height="142" rx="26" fill="url(#snJade)" stroke="#bbffe0" stroke-width="2"/>
+<rect x="93" y="97" width="219" height="126" rx="20" fill="url(#snDots)" stroke="#087665" stroke-opacity=".6" stroke-dasharray="3 4"/>
+<path d="M105 222Q188 214 224 153T309 99Q256 77 204 144T105 222" fill="#fff" opacity=".13"/>
+<g transform="translate(112 122)" fill="none" stroke="#0c6558" stroke-linejoin="round" stroke-width="3"><path d="M0 0h29v40l-7-5-7 5-8-5-7 5z"/><path d="M6 10h17M6 17h17M6 24h12"/></g>
+<path d="M115 192h47m9 0h18" stroke="#0d715d" stroke-width="5" stroke-linecap="round"/>
+<rect x="244" y="143" width="87" height="51" rx="19" fill="#044939" opacity=".52"/><rect x="243" y="137" width="87" height="51" rx="19" fill="url(#snPine)" stroke="#92e9c2" stroke-width="2"/>
+<circle cx="269" cy="162" r="11" fill="url(#snGold)" stroke="#ffe598" stroke-width="2"/>
+</g>
+<g class="sn-float sn-float-c"><use href="#snAZN" transform="translate(80 201) rotate(-19) scale(1.15)"/></g>
+<g class="sn-float"><use href="#snAZN" transform="translate(337 90) rotate(18) scale(.76)"/></g>
+<g class="sn-dot"><use href="#snGlint" x="66" y="76"/><use href="#snGlint" x="348" y="197"/><use href="#snGlint" transform="translate(51 103) scale(.5)"/><use href="#snGlint" transform="translate(194 22) scale(.6)"/></g>
+</g></svg>
+</figure></div>
+<div class="sn-kpi-section"><h2>Maliyyə vəziyyətin</h2><button id="snBudgetEdit" type="button">Büdcəni dəyiş</button></div><div class="stats" id="stats"></div><div class="sn-dashboard-visuals"><div class="card"><div class="card-title"><h2>Xərc ritmi</h2><span class="tag">Son 7 gün</span></div><div id="snDashboardTrend"></div></div><div class="card"><div class="card-title"><h2>Büdcə və proqnoz</h2><span class="tag">AZN</span></div><div id="snDashboardBudget"></div></div></div><div class="grid2"><div class="card"><div class="card-title"><h2>Xərclərin bölgüsü</h2><small>Bu ay</small></div><div class="ring-content" id="categoryChart"></div></div><div class="card"><div class="card-title"><h2>Aylıq büdcə</h2><button class="btn ghost" data-go="settings">Dəyiş <svg class="icon"><use href="#i-arrow"/></svg></button></div><div id="budgetCard"></div></div></div><div class="grid2"><div class="card"><div class="card-title"><h2>Son əməliyyatlar</h2><button class="btn ghost" data-go="expenses">Hamısı →</button></div><div id="recentRows" class="rows"></div></div><div class="card"><div class="card-title"><h2>Qarşıdakı ödənişlər</h2><button class="btn ghost" data-go="subscriptions">Hamısı →</button></div><div id="upcomingRows" class="rows"></div></div></div><div class="sn-kpi-section"><h2>Maliyyə alətlərin</h2><span>Predict · Optimize · Recover</span></div><div class="sn-shortcuts"><div class="card ai-banner"><div><div class="eyebrow">✦ ACTIONABLE INTELLIGENCE 5.0</div><h2>Qənaəti tap, planla, təsdiqlə.</h2><p class="note">ƏDV, geri ödənişlər, alış səbəti, növbəti maaş və maliyyə riskləri.</p></div><button class="btn" data-go="action">Qənaət Lab →</button></div><div class="card ai-banner"><div><div class="eyebrow">✦ DIGITAL TWIN 4.0</div><h2>Alışdan əvvəl gələcəyini sına.</h2><p class="note">90 günlük maliyyə simulyasiyası, erkən risk siqnalları və alış qərarı.</p></div><button class="btn" data-go="future">AI Gələcək →</button></div><div class="card ai-banner"><div><div class="eyebrow">✦ INTELLIGENCE 5.0</div><h2>AI maliyyə köməkçin hazırdır.</h2><p class="note">Risk simulyasiyası, gündəlik limit, qənaət ssenariləri və ağıllı sual-cavab.</p></div><button class="btn" data-go="intelligence">AI Copilot →</button></div></div><div class="card" id="v3QuickSummary"></div></section>
 <section class="view" id="view-expenses" hidden><div class="card"><div class="page-head"><div><h2>Xərc tarixçəsi</h2><p>Qeydlərini axtar, düzəlt və idarə et.</p></div><button class="btn alt" id="csvBtn"><svg class="icon"><use href="#i-download"/></svg> CSV</button></div><div class="filter"><input id="searchExpense" placeholder="Xərc axtar…" aria-label="Xərc axtar"><select id="filterCategory" aria-label="Kateqoriya"></select><select id="filterMonth" aria-label="Ay"><option value="all">Bütün tarixlər</option><option value="current">Bu ay</option></select></div><div id="expenseRows" class="rows"></div><p class="note" id="expenseCount"></p></div></section>
 <section class="view" id="view-subscriptions" hidden><div class="grid2"><div class="card"><div class="page-head"><div><h2>Aylıq abunəliklər</h2><p>Təkrarlanan ödənişlərini unutma.</p></div><button class="btn" id="newSub"><svg class="icon"><use href="#i-plus"/></svg> Əlavə et</button></div><div id="subRows" class="rows"></div></div><div class="card"><div class="card-title"><h2>Abunəlik xülasəsi</h2></div><div id="subSummary"></div><div class="sn-chart-panel"><h3>Ən böyük abunəliklər · aylıq</h3><div id="snSubVisual"></div></div><p class="note">Ödəniş tamamlandıqda “Ödə” düyməsi ilə xərcə əlavə et. Eyni dövr ikinci dəfə qeydə alınmır.</p></div></div></section>
 <section class="view" id="view-analytics" hidden><div class="grid2"><div class="card"><div class="card-title"><h2>Kateqoriyalar üzrə xərc</h2><small>Bu ay</small></div><div id="analyticsCategories"></div></div><div class="card"><div class="card-title"><h2>Ay sonu proqnozu</h2><span class="tag">AI simulyasiya</span></div><div id="forecast"></div><p class="note">Proqnoz son 60 günədək qeyri-abunəlik xərclərindən və planlı ödənişlərdən hesablanır. Bu, zəmanət deyil.</p></div></div><div class="card"><div class="card-title"><h2>Gündəlik xərclər</h2><small>Bu ay · AZN</small></div><div id="dailyChart"></div></div></section>
@@ -277,7 +432,7 @@ html.aurora-still .sn-auth-orbit .auth-ring{animation:none!important}@media(pref
 <div class="hero v4hero"><div class="eyebrow">✦ CONNECT &amp; PRIVACY</div><h2>SpendNote hər yerdə.</h2><p>Mobil quraşdırma, bildirişlər, Telegram idxalı və təhlükəsiz məlumat daşınması.</p></div>
 <div class="grid2"><div class="card"><div class="card-title"><h2>Telefon tətbiqi · PWA</h2></div><button class="btn" id="v4Install">Quraşdır</button><p class="note" id="v4InstallStatus">Dəstəklənən brauzerdə menyudan “Install app / Add to Home Screen” seç. İlk yükləmədən sonra əsas tətbiq oflayn işləyə bilər.</p><h2>Bildirişlər</h2><button class="btn alt" id="v4Notify">Bildirişə icazə ver</button> <button class="btn alt" id="v4CheckNotify">Cari riskləri yoxla</button><p class="note">Brauzer bildirişi yalnız tətbiq açıq olduqda yoxlanır; server push xidməti aktiv deyil.</p></div><div class="card"><div class="card-title"><h2>Telegram və bank faylları</h2></div><p>Telegram botunun mənbə kodu repository-dədir. Bot tokeni və icazəli istifadəçi ID-si server mühitində qurulmalıdır. Botun CSV ixracını Planlayıcıdan idxal et.</p><button class="btn alt" data-go="planner">CSV idxal et →</button><p class="note">Bank çıxarışını əvvəlcə standart CSV formatına çevir. Birbaşa Open Banking bağlantısı üçün lisenziyalı provayder, razılıq və təsdiqlənmiş API tələb olunur; burada aktiv deyil.</p></div></div>
 <div class="card"><div class="card-title"><h2>Şifrələnmiş ehtiyat nüsxə</h2><span class="tag">AES-GCM · PBKDF2</span></div><div class="v3form"><div class="field"><label for="v4BackupPass">Şifrə (ən az 12 simvol)</label><input type="password" id="v4BackupPass" minlength="12" maxlength="200" autocomplete="new-password"></div><button class="btn" id="v4Encrypt">Şifrələ və endir</button><div class="field"><label for="v4EncryptedFile">Şifrələnmiş nüsxə</label><input type="file" id="v4EncryptedFile" accept=".json,application/json"></div><button class="btn alt" id="v4Decrypt">Aç və bərpa et</button></div><p class="note">Şifrə cihazdan çıxmır və saxlanmır. Şifrələnmiş faylı başqa cihazda bərpa edə bilərsən. Şifrə itərsə fayl bərpa edilə bilməz. Gündəlik localStorage məlumatı ayrıca şifrələnmir.</p></div>
-<div class="card"><div class="card-title"><h2>Hesab və cloud sync</h2><span class="tag">Optional self-hosted</span></div><p class="note">Aşağıdakı bölmə yalnız ayrıca SpendNote sync serveri HTTPS ilə qurulduqda işləyir. Serverə yalnız şifrələnmiş büdcə nüsxəsi göndərilir; GitHub Pages özü hesab serveri deyil. Sinxronizasiya əl ilə və mövcud nüsxəni əvəz etməklə aparılır.</p><div class="v3form"><div class="field"><label for="v4SyncURL">Sync server URL</label><input type="url" id="v4SyncURL" placeholder="https://sync.example.com"></div><div class="field"><label for="v4SyncUser">İstifadəçi adı</label><input id="v4SyncUser" maxlength="64" autocomplete="username"></div><div class="field"><label for="v4SyncPass">Hesab şifrəsi</label><input type="password" id="v4SyncPass" maxlength="200" autocomplete="current-password"></div><button class="btn alt" id="v4Register">Qeydiyyat</button><button class="btn alt" id="v4Login">Daxil ol</button><button class="btn alt" id="v4Logout">Çıxış</button></div><div class="v3form"><button class="btn" id="v4Push">Şifrələnmiş nüsxəni göndər</button><button class="btn alt" id="v4Pull">Nüsxəni gətir</button></div><p class="note" id="v4SyncStatus">Hesab bağlı deyil.</p></div></section><section class="view" id="view-action" hidden></section><section class="view" id="view-settings" hidden><div class="grid2"><div class="card"><div class="card-title"><h2>Büdcə və bildirişlər</h2></div><form id="settingsForm" class="form-grid"><div class="field wide"><label for="budgetInput">Aylıq büdcə (AZN)</label><input id="budgetInput" type="number" min="1" max="100000000" step="0.01" required></div><div class="field"><label for="thresholdInput">Limit xəbərdarlığı (%)</label><input id="thresholdInput" type="number" min="1" max="100" required></div><div class="field"><label for="daysInput">Ödənişdən əvvəl (gün)</label><input id="daysInput" type="number" min="0" max="30" required></div><div class="wide"><button class="btn" type="submit">Yadda saxla</button></div></form></div><div class="card"><div class="card-title"><h2>Məlumat və məxfilik</h2></div><div class="settings-list"><div class="setting-line"><div><b>Məlumatların ehtiyat nüsxəsi</b><p>Bütün xərclər, abunəliklər və ayarlar JSON formatında.</p></div><button id="backupBtn" class="btn alt">İxrac</button></div><div class="setting-line"><div><b>Ehtiyat nüsxəni bərpa et</b><p>Mövcud məlumatları əvəz edir.</p></div><button id="importBtn" class="btn alt">İdxal</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="setting-line"><div><b>Nümayiş məlumatları</b><p>Test üçün hazır məlumatlarla başla.</p></div><button id="demoBtn" class="btn alt">Yüklə</button></div><div class="setting-line"><div><b>Bütün məlumatları sil</b><p>Bu əməliyyatı geri qaytarmaq mümkün deyil.</p></div><button id="resetBtn" class="btn danger">Sil</button></div></div></div></div><div class="card"><h2 style="font-size:16px;margin-top:0">SpendNote Intelligence necə işləyir?</h2><p class="note">Kateqoriyalaşdırma lokal öyrədilmiş sadə Naive Bayes mətn modeli, söz kökləri, oxşarlıq, açar sözlər və istifadəçi düzəlişlərindən istifadə edir. Opsional lokal Ollama serveri yalnız seçildikdə Copilot cavabını genişləndirir. Mətn, məbləğ və tarix cihazda emal olunur. Səsli giriş brauzerin Speech Recognition xidmətindən asılıdır və brauzer səsi öz serverinə göndərə bilər. Maliyyə məlumatları bu brauzerin localStorage yaddaşında saxlanır; hesab sinxronizasiyası yoxdur.</p></div></section><div class="footer">SpendNote · Kiçik xərclər, böyük fərq. · Intelligence 6.1 · Lokal AI</div></main></div>
+<div class="card"><div class="card-title"><h2>Əlavə sinxronizasiya serveri</h2><span class="tag">Optional self-hosted</span></div><p class="note">Aşağıdakı bölmə yalnız ayrıca SpendNote sync serveri HTTPS ilə qurulduqda işləyir. Serverə yalnız şifrələnmiş büdcə nüsxəsi göndərilir; GitHub Pages özü hesab serveri deyil. Sinxronizasiya əl ilə və mövcud nüsxəni əvəz etməklə aparılır.</p><div class="v3form"><div class="field"><label for="v4SyncURL">Sync server URL</label><input type="url" id="v4SyncURL" placeholder="https://sync.example.com"></div><div class="field"><label for="v4SyncUser">İstifadəçi adı</label><input id="v4SyncUser" maxlength="64" autocomplete="username"></div><div class="field"><label for="v4SyncPass">Hesab şifrəsi</label><input type="password" id="v4SyncPass" maxlength="200" autocomplete="current-password"></div><button class="btn alt" id="v4Register">Qeydiyyat</button><button class="btn alt" id="v4Login">Daxil ol</button><button class="btn alt" id="v4Logout">Çıxış</button></div><div class="v3form"><button class="btn" id="v4Push">Şifrələnmiş nüsxəni göndər</button><button class="btn alt" id="v4Pull">Nüsxəni gətir</button></div><p class="note" id="v4SyncStatus">Hesab bağlı deyil.</p></div></section><section class="view" id="view-action" hidden></section><section class="view" id="view-settings" hidden><div class="grid2"><div class="card"><div class="card-title"><h2>Büdcə və bildirişlər</h2></div><form id="settingsForm" class="form-grid"><div class="field wide"><label for="budgetInput">Aylıq büdcə (AZN)</label><input id="budgetInput" type="number" min="1" max="100000000" step="0.01" required></div><div class="field"><label for="thresholdInput">Limit xəbərdarlığı (%)</label><input id="thresholdInput" type="number" min="1" max="100" required></div><div class="field"><label for="daysInput">Ödənişdən əvvəl (gün)</label><input id="daysInput" type="number" min="0" max="30" required></div><div class="wide"><button class="btn" type="submit">Yadda saxla</button></div></form></div><div class="card"><div class="card-title"><h2>Məlumat və məxfilik</h2></div><div class="settings-list"><div class="setting-line"><div><b>Məlumatların ehtiyat nüsxəsi</b><p>Bütün xərclər, abunəliklər və ayarlar JSON formatında.</p></div><button id="backupBtn" class="btn alt">İxrac</button></div><div class="setting-line"><div><b>Ehtiyat nüsxəni bərpa et</b><p>Mövcud məlumatları əvəz edir.</p></div><button id="importBtn" class="btn alt">İdxal</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="setting-line"><div><b>Nümayiş məlumatları</b><p>Test üçün hazır məlumatlarla başla.</p></div><button id="demoBtn" class="btn alt">Yüklə</button></div><div class="setting-line"><div><b>Bütün məlumatları sil</b><p>Bu əməliyyatı geri qaytarmaq mümkün deyil.</p></div><button id="resetBtn" class="btn danger">Sil</button></div></div></div></div><div class="card"><h2 style="font-size:16px;margin-top:0">SpendNote Intelligence necə işləyir?</h2><p class="note">Kateqoriyalaşdırma lokal öyrədilmiş sadə Naive Bayes mətn modeli, söz kökləri, oxşarlıq, açar sözlər və istifadəçi düzəlişlərindən istifadə edir. Opsional lokal Ollama serveri yalnız seçildikdə Copilot cavabını genişləndirir. Mətn, məbləğ və tarix cihazda emal olunur. Səsli giriş brauzerin Speech Recognition xidmətindən asılıdır və brauzer səsi öz serverinə göndərə bilər. Maliyyə məlumatları bu brauzerin localStorage yaddaşında saxlanır; hesab sinxronizasiyası yoxdur.</p></div></section><div class="footer">SpendNote · Kiçik xərclər, böyük fərq. · Intelligence 6.1 · Lokal AI</div></main></div>
 <dialog class="modal batch-modal" id="batchDialog"><form class="modal-inner" id="batchForm"><div class="modal-head"><h2>✦ Birdən çox xərc</h2><button class="icon-btn" type="button" data-close="batchDialog">✕</button></div><p class="note">AI təkliflərini yoxla və birlikdə saxla. Məbləğ və tarix dəyişdirilə bilər.</p><div id="batchRows"></div><div class="modal-actions"><button type="button" class="btn alt" data-close="batchDialog">Ləğv et</button><button type="submit" class="btn">Hamısını qeyd et</button></div></form></dialog><dialog class="modal" id="expenseModal"><form id="expenseForm" class="modal-inner"><div class="modal-head"><h2 id="expenseModalTitle">Yeni xərc</h2><button class="icon-btn" type="button" data-close="expenseModal" aria-label="Bağla"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="aiInfo" class="ai-info" hidden></div><div class="form-grid"><div class="field wide"><label for="expName">Xərcin adı</label><input id="expName" maxlength="160" required placeholder="Məsələn, kofe"></div><div class="field"><label for="expAmount">Məbləğ (AZN)</label><input id="expAmount" type="number" min="0.01" max="100000000" step="0.01" required></div><div class="field"><label for="expDate">Tarix</label><input id="expDate" type="date" required></div><div class="field wide"><label for="expCategory">Kateqoriya</label><select id="expCategory" required></select></div></div><div class="modal-actions"><button type="button" class="btn alt" data-close="expenseModal">Ləğv et</button><button class="btn" type="submit"><svg class="icon"><use href="#i-check"/></svg> Qeyd et</button></div></form></dialog>
 <dialog class="modal" id="subModal"><form class="modal-inner" id="subForm"><div class="modal-head"><h2 id="subModalTitle">Yeni abunəlik</h2><button type="button" class="icon-btn" data-close="subModal" aria-label="Bağla"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="form-grid"><div class="field wide"><label for="subName">Abunəliyin adı</label><input id="subName" maxlength="160" required placeholder="Netflix, internet, Spotify…"></div><div class="field"><label for="subAmount">Aylıq məbləğ (AZN)</label><input id="subAmount" type="number" min="0.01" max="100000000" step="0.01" required></div><div class="field"><label for="subDate">Növbəti ödəniş tarixi</label><input id="subDate" type="date" required></div><div class="wide note">Ödəniş hər ay seçilən günə hesablanacaq. Ay daha qısadırsa, son gün seçiləcək.</div></div><div class="modal-actions"><button class="btn alt" type="button" data-close="subModal">Ləğv et</button><button class="btn" type="submit">Yadda saxla</button></div></form></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -289,12 +444,12 @@ const CATS={food:{name:'Qida və içki',emoji:'☕',color:'#4e9b72',examples:['k
 const labels=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
 const pad=n=>String(n).padStart(2,'0'), iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, dateOf=s=>new Date(s+'T12:00:00'), today=()=>iso(new Date()), month=()=>today().slice(0,7), daysIn=(y,m)=>new Date(y,m+1,0).getDate(), shiftDay=(s,n)=>{let d=dateOf(s);d.setDate(d.getDate()+n);return iso(d)}, diff=(a,b)=>Math.round((Date.UTC(...a.split('-').map((x,i)=>Number(x)-(i===1?1:0)))-Date.UTC(...b.split('-').map((x,i)=>Number(x)-(i===1?1:0))))/86400000), nextMonth=(s,anchor)=>{let d=dateOf(s), y=d.getFullYear(),m=d.getMonth()+1; if(m===12){m=0;y++}return iso(new Date(y,m,Math.min(anchor,daysIn(y,m)),12))}, cents=n=>Math.round(Number(n)*100), sum=xs=>xs.reduce((a,x)=>a+cents(x.amount),0)/100, money=n=>new Intl.NumberFormat('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' ₼', fmtDate=s=>{let d=dateOf(s);return `${d.getDate()} ${labels[d.getMonth()]}`}, uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(dateOf(s))&&iso(dateOf(s))===s, validAmount=x=>typeof x==='number'&&Number.isFinite(x)&&x>=.01&&x<=1e8;
 const snBootAccount=document.querySelector('meta[name=spendnote-account-id]')?.content||'';
-const STORE=/^[a-f0-9]{32}$/.test(snBootAccount)?'spendnote.account.'+snBootAccount+'.v1':'spendnote.v1';
+let STORE=/^[a-f0-9]{32}$/.test(snBootAccount)?'spendnote.account.'+snBootAccount+'.v1':'spendnote.v1';
 function blank(){return {version:1,demo:false,budget:600,threshold:80,reminderDays:3,expenses:[],subs:[],learned:[]}}
 function demo(){let s=blank();s.demo=true;s.budget=350;let t=today(), day=dateOf(t).getDate();let data=[['Market alış-verişi',45.6,'shopping',0],['Bolt taksi',8.5,'transport',0],['Kofe və desert',6.2,'food',1],['Universitet naharı',12.8,'food',2],['Metro balansı',10,'transport',3],['Python kursu',39,'education',4],['Aptek',15.5,'health',5],['Bravo market',32.7,'shopping',6],['Netflix',12.99,'subscriptions',7],['Kino bileti',11,'entertainment',8]];s.expenses=data.map(([name,amount,category,ago])=>({id:uid(),name,amount,category,date:shiftDay(t,-Math.min(ago,day-1))}));s.subs=[['Spotify',9.99,2],['ChatGPT Plus',34,5],['Ev interneti',25,9]].map(([name,amount,n])=>{let next=shiftDay(t,n);return{id:uid(),name,amount,next,anchor:dateOf(next).getDate()}});return s}
 function validate(s){if(!v5Valid(s?.v5))return false;if(!v4Valid(s?.v4))return false;if(!v3Valid(s?.v3))return false;if(!s||s.version!==1||typeof s.demo!=='boolean'||!validAmount(s.budget)||s.budget<1||!Number.isInteger(s.threshold)||s.threshold<1||s.threshold>100||!Number.isInteger(s.reminderDays)||s.reminderDays<0||s.reminderDays>30||!Array.isArray(s.expenses)||!Array.isArray(s.subs)||!Array.isArray(s.learned))return false;let ids=new Set();for(let x of [...s.expenses,...s.subs]){if(!x||typeof x.id!=='string'||!x.id||ids.has(x.id)||typeof x.name!=='string'||!x.name.trim()||x.name.length>160||!validAmount(x.amount))return false;ids.add(x.id)}return s.expenses.every(x=>Object.hasOwn(CATS,x.category)&&validDate(x.date)&&(!x.subId||typeof x.subId==='string')&&(!x.period||validDate(x.period)))&&s.subs.every(x=>validDate(x.next)&&Number.isInteger(x.anchor)&&x.anchor>=1&&x.anchor<=31)&&s.learned.every(x=>x&&typeof x.text==='string'&&x.text.length<=160&&Object.hasOwn(CATS,x.category))}
 let storageOK=true, state;try{let raw=localStorage.getItem(STORE);if(raw){state=JSON.parse(raw);if(!validate(state))throw Error('invalid')}else state=snBootAccount?blank():demo()}catch(e){state=blank();storageOK=false}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state));storageOK=true}catch(e){storageOK=false;toast('Brauzer yaddaşı əlçatan deyil. Ehtiyat nüsxə ixrac et.',true)}}
+function save(){if(snPrivate){snPrivateSave(snPrivate);return;}try{localStorage.setItem(STORE,JSON.stringify(state));storageOK=true}catch(e){storageOK=false;toast('Brauzer yaddaşı əlçatan deyil. Ehtiyat nüsxə ixrac et.',true)}}
 let toastTimer;function toast(msg,error=false){let el=$('toast');el.textContent=msg;el.className='toast show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='toast',3500)}
 function normalize(s){return s.toLocaleLowerCase('az').normalize('NFC').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 function stem(w){let base=w.replace(/(lərdən|lardan|lərinə|larına|lərə|lara|lərdə|larda|lər|lar|dən|dan|də|da|nın|nin|nun|nün|yə|ya|ına|inə|una|ünə)$/u,'');return base.replace(/(ə|a|ı|i|u|ü)$/u,'')||w}
@@ -312,7 +467,7 @@ function alertsFor(m){let a=[];if(m.pct>=100)a.push({warn:true,title:'Aylıq bü
 function render(){let m=metrics(), t=dateOf(today());$('dateLabel').textContent=`${t.getDate()} ${labels[t.getMonth()]} ${t.getFullYear()}`;$('monthLabel').textContent=labels[t.getMonth()]+' '+t.getFullYear();$('demoBanner').hidden=!state.demo;let cards=[['Bu ay xərclənib',money(m.used),`${m.xs.length} xərc qeydi`,'wallet',false],['Qalan büdcə',money(m.remaining),`${Math.round(m.pct)}% istifadə olunub`,'chart',m.remaining<0],['Aylıq abunəliklər',money(sum(state.subs)),`${state.subs.length} aktiv abunəlik`,'repeat',false],['Ay sonu proqnozu',money(m.forecast),m.forecast>state.budget?'Limit aşımı riski':'Cari tempə əsasən','spark',m.forecast>state.budget]];$('stats').innerHTML=cards.map(([title,val,note,i,w])=>`<div class="card"><div class="stat-head">${title}<span class="stat-icon ${w?'amber':''}">${icon(i)}</span></div><div class="stat-val">${val}</div><div class="stat-note ${w?'warn':''}">${note}</div></div>`).join('');let g=group(m.xs), pos=0, stops=g.map(x=>{let start=pos;pos+=x.amount/m.used*100;return `${x.color} ${start}% ${pos}%`});$('categoryChart').innerHTML=`<div class="donut" style="background:${stops.length?'conic-gradient('+stops.join(',')+')':'#e8eee9'}"><div class="donut-inner"><strong>${money(m.used)}</strong><small>Ümumi xərc</small></div></div><div class="legend">${g.length?g.map(x=>`<div class="legend-row"><i class="dot" style="background:${x.color}"></i><span>${x.name}</span><strong>${money(x.amount)}</strong></div>`).join(''):'<span class="note">Hələ xərc qeydi yoxdur.</span>'}</div>`;$('budgetCard').innerHTML=`<div class="budget-number"><strong>${money(m.used)}</strong><small>/ ${money(state.budget)}</small></div><div class="bar" role="progressbar" aria-label="Büdcə istifadəsi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(m.pct))}"><span class="${m.pct>=state.threshold?'danger':''}" style="width:${Math.min(m.pct,100)}%"></span></div><div class="budget-caption"><span>${Math.round(m.pct)}% istifadə olunub</span><span>${money(m.remaining)} qalıb</span></div><div class="insight ${m.forecast>state.budget?'warning':''}">${icon('spark')}<div><b>${m.forecast>state.budget?'Büdcə riski aşkarlandı':'Büdcə görünüşü'}</b>${m.forecast>state.budget?`Cari temp davam edərsə, ay sonu limit ${money(m.forecast-state.budget)} aşıla bilər.`:`Qarşıdakı planlı ödənişlər daxil proqnoz ${money(m.forecast)}.`}</div></div>`;$('recentRows').innerHTML=sorted(state.expenses).slice(0,5).map(x=>row(x)).join('')||empty('İlk xərcini əlavə et.');$('upcomingRows').innerHTML=dueSubs().slice(0,5).map(x=>subRow(x)).join('')||empty('Aktiv abunəlik yoxdur.');$('subRows').innerHTML=dueSubs().map(x=>subRow(x,true)).join('')||empty('İlk abunəliyini əlavə et.');$('subSummary').innerHTML=`<div class="budget-number"><strong>${money(sum(state.subs))}</strong><small>/ ay</small></div><div class="forecast-grid"><div class="mini"><small>Aktiv abunəliklər</small><strong>${state.subs.length}</strong></div><div class="mini"><small>İllik ekvivalent</small><strong>${money(sum(state.subs)*12)}</strong></div></div><div class="insight">${icon('bell')}<div><b>Ay sonunadək planlı ödəniş</b>${money(m.up)} (gecikmiş ödənişlər daxil)</div></div>`;$('analyticsCategories').innerHTML=g.length?g.map(x=>`<div style="margin:0 0 15px"><div class="legend-row" style="margin-bottom:6px"><i class="dot" style="background:${x.color}"></i><span>${x.emoji} ${x.name}</span><strong>${money(x.amount)} · ${Math.round(x.amount/m.used*100)}%</strong></div><div class="bar"><span style="width:${x.amount/m.used*100}%;background:${x.color}"></span></div></div>`).join(''):empty('Analitika üçün xərc əlavə et.');$('forecast').innerHTML=`<div class="budget-number"><strong>${money(m.forecast)}</strong></div><div class="forecast-grid"><div class="mini"><small>Gündəlik orta (abunəliksiz)</small><strong>${money(m.avg)}</strong></div><div class="mini"><small>Planlı ödənişlər</small><strong>${money(m.up)}</strong></div></div><div class="insight ${m.forecast>state.budget?'warning':''}">${icon('spark')}<div><b>${m.forecast>state.budget?'Limit aşımı ehtimalı':'Büdcə daxilində proqnoz'}</b>${money(Math.abs(state.budget-m.forecast))} ${m.forecast>state.budget?'potensial kəsir':'potensial qalıq'}</div></div>`;let days=Array.from({length:m.total},(_,i)=>({day:i+1,amount:sum(m.xs.filter(x=>Number(x.date.slice(8))===i+1))})),max=Math.max(1,...days.map(x=>x.amount));$('dailyChart').innerHTML=`<div style="display:flex;gap:3px;align-items:end;height:165px;border-bottom:1px solid #dfe8df;padding:0 2px">${days.map(x=>`<div title="${x.day} ${labels[t.getMonth()]}: ${money(x.amount)}" aria-label="${x.day}: ${money(x.amount)}" style="flex:1;min-width:0;height:${Math.max(1,x.amount/max*100)}%;border-radius:5px 5px 0 0;background:${x.day>m.elapsed?'#b6c8bc':'#62a781'}"></div>`).join('')}</div><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:5px"><span>1 ${labels[t.getMonth()]}</span><span>15</span><span>${m.total}</span></div>`;let a=alertsFor(m);$('alertCount').textContent=a.filter(x=>x.warn||x.title.includes('ödəniş')).length+' xəbərdarlıq';$('alertRows').innerHTML=a.map(x=>`<div class="alert ${x.warn?'warn':''}">${icon(x.warn?'bell':'check')}<div><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div></div>`).join('');$('budgetInput').value=state.budget;$('thresholdInput').value=state.threshold;$('daysInput').value=state.reminderDays;renderExpenses()}
 function renderExpenses(){let q=normalize($('searchExpense').value),cat=$('filterCategory').value, mo=$('filterMonth').value;let xs=sorted(state.expenses).filter(x=>(!q||normalize(x.name+' '+CATS[x.category].name).includes(q))&&(!cat||x.category===cat)&&(mo!=='current'||x.date.slice(0,7)===month()));$('expenseRows').innerHTML=xs.map(x=>row(x,true)).join('')||empty('Uyğun xərc tapılmadı.');$('expenseCount').textContent=`${xs.length} qeyd · Cəmi ${money(sum(xs))}`}
 const opts=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c.emoji} ${c.name}</option>`).join('');$('expCategory').innerHTML=opts;$('filterCategory').innerHTML='<option value="">Bütün kateqoriyalar</option>'+opts;
-let view='dashboard';const titles={dashboard:'Büdcənə nəzarət et.',expenses:'Xərclərim',subscriptions:'Abunəliklərim',intelligence:'SpendNote Intelligence',analytics:'Maliyyə analitikası',alerts:'Bildirişlər',settings:'Ayarlar'};function go(v){if(!titles[v])return;view=v;document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='view-'+v);document.querySelectorAll('[data-view]').forEach(e=>{e.classList.toggle('active',e.dataset.view===v);e.setAttribute('aria-current',e.dataset.view===v?'page':'false')});$('pageTitle').textContent=titles[v];window.scrollTo(0,0);render()}
+let view='dashboard';const titles={dashboard:'Büdcə icmalı',expenses:'Xərclərim',subscriptions:'Abunəliklərim',intelligence:'SpendNote Intelligence',analytics:'Maliyyə analitikası',alerts:'Bildirişlər',settings:'Ayarlar'};function go(v){if(!titles[v])return;view=v;document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='view-'+v);document.querySelectorAll('[data-view]').forEach(e=>{e.classList.toggle('active',e.dataset.view===v);e.setAttribute('aria-current',e.dataset.view===v?'page':'false')});$('pageTitle').textContent=titles[v];window.scrollTo(0,0);render()}
 let editingExp=null, parsed=null;function openExp(x=null,p=null){editingExp=x?.id||null;parsed=p;$('expenseModalTitle').textContent=x?'Xərci düzəlt':p?'Ağıllı xərc qeydi':'Yeni xərc';let z=x||p||{};$('expName').value=z.name||'';$('expAmount').value=z.amount??'';$('expDate').value=z.date||today();$('expCategory').value=z.category||'other';$('aiInfo').hidden=!p;$('aiInfo').textContent=p?(p.multiple?'Bir neçə məbləğ aşkarlandı. Bir dəfə yalnız bir xərc qeyd et; aşağıdakı ilk məbləği yoxla.':p.known?'✦ Kateqoriya lokal model tərəfindən təklif edildi. Saxlamadan əvvəl yoxla.':'Kateqoriya tam müəyyən edilmədi. Uyğun kateqoriyanı seç.'):'';$('expenseModal').showModal()}
 $('expenseForm').addEventListener('submit',e=>{e.preventDefault();let name=$('expName').value.trim(),amount=Number($('expAmount').value),date=$('expDate').value,category=$('expCategory').value;if(!name||!validAmount(amount)||!validDate(date)||!Object.hasOwn(CATS,category))return toast('Məlumatları yoxla.',true);let old=state.expenses.find(x=>x.id===editingExp);if(old&&old.category!==category||parsed&&parsed.category!==category||!parsed&&!old){state.learned.push({text:name,category});state.learned=state.learned.slice(-200)}let item={...old,id:old?.id||uid(),name,amount,date,category};if(old)state.expenses=state.expenses.map(x=>x.id===old.id?item:x);else state.expenses.push(item);save();$('expenseModal').close();if(parsed)$('quickInput').value='';render();toast(old?'Xərc yeniləndi.':'Xərc uğurla qeyd edildi.')});$('newExpense').onclick=()=>openExp();
 let editingSub=null;function openSub(s=null){editingSub=s?.id||null;$('subModalTitle').textContent=s?'Abunəliyi düzəlt':'Yeni abunəlik';$('subName').value=s?.name||'';$('subAmount').value=s?.amount??'';$('subDate').value=s?.next||today();$('subModal').showModal()}
@@ -568,7 +723,8 @@ document.addEventListener('click',e=>{const button=e.target.closest('[data-v4-ac
 const v4Encoder=new TextEncoder(),v4Decoder=new TextDecoder();
 function v4B64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
 function v4Bytes(s){if(typeof s!=='string'||s.length>14000000)throw Error('Nüsxə formatı yanlışdır.');return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
-async function v4Key(pass,salt){if(!globalThis.crypto?.subtle||pass.length<12||pass.length>200)throw Error('HTTPS və ən az 12 simvolluq şifrə tələb olunur.');const base=await crypto.subtle.importKey('raw',v4Encoder.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function v4Key(pass,salt){if(!globalThis.crypto?.subtle||pass.length<12||pass.length>200)throw Error('HTTPS və ən az 12 simvolluq şifrə tələb olunur.');return snDeriveKey(pass,salt);}
+async function snDeriveKey(pass,salt){const base=await crypto.subtle.importKey('raw',v4Encoder.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
 async function v4EncryptData(pass,payload=state){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await v4Key(pass,salt),plain=v4Encoder.encode(JSON.stringify(payload));if(plain.length>5000000)throw Error('Nüsxə 5 MB-dan böyükdür.');const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v4Encoder.encode('SpendNote backup v1')},key,plain));return {format:'spendnote-encrypted-v1',salt:v4B64(salt),iv:v4B64(iv),cipher:v4B64(cipher)};}
 async function v4DecryptData(doc,pass,validateBudget=true){if(!doc||doc.format!=='spendnote-encrypted-v1')throw Error('Şifrəli nüsxə formatı yanlışdır.');const salt=v4Bytes(doc.salt),iv=v4Bytes(doc.iv),cipher=v4Bytes(doc.cipher);if(salt.length!==16||iv.length!==12||cipher.length>5000016)throw Error('Nüsxə formatı yanlışdır.');const key=await v4Key(pass,salt),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:v4Encoder.encode('SpendNote backup v1')},key,cipher);const next=JSON.parse(v4Decoder.decode(plain));if(validateBudget&&!validate(next))throw Error('Büdcə məlumatları yanlışdır.');return next;}
 async function v4Restore(doc,pass){const next=await v4DecryptData(doc,pass);if(confirm('Cari büdcə bu nüsxə ilə əvəz olunsun?')){reset(next);toast('Şifrəli nüsxə bərpa edildi.');}}
@@ -1250,8 +1406,8 @@ for(const key of infinityKeys){
  hero.addEventListener('pointermove',e=>{if(!infinityFine.matches||!auroraAllowed()||e.pointerType!=='mouse')return;const box=hero.getBoundingClientRect();if(!box.width||!box.height)return;x=(e.clientX-box.left-box.width/2)/box.width*11;y=(e.clientY-box.top-box.height/2)/box.height*7;if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(auroraAllowed()){hero.style.setProperty('--inf-x',x.toFixed(2)+'px');hero.style.setProperty('--inf-y',y.toFixed(2)+'px');}});},{passive:true});
  hero.addEventListener('pointerleave',()=>{if(frame)cancelAnimationFrame(frame);frame=0;hero.style.setProperty('--inf-x','0px');hero.style.setProperty('--inf-y','0px');});
 }
-const infinityBrand=document.createElement('div');infinityBrand.className='infinity-brandline';infinityBrand.innerHTML='<span style="--inf-delay:0ms">Predict</span><i aria-hidden="true"></i><span style="--inf-delay:110ms">Optimize</span><i aria-hidden="true"></i><span style="--inf-delay:220ms">Recover</span>';
-document.querySelector('#view-dashboard .sn-hero-copy').append(infinityBrand);
+const infinityBrand=document.createElement('div');infinityBrand.className='infinity-brandline';infinityBrand.innerHTML='<span style="--inf-delay:0ms">Yaz</span><i aria-hidden="true"></i><span style="--inf-delay:110ms">Yoxla</span><i aria-hidden="true"></i><span style="--inf-delay:220ms">Saxla</span>';
+document.querySelector('#view-dashboard .sn-hero-copy').prepend(infinityBrand);
 if(auroraAllowed()){const intro=$('view-dashboard');intro.classList.add('infinity-intro');setTimeout(()=>intro.classList.remove('infinity-intro'),1200);}
 const infinityDash=$('view-dashboard');
 for(const [selector,title,sub] of [['.sn-dashboard-visuals','Xərc və büdcə mənzərəsi','Mövcud qeydlər və proqnoz'],['.aurora-flow','Maliyyə iş axını','Mövcud alətlərə keçid']]){
@@ -1310,9 +1466,10 @@ const SN_EN={
   "Ayarlar": "Settings",
   "Çek analitikası": "Receipt analytics",
   "Xərclərini anla, sabahını planla. Kiçik addımlar böyük fərq yaradır.": "Understand your spending, plan tomorrow. Small steps make a big difference.",
-  "Büdcənə nəzarət et.": "Take control of your budget.",
+  "Büdcə icmalı": "Budget overview",
+  "Yaz":"Type","Yoxla":"Check","Saxla":"Save","Büdcəni dəyiş":"Edit budget",
   "Yeni xərc": "New expense",
-  "✦ Nümayiş rejimi — hazır nümunə məlumatlar göstərilir.": "✦ Demo mode — sample data is displayed.",
+  "Nümunə büdcə": "Sample budget",
   "Öz büdcəmlə başla": "Start with my own budget",
   "✦ Ağıllı xərc qeydi": "✦ Smart expense entry",
   "Ağıllı xərc qeydi": "Smart expense entry",
@@ -1503,7 +1660,7 @@ const SN_EN={
   "Şifrələnmiş nüsxə": "Encrypted copy",
   "Aç və bərpa et": "Decrypt and restore",
   "Şifrə cihazdan çıxmır və saxlanmır. Şifrələnmiş faylı başqa cihazda bərpa edə bilərsən. Şifrə itərsə fayl bərpa edilə bilməz. Gündəlik localStorage məlumatı ayrıca şifrələnmir.": "The password never leaves the device and is not stored. Restore the encrypted file on another device. Losing the password prevents recovery. Everyday localStorage data is not separately encrypted.",
-  "Hesab və cloud sync": "Account and cloud sync",
+  "Əlavə sinxronizasiya serveri": "Account and cloud sync",
   "Aşağıdakı bölmə yalnız ayrıca SpendNote sync serveri HTTPS ilə qurulduqda işləyir. Serverə yalnız şifrələnmiş büdcə nüsxəsi göndərilir; GitHub Pages özü hesab serveri deyil. Sinxronizasiya əl ilə və mövcud nüsxəni əvəz etməklə aparılır.": "This section works only with a separate HTTPS SpendNote sync server. Only an encrypted budget copy is sent; GitHub Pages is not an account server. Sync is manual and replaces the existing copy.",
   "İstifadəçi adı": "Username",
   "Hesab şifrəsi": "Account password",
@@ -1542,7 +1699,7 @@ const SN_EN={
   "Ödəniş hər ay seçilən günə hesablanacaq. Ay daha qısadırsa, son gün seçiləcək.": "Payments are scheduled on the selected day every month, or the last day of shorter months.",
   "Qaranlıq rejim": "Dark mode",
   "İşıqlı rejim": "Light mode",
-  "Məsələn, dünən taksiyə 7.50 manat verdim": "For example, yesterday I spent 7.50 AZN on a taxi",
+  "Məsələn, kofe 4 ₼": "e.g. coffee 4 AZN",
   "Səslə daxil et": "Enter by voice",
   "Xərc axtar…": "Search expenses…",
   "Xərc axtar": "Search expenses",
@@ -2496,73 +2653,366 @@ const snAuthId=document.querySelector('meta[name=spendnote-account-id]')?.conten
 const snAuthEmail=document.querySelector('meta[name=spendnote-account-email]')?.content||'';
 const at=(az,en)=>snLanguage==='en'?en:az;
 let authMode=snAuthId?'account':'login',authChallenge='',authEmail='',authRemember=false,authBusy=false,authResendAt=0,authEmailAvailable=null,authMessage='',authError=false;
+// Static hosting. Only the project owner controls the Firebase configuration.
+// Credentials are never routed to a configurable endpoint.
+let snFirebase=null, snProvider='device', snPrivate=null, snCloudUser='', snPendingToken='';
+const snConfigReady=(async()=>{
+ if(snAuthHosted||!(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)))return;
+ try{
+  const r=await fetch('./auth-config.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(3500)});
+  if(!r.ok)return;
+  const cfg=await r.json();
+  if(/^AIza[\w-]{35}$/.test(cfg.apiKey)&&/^[a-z][a-z0-9-]{4,29}$/.test(cfg.projectId))snFirebase=cfg;
+ }catch{/* Device profiles remain usable offline. */}
+})();
+const snDevice=()=>!snAuthHosted&&snProvider==='device';
+const snSigned=()=>Boolean(snAuthId||snPrivate||snCloudUser);
+const snID=async value=>v4B64(new Uint8Array(await crypto.subtle.digest('SHA-256',v4Encoder.encode(value))));
+const snDeviceWarning=()=>at('Bu profil yalnız bu brauzerdə işləyir. E-poçt göndərilmir. Şifrəni unutsan və ya brauzer məlumatlarını silsən, profil bərpa olunmayacaq.','This profile works only in this browser. No email is sent. Losing your password or clearing browser data makes the profile unrecoverable.');
+const snCloudWarning=()=>at('Büdcə yalnız bu brauzerdə saxlanılır və cihazlar arasında ötürülmür.','Your budget stays in this browser and does not sync across devices.');
+function snSwitchBudget(data){
+ v4Session=null;
+ $('quickInput').value='';
+ reset(data);
+ authBusy=false;
+ authClose();
+ authLabel();
+ toast(at('Profil açıldı.','Profile opened.'));
+}
+async function snSeal(profile,plain){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v4Encoder.encode(profile.slot)},profile.key,v4Encoder.encode(plain));
+ const raw=JSON.stringify({salt:profile.salt,iv:v4B64(iv),data:v4B64(new Uint8Array(box))});
+ if(localStorage.getItem(profile.slot)!==profile.raw)throw Error('CONFLICT');
+ localStorage.setItem(profile.slot,raw);
+ profile.raw=raw;
+}
+function snPrivateSave(profile){
+ const plain=JSON.stringify(state);
+ profile.pending++;
+ profile.queue=profile.queue.then(()=>snSeal(profile,plain)).then(()=>{
+  storageOK=true;profile.failed=false;
+ }).catch(()=>{
+  storageOK=false;profile.failed=true;
+  toast(at('Yadda saxlanmadı. Ehtiyat nüsxə çıxar və digər açıq pəncərəni yoxla.','Save failed. Export a backup and check other open tabs.'),true);
+ }).finally(()=>profile.pending--);
+}
+window.addEventListener('beforeunload',e=>{
+ if(snPrivate?.pending||snPrivate?.failed){e.preventDefault();e.returnValue=true;}
+});
+async function snDeviceOpen(name,password,register){
+ if(!crypto.subtle)throw Error('ORIGIN_REQUIRED');
+ const slot='spendnote.vault.v1.'+await snID(name.normalize('NFC').toLowerCase());
+ const raw=localStorage.getItem(slot);
+ if(register&&raw!==null)throw Error('NAME_TAKEN');
+ if(!register&&!raw)throw Error('DEVICE_LOGIN');
+ const doc=register?null:JSON.parse(raw);
+ const salt=register?crypto.getRandomValues(new Uint8Array(16)):v4Bytes(doc.salt);
+ const key=await snDeriveKey(password,salt);
+ const profile={name,slot,raw,key,salt:v4B64(salt),queue:Promise.resolve(),pending:0};
+ let data=blank();
+ if(register){
+  await snSeal(profile,JSON.stringify(data));
+ }else{
+  try{
+   const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:v4Bytes(doc.iv),additionalData:v4Encoder.encode(slot)},key,v4Bytes(doc.data));
+   data=JSON.parse(v4Decoder.decode(bytes));
+  }catch{throw Error('DEVICE_LOGIN');}
+  if(!validate(data))throw Error('STORAGE');
+ }
+ snPrivate=profile;
+ snSwitchBudget(data);
+}
+async function snFirebaseRequest(action,data){
+ if(!snFirebase)throw Error('EMAIL_UNAVAILABLE');
+ let response,result;
+ try{
+  response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+snFirebase.apiKey,{
+   method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000),
+   headers:{'Content-Type':'application/json','X-Firebase-Locale':snLanguage},body:JSON.stringify(data)
+  });
+  result=await response.json();
+ }catch{throw Error('NETWORK');}
+ if(!response.ok){
+  const code=String(result?.error?.message||'').split(/[ :]/)[0];
+  const messages={EMAIL_EXISTS:'ACCOUNT_EXISTS',INVALID_PASSWORD:'BAD_LOGIN',EMAIL_NOT_FOUND:'BAD_LOGIN',INVALID_LOGIN_CREDENTIALS:'BAD_LOGIN',INVALID_EMAIL:'INVALID_INPUT',TOO_MANY_ATTEMPTS_TRY_LATER:'TRY_LATER',QUOTA_EXCEEDED:'TRY_LATER',WEAK_PASSWORD:'INVALID_INPUT',INVALID_ID_TOKEN:'EXPIRED_LINK',TOKEN_EXPIRED:'EXPIRED_LINK'};
+  throw Error(messages[code]||'PROVIDER');
+ }
+ if(!result||result.error)throw Error('PROVIDER');
+ return result;
+}
+const snTabKey='spendnote.firebase.tab.v1';
+function snClearTab(){try{sessionStorage.removeItem(snTabKey);}catch{}}
+async function snCheckLink(){
+ const {users}=await snFirebaseRequest('lookup',{idToken:snPendingToken});
+ const u=users?.[0];
+ if(!u?.localId||u.email?.toLowerCase()!==authEmail.toLowerCase())throw Error('EXPIRED_LINK');
+ if(u.emailVerified!==true)return false;
+ const slot='spendnote.firebase.'+await snID(snFirebase.projectId+'/'+u.localId);
+ const raw=localStorage.getItem(slot),data=raw===null?blank():JSON.parse(raw);
+ if(!validate(data))throw Error('STORAGE');
+ STORE=slot;
+ snCloudUser=u.email;
+ try{sessionStorage.setItem(snTabKey,JSON.stringify({project:snFirebase.projectId,token:snPendingToken,email:u.email}));}catch{}
+ snSwitchBudget(data);
+ return true;
+}
+async function snSendLink(){
+ const sent=await snFirebaseRequest('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:snPendingToken,continueUrl:'https://turqan522.github.io/SpendNote/?signin=1'});
+ if(sent.email?.toLowerCase()!==authEmail.toLowerCase())throw Error('PROVIDER');
+ authResendAt=Date.now()+60000;
+ authStatus(at('Təsdiq məktubu göndərildi. Spam qovluğunu da yoxla.','Verification email sent. Check spam too.'));
+}
+async function snFirebaseSubmit(mode,password){
+ if(mode==='link'){
+  if(!await snCheckLink())throw Error('UNVERIFIED');
+  return;
+ }
+ if(mode==='reset'){
+  try{await snFirebaseRequest('sendOobCode',{requestType:'PASSWORD_RESET',email:authEmail,continueUrl:'https://turqan522.github.io/SpendNote/?signin=1'});}
+  catch(error){if(error.message!=='BAD_LOGIN')throw error;}
+  authMode='login';authRender();
+  authStatus(at('Hesab varsa, şifrəni yeniləmək üçün e-poçtunu yoxla.','If the account exists, check your email to reset the password.'));
+  return;
+ }
+ const result=await snFirebaseRequest(mode==='register'?'signUp':'signInWithPassword',{email:authEmail,password,returnSecureToken:true});
+ if(!result.idToken)throw Error('PROVIDER');
+ snPendingToken=result.idToken;
+ if(mode==='login'&&await snCheckLink())return;
+ authMode='link';authRender();
+ if(mode==='register')await snSendLink();
+ else authStatus(at('Ünvan təsdiqlənməyib. Lazımdırsa, yeni məktub istə.','Email not verified. Request another email if needed.'));
+}
+
 const authTrigger=document.createElement('button');authTrigger.type='button';authTrigger.id='snAccountTrigger';authTrigger.className='sn-account-trigger';
 document.querySelector('.top-actions').insertBefore(authTrigger,$('snLanguage'));
 const authDialog=document.createElement('dialog');authDialog.id='snAuthDialog';authDialog.className='sn-auth';authDialog.setAttribute('aria-labelledby','snAuthTitle');document.body.append(authDialog);
 const authPerson='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M4.5 20c.6-4 3.1-6 7.5-6s6.9 2 7.5 6" stroke-linecap="round"/></svg>';
 const authText=(key)=>({INVALID_INPUT:at('E-poçt ünvanını və ən az 8 simvolluq şifrəni yoxla.','Check your email and password (at least 8 characters).'),ACCOUNT_EXISTS:at('Bu ünvanla hesab mövcuddur. Giriş et.','An account already exists for this email. Sign in.'),INVALID_CODE:at('Kod yanlışdır. Yenidən yoxla.','Incorrect code. Check it and try again.'),EXPIRED_CODE:at('Kodun vaxtı bitib və ya cəhd limiti dolub. Qeydiyyatı yenidən başlat.','Code expired or attempt limit reached. Restart registration.'),BAD_LOGIN:at('E-poçt və ya şifrə yanlışdır.','Incorrect email or password.'),TRY_LATER:at('Çox cəhd etdin. Bir qədər sonra yenidən yoxla.','Too many attempts. Try again later.'),EMAIL_UNAVAILABLE:at('E-poçt xidməti hazırda əlçatan deyil. Kod göndərilməyib.','Email delivery is unavailable. No code was sent.'),ORIGIN_REQUIRED:at('Təhlükəsiz server ünvanı tələb olunur.','A secure server origin is required.'),NETWORK:at('Serverə qoşulmaq alınmadı.','Could not connect to the server.')})[key]||at('Əməliyyat alınmadı.','Operation failed.');
 function authStatus(msg='',bad=false){authMessage=msg;authError=bad;const node=$('snAuthStatus');if(node){node.textContent=msg;node.dataset.error=String(bad);}}
-function authSetBusy(b){authBusy=b;authDialog.querySelectorAll('button[type=submit],#snAuthResend,#snAuthSignOut').forEach(x=>x.disabled=b);}
-function authPasswordField(){return '<label>'+at('Şifrə','Password')+'<span class="sn-auth-password"><input name="password" id="snAuthPassword" type="password" minlength="8" maxlength="200" required autocomplete="'+(authMode==='register'?'new-password':'current-password')+'"><button type="button" id="snAuthShowPassword">'+at('Göstər','Show')+'</button></span></label>';}
+function authIssue(code){
+ return ({
+  NAME_TAKEN:at('Bu profil artıq var. Giriş bölməsini seç.','Profile exists. Choose Sign in.'),
+  DEVICE_LOGIN:at('Profil adını və şifrəni yoxla. Eyni brauzerdə olmalısan.','Check the name and password. Use the browser where you created this profile.'),
+  STORAGE:at('Yaddaş əlçatan deyil. Brauzer ayarlarını yoxla.','Storage is unavailable. Check browser settings.'),
+  UNVERIFIED:at('Təsdiq hələ görünmür. Məktubdakı keçidi açıb yenidən yoxla.','Open the link in your email, then try again.'),
+  EXPIRED_LINK:at('Yenidən daxil ol və yeni məktub istə.','Sign in again and request another email.'),
+  PROVIDER:at('E-poçt xidməti sorğunu qəbul etmədi. Bir qədər sonra yenidən yoxla.','The email service declined this request. Please try again later.')
+ })[code]||authText(code);
+}
+function authLabel(){
+ const text=snSigned()?at('Hesabım','Account'):at('Giriş','Sign in');
+ authTrigger.innerHTML=authPerson+'<span>'+text+'</span>';
+ authTrigger.setAttribute('aria-label',text);
+}
+let authClock;
+function authCountdown(){
+ clearTimeout(authClock);
+ const b=$('snAuthResend');
+ if(!b)return;
+ const seconds=Math.max(0,Math.ceil((authResendAt-Date.now())/1000));
+ b.disabled=authBusy||seconds>0;
+ b.textContent=(authMode==='link'?at('Yeni məktub istə','Resend email'):at('Kodu yenidən göndər','Resend code'))+(seconds?' · '+seconds+' s':'');
+ if(seconds)authClock=setTimeout(authCountdown,1000);
+}
+function authSetBusy(value){
+ authBusy=value;
+ authDialog.querySelectorAll('button,input').forEach(el=>el.disabled=value);
+ authCountdown();
+ authUpdateReadiness();
+}
 function authRender(){
- authTrigger.innerHTML=authPerson+'<span>'+at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in')+'</span>';authTrigger.setAttribute('aria-label',at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in'));
- const login=authMode==='login',reg=authMode==='register',verify=authMode==='verify',signed=authMode==='account';
+ authLabel();
+ const login=authMode==='login',reg=authMode==='register',link=authMode==='link',verify=authMode==='verify',signed=authMode==='account',recover=authMode==='reset',device=snDevice();
+ const heading=(title,note)=>`<h3 id="snAuthTitle">${title}</h3><p class="sn-auth-note">${note}</p>`;
+ const action=(mode,title)=>`<button type="button" class="sn-text-link" data-auth-mode="${mode}">${title}</button>`;
+ const submit=title=>`<button type="submit" class="btn">${title} <span aria-hidden="true">→</span></button>`;
  let main='';
- if(signed){main='<h3 id="snAuthTitle">'+at('Hesabın','Your account')+'</h3><p class="sn-auth-note">'+at('E-poçt təsdiqlənib.','Email verified.')+'</p><div class="sn-auth-account-email"></div><div class="sn-auth-account-scope">'+at('Maliyyə qeydləri bu brauzerdə hesab üzrə ayrılmış lokal yaddaşda saxlanılır. Bu hesab məlumatlarını avtomatik cloud-a göndərmir. Lokal yaddaş şifrələnmir; paylaşılmış cihazda ehtiyatlı ol.','Financial records are stored in a separate local browser area for this account. They are not automatically sent to the cloud. Local storage is not encrypted; use caution on shared devices.')+'</div><button id="snAuthSignOut" class="btn" type="button">'+at('Hesabdan çıx','Sign out')+'</button>';}
- else if(verify){main='<h3 id="snAuthTitle">'+at('E-poçtunu təsdiqlə','Verify your email')+'</h3><p class="sn-auth-note">'+at('Göndərilən 6 rəqəmli kodu daxil et. Kod 10 dəqiqə etibarlıdır. Spam qovluğunu da yoxla.','Enter the 6-digit code sent to your email. It is valid for 10 minutes. Check spam as well.')+'</p><p class="sn-auth-account-email"></p><form id="snAuthForm" class="sn-auth-form"><label class="sn-auth-code">'+at('Təsdiq kodu','Verification code')+'<input name="code" id="snAuthCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><button type="submit" class="btn">'+at('Təsdiqlə və daxil ol','Verify & sign in')+'</button></form><div class="sn-auth-secondary"><button id="snAuthResend" type="button" class="btn alt">'+at('Kodu yenidən göndər','Resend code')+'</button><button data-auth-mode="register" type="button" class="btn alt">'+at('Yenidən başla','Start over')+'</button></div>';}
- else {main='<h3 id="snAuthTitle">'+(login?at('Yenidən xoş gəlmisən','Welcome back'):at('Hesabını yarat','Create your account'))+'</h3><p class="sn-auth-note">'+(login?at('E-poçtun və şifrənlə daxil ol.','Sign in with your email and password.'):at('E-poçtuna göndərilən kodla hesabını aktivləşdir.','Activate your account with a code sent to your email.'))+'</p><div class="sn-auth-tabs" role="group"><button data-auth-mode="login" type="button" aria-pressed="'+login+'">'+at('Giriş','Sign in')+'</button><button data-auth-mode="register" type="button" aria-pressed="'+reg+'">'+at('Qeydiyyat','Register')+'</button></div>'+(!snAuthHosted?'<p class="sn-auth-account-scope">'+at('Sınaq rejimi — yalnız uydurma e-poçt və şifrə yaz. Real hesab və kod göndərişi server qoşulana qədər işləmir.','Preview mode — use fictional email and password only. Real accounts and email delivery require the server.')+'</p>':'')+'<form id="snAuthForm" class="sn-auth-form" autocomplete="'+(snAuthHosted?'on':'off')+'"><label>'+at('E-poçt','Email')+'<input name="email" id="snAuthEmail" type="email" required maxlength="254" autocomplete="username" placeholder="name@gmail.com"></label>'+authPasswordField()+(reg?'<label>'+at('Şifrəni təkrarla','Confirm password')+'<input name="confirm" type="password" minlength="8" maxlength="200" required autocomplete="new-password"></label><p class="sn-auth-note">'+at('Minimum 8 simvol. Məcburi böyük hərf, rəqəm və xüsusi simvol yoxdur. Daha uzun şifrə tövsiyə edilir.','Minimum 8 characters. No mandatory uppercase letters, digits or symbols. A longer password is recommended.')+'</p>':'')+'<label class="sn-auth-check"><input name="remember" type="checkbox"> '+at('Bu cihazda daxil olmuş qal (30 gün)','Stay signed in on this device (30 days)')+'</label><button type="submit" class="btn">'+(!snAuthHosted?at('Formanı sına','Test form'):login?at('Daxil ol','Sign in'):at('Təsdiq kodu göndər','Send verification code'))+'</button></form>';if(!snAuthHosted)main+='<div class="sn-auth-account-scope">'+at('Bu GitHub Pages versiyası statikdir. Real hesab və e-poçt təsdiqi üçün SpendNote auth serverini HTTPS-də yerləşdirmək lazımdır. Burada şifrə və e-poçt göndərilmir.','This GitHub Pages build is static. Real accounts and email verification require the SpendNote auth server on HTTPS. Credentials are not sent here.')+'</div>';}
- authDialog.innerHTML='<div class="sn-auth-grid"><div class="sn-auth-art"><video id="snAuthFilm" muted playsinline loop aria-hidden="true" preload="none"></video><div class="sn-auth-brand"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg>SpendNote</div><div><h2>'+at('Maliyyənin gələcəyi sənin əlindədir.','Your financial future starts here.')+'</h2><p>'+at('Ağıllı maliyyə. Mənbəli izahlar. Daha aydın qərarlar.','Smart finance. Grounded insights. Clearer decisions.')+'</p></div><div class="sn-auth-orbit" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="57" fill="#19564d" fill-opacity=".5" stroke="#84e4bf" stroke-opacity=".4"/><g class="auth-ring" fill="none" stroke="#a1f3d0"><circle cx="80" cy="80" r="70" stroke-dasharray="35 38 110 257"/><ellipse cx="80" cy="80" rx="72" ry="36" transform="rotate(40 80 80)" stroke-opacity=".7"/></g><path d="M80 51l8 21 21 8-21 8-8 21-8-21-21-8 21-8Z" fill="#a5f5ce"/></svg></div><div class="sn-auth-footer-art">PREDICT · OPTIMIZE · RECOVER</div></div><div class="sn-auth-content"><div class="sn-auth-top"><div class="sn-auth-lang"><button data-auth-lang="az" type="button" aria-pressed="'+(snLanguage==='az')+'">AZ</button><button data-auth-lang="en" type="button" aria-pressed="'+(snLanguage==='en')+'">EN</button></div><button type="button" id="snAuthClose" class="icon-btn" aria-label="'+at('Bağla','Close')+'">✕</button></div>'+main+'<div id="snAuthStatus" class="sn-auth-status" role="status" aria-live="polite"></div>'+(signed?'':'<button type="button" class="btn alt sn-auth-guest" id="snAuthGuest">'+at('Qonaq kimi davam et','Continue as guest')+'</button>')+'<p class="sn-auth-info">'+at('Şifrə brauzerin yaddaşında açıq mətn kimi saxlanmır. İstəsən brauzerin öz şifrə menecerindən istifadə et.','Your password is not stored as plaintext in browser storage. You may use your browser password manager.')+'</p></div></div>';
- const emailLabel=authDialog.querySelector('.sn-auth-account-email');if(emailLabel)emailLabel.textContent=signed?snAuthEmail:authEmail;
+ if(signed){
+  main=heading(device?at('Cihaz profili','Device profile'):at('Hesabım','Your account'),device?at('Qeydlər bu brauzerdə şifrələnir.','Records are encrypted in this browser.'):at('E-poçt təsdiqlənib.','Email verified.'))+
+  `<div class="sn-auth-account-email"></div><p class="sn-auth-account-scope">${device?snDeviceWarning():snCloudWarning()+' '+at('Yerli yaddaş şifrələnmir.','Local storage is unencrypted.')}</p><button id="snAuthSignOut" class="btn" type="button">${at('Hesabdan çıx','Sign out')}</button>`;
+ }else if(link||verify){
+  main=heading(at('E-poçtunu təsdiqlə','Verify your email'),link?at('Məktubdakı keçidi aç, sonra buraya qayıdıb təsdiqi yoxla.','Open the link in your email, then return here and check verification.'):at('6 rəqəmli kod 10 dəqiqə qüvvədədir. Spam qovluğunu da yoxla.','The 6-digit code lasts 10 minutes. Check spam too.'))+
+  `<p class="sn-auth-account-email"></p><form id="snAuthForm" class="sn-auth-form">
+   ${link?'':'<label class="sn-auth-code">'+at('Təsdiq kodu','Verification code')+'<input name="code" id="snAuthCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>'}
+   ${submit(link?at('Təsdiqi yoxla','Check verification'):at('Təsdiqlə və daxil ol','Verify & sign in'))}</form>
+   <div class="sn-auth-secondary"><button id="snAuthResend" type="button" class="btn alt"></button>${action(link?'login':'register',at('Geri','Back'))}</div>`;
+ }else{
+  const title=recover?at('Şifrəni yenilə','Reset password'):device?(login?at('Profilini aç','Unlock your profile'):at('Cihaz profili yarat','Create a device profile')):login?at('Yenidən xoş gəlmisən','Welcome back'):at('Hesabını yarat','Create your account');
+  const hint=recover?at('Şifrəni yeniləmək üçün e-poçt ünvanını yaz.','Enter your email for a reset link.'):device?at('Yalnız bu brauzerdə. E-poçt göndərilmir.','Only in this browser. No email is sent.'):login?at('E-poçtun və şifrənlə daxil ol.','Sign in with your email and password.'):snAuthHosted?at('E-poçtuna 6 rəqəmli kod göndərəcəyik.','We will email a six-digit code.'):at('E-poçtuna təsdiq keçidi göndərəcəyik.','We will email you a verification link.');
+  main=heading(title,hint);
+  if(!recover)main+=`<div class="sn-auth-tabs" role="group">
+   <button data-auth-mode="login" type="button" aria-pressed="${login}">${at('Giriş','Sign in')}</button>
+   <button data-auth-mode="register" type="button" aria-pressed="${reg}">${at('Qeydiyyat','Register')}</button></div>`;
+  main+=`<form id="snAuthForm" class="sn-auth-form" method="post">
+   <label>${device?at('Profil adı','Profile name'):at('E-poçt','Email')}<input name="email" id="snAuthEmail" type="${device?'text':'email'}" autocapitalize="none" spellcheck="false" required maxlength="${device?60:254}" autocomplete="username" placeholder="${device?at('Məsələn, Turqan','e.g. Alex'):'name@gmail.com'}"></label>`;
+  if(!recover)main+=`<label>${at('Şifrə','Password')}${reg?at(' · ən az 8 simvol',' · at least 8 characters'):''}
+    <span class="sn-auth-password"><input name="password" id="snAuthPassword" type="password" minlength="8" maxlength="200" required autocomplete="${reg?'new-password':'current-password'}"><button type="button" id="snAuthShowPassword">${at('Göstər','Show')}</button></span></label>
+    ${reg?'<label>'+at('Şifrəni təkrarla','Confirm password')+'<input name="confirm" type="password" minlength="8" maxlength="200" required autocomplete="new-password"></label>':''}
+    ${snAuthHosted?'<label class="sn-auth-check"><input name="remember" type="checkbox">'+at('30 gün daxil olmuş qal','Stay signed in for 30 days')+'</label>':''}
+    ${login&&snFirebase&&!device?action('reset',at('Şifrəni unutmusan?','Forgot password?')):''}`;
+  main+=submit(recover?at('Bərpa keçidi istə','Request reset link'):login?at('Daxil ol','Sign in'):device?at('Profil yarat','Create profile'):snAuthHosted?at('Təsdiq kodu göndər','Send verification code'):at('Təsdiq məktubu göndər','Send verification email'))+'</form>';
+  if(recover)main+=action('login',at('Girişə qayıt','Back to sign in'));
+  else if(snFirebase)main+='<button type="button" id="snProvider" class="sn-text-link">'+(device?at('E-poçtla davam et','Use email'):at('Cihaz profilini aç','Use a device profile'))+'</button>';
+ }
+ authDialog.innerHTML=`<div class="sn-auth-grid"><div class="sn-auth-art">
+  <video id="snAuthFilm" muted playsinline loop aria-hidden="true" preload="none"></video>
+  <div class="sn-auth-brand">${icon('logo')} SpendNote</div>
+  <svg aria-hidden="true" class="sn-auth-wallet" viewBox="0 0 400 272"><use href="#snWalletArt"/></svg>
+  <div><h2>${at('Büdcən bir baxışda.','Your budget at a glance.')}</h2><p>${at('Xərclərini qeyd et, ayın sonuna nə qədər qalacağını gör.','Track your spending and see what you may have left at month-end.')}</p></div></div>
+  <div class="sn-auth-content"><div class="sn-auth-top"><div class="sn-auth-lang">${['az','en'].map(l=>'<button data-auth-lang="'+l+'" type="button" aria-pressed="'+(snLanguage===l)+'">'+l.toUpperCase()+'</button>').join('')}</div>
+  <button type="button" id="snAuthClose" class="icon-btn" aria-label="${at('Bağla','Close')}">✕</button></div>
+  ${main}<div id="snAuthStatus" class="sn-auth-status" role="status" aria-live="polite"></div>
+  ${signed?'':'<button type="button" class="btn alt sn-auth-guest" id="snAuthGuest">'+at('Qonaq kimi davam et','Continue as guest')+'</button>'}
+  ${!signed&&!recover&&!verify&&!link?'<p class="sn-auth-info">'+(device?snDeviceWarning():snCloudWarning())+'</p>':''}</div></div>`;
+ const who=authDialog.querySelector('.sn-auth-account-email');
+ if(who)who.textContent=signed?(snAuthEmail||snCloudUser||snPrivate?.name):authEmail;
  if($('snAuthEmail'))$('snAuthEmail').value=authEmail;
  if(authDialog.querySelector('[name=remember]'))authDialog.querySelector('[name=remember]').checked=authRemember;
- authStatus(authMessage,authError);authSetBusy(authBusy);authUpdateReadiness();if(!snAuthHosted){authDialog.querySelectorAll('#snAuthForm input').forEach(x=>x.setAttribute('autocomplete','off'));}
- authFilmUpdate();
+ authStatus();authSetBusy(authBusy);authFilmUpdate();
+ authDialog.scrollTop=0;
 }
 function authUpdateReadiness(){
- const form=$('snAuthForm');if(!form||!snAuthHosted||authMode!=='register')return;
- let el=$('snAuthReadiness');if(!el){el=document.createElement('p');el.id='snAuthReadiness';el.className='sn-auth-note';form.before(el);}
- el.textContent=authEmailAvailable===false?at('Server aktivdir, lakin e-poçt xidməti qurulmayıb. Bu halda təsdiq kodu göndərilə bilməz.','The server is online, but email delivery is not configured. Verification codes cannot be sent.'):authEmailAvailable===true?at('E-poçt göndərişi serverdə konfiqurasiya edilib. Çatdırılma ayrıca yoxlanılır.','Email delivery is configured on the server. Actual delivery is checked separately.'):at('E-poçt xidmətinin vəziyyəti hələ təsdiqlənməyib.','Email service status has not been confirmed.');
+ if(!snAuthHosted||authMode!=='register'||!$('snAuthForm')||authEmailAvailable!==false)return;
+ authDialog.querySelector('[type=submit]').disabled=true;
+ authStatus(authText('EMAIL_UNAVAILABLE'),true);
 }
 function authFilmUpdate(){const video=$('snAuthFilm');if(!video)return;if(!authDialog.open||!auroraAllowed()||document.hidden||navigator.connection?.saveData){video.pause();return;}if(!video.getAttribute('src'))video.src='./assets/nebula.webm';video.play().then(()=>{if(!authDialog.open||!auroraAllowed()||document.hidden)video.pause();}).catch(()=>{});}
 async function authRequest(path,data){if(!snAuthHosted)throw Error('NETWORK');let response;try{response=await fetch('/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(30000)});}catch{throw Error('NETWORK');}const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:'NETWORK');return result;}
-async function authOpen(){if(authDialog.open||document.querySelector('dialog[open]'))return;authMode=snAuthId?'account':'login';authMessage='';authError=false;authRender();authDialog.showModal();authFilmUpdate();if(snAuthHosted){try{const r=await fetch('/auth/me',{cache:'no-store',credentials:'same-origin'});if(r.ok){const v=await r.json();authEmailAvailable=v.email_available;authUpdateReadiness();if((v.account?.id||'')!==snAuthId)location.reload();}}catch{}}}
-function authClose(){if(authBusy)return;authChallenge='';authEmail='';authRemember=false;authMessage='';authDialog.close();$('snAuthFilm')?.pause();authDialog.replaceChildren();}
+async function authOpen(){
+ if(authDialog.open||document.querySelector('dialog[open]'))return;
+ await snConfigReady;
+ if(document.querySelector('dialog[open]'))return;
+ if(!snSigned())snProvider=snFirebase?'firebase':'device';
+ authMode=snSigned()?'account':'login';
+ authRender();authDialog.showModal();authFilmUpdate();
+ if(snAuthHosted){
+  try{
+   const r=await fetch('/auth/me',{cache:'no-store',credentials:'same-origin'});
+   if(r.ok){
+    const v=await r.json();authEmailAvailable=v.email_available;authUpdateReadiness();
+    if((v.account?.id||'')!==snAuthId)location.reload();
+   }
+  }catch{}
+ }
+}
+function authClose(){
+ if(authBusy)return;
+ authChallenge='';authEmail='';snPendingToken='';authRemember=false;authMessage='';
+ clearTimeout(authClock);authDialog.close();$('snAuthFilm')?.pause();authDialog.replaceChildren();
+}
 authTrigger.onclick=authOpen;
 authDialog.addEventListener('cancel',e=>{e.preventDefault();authClose();});
 authDialog.addEventListener('click',async e=>{
  const button=e.target.closest('button');if(!button||authBusy)return;
  if(button.id==='snAuthClose'||button.id==='snAuthGuest'){authClose();return;}
- if(button.dataset.authLang){const email=$('snAuthEmail')?.value;if(email)authEmail=email;snSetLanguage(button.dataset.authLang);return;}
- if(button.dataset.authMode){authEmail=$('snAuthEmail')?.value||authEmail;authChallenge='';authMode=button.dataset.authMode;authMessage='';authError=false;authRender();return;}
- if(button.id==='snAuthShowPassword'){const input=$('snAuthPassword');input.type=input.type==='password'?'text':'password';button.textContent=input.type==='password'?at('Göstər','Show'):at('Gizlət','Hide');return;}
- if(button.id==='snAuthSignOut'){authSetBusy(true);try{await authRequest('logout',{});location.reload();}catch(error){authStatus(authText(error.message),true);authSetBusy(false);}return;}
- if(button.id==='snAuthResend'){if(Date.now()<authResendAt){authStatus(at('Yeni kod üçün 60 saniyəlik müddətin bitməsini gözlə.','Wait until the 60-second resend interval ends.'),true);return;}authSetBusy(true);try{const r=await authRequest('resend',{challenge:authChallenge});authResendAt=Date.now()+r.resend_after*1000;authStatus(at('Yeni kod göndərildi.','A new code was sent.'));}catch(error){authStatus(authText(error.message),true);}finally{authSetBusy(false);}}
+ if(button.dataset.authLang){snSetLanguage(button.dataset.authLang);return;}
+ if(button.id==='snProvider'||button.dataset.authMode){
+  if(button.dataset.authMode===authMode)return;
+  authEmail=$('snAuthEmail')?.value??authEmail;
+  if(button.id==='snProvider'){snProvider=snDevice()?'firebase':'device';authEmail='';}
+  authChallenge='';snPendingToken='';authMode=button.dataset.authMode||'login';authRender();return;
+ }
+ if(button.id==='snAuthShowPassword'){
+  const input=$('snAuthPassword');input.type=input.type==='password'?'text':'password';
+  button.textContent=input.type==='password'?at('Göstər','Show'):at('Gizlət','Hide');return;
+ }
+ if(button.id==='snAuthSignOut'){
+  authSetBusy(true);
+  try{
+   if(snAuthHosted)await authRequest('logout',{});
+   if(snPrivate)await snPrivate.queue;
+   if(snPrivate?.failed)throw Error('STORAGE');
+   if(snCloudUser)snClearTab();
+   location.reload();
+  }catch(error){authStatus(authIssue(error.message),true);authSetBusy(false);}
+  return;
+ }
+ if(button.id==='snAuthResend'&&Date.now()>=authResendAt){
+  authSetBusy(true);authStatus(at('Göndərilir…','Sending…'));
+  try{
+   if(authMode==='link')await snSendLink();
+   else{
+    const r=await authRequest('resend',{challenge:authChallenge});
+    authResendAt=Date.now()+r.resend_after*1000;authStatus(at('Yeni kod göndərildi.','A new code was sent.'));
+   }
+  }catch(error){authStatus(authIssue(error.message),true);}finally{authSetBusy(false);}
+ }
 });
 authDialog.addEventListener('submit',async e=>{
- if(e.target.id!=='snAuthForm')return;e.preventDefault();if(authBusy)return;
+ if(e.target.id!=='snAuthForm')return;
+ e.preventDefault();if(authBusy)return;
  const form=e.target,data=Object.fromEntries(new FormData(form)),mode=authMode;
- if(mode!=='verify'&&([...String(data.password||'')].length<8||[...String(data.password||'')].length>200)){authStatus(at('Şifrə 8–200 simvol olmalıdır.','Password must be 8–200 characters.'),true);return;}
- if(mode==='register'&&data.password!==data.confirm){authStatus(at('Şifrələr eyni deyil.','Passwords do not match.'),true);return;}
- if(!snAuthHosted){form.reset();authEmail='';authRemember=false;authStatus(at('Forma yoxlanıldı. Hesab yaradılmadı və kod göndərilmədi. Real qeydiyyat üçün HTTPS backend və e-poçt xidməti aktiv olmalıdır.','Form validated. No account was created and no code was sent. Real registration requires the HTTPS backend and email service.'),false);return;}
- if(mode==='register'&&authEmailAvailable===false){authStatus(authText('EMAIL_UNAVAILABLE'),true);return;}
- authSetBusy(true);authStatus(at('Sorğu işlənir…','Processing request…'));
- try{
-  if(mode==='verify'){await authRequest('verify',{challenge:authChallenge,code:data.code,remember:authRemember});authChallenge='';location.reload();return;}
+ if('email' in data){
   authEmail=data.email.trim();authRemember=!!data.remember;
-  const result=await authRequest(mode==='login'?'login':'register',{email:authEmail,password:data.password,remember:authRemember,language:snLanguage});
+  if(!authEmail){authStatus(at('Adı daxil et.','Enter a name.'),true);return;}
+ }
+ if('password' in data&&([...data.password].length<8||[...data.password].length>200)){authStatus(at('Şifrə 8–200 simvol olmalıdır.','Password must be 8–200 characters.'),true);return;}
+ if(mode==='register'&&data.password!==data.confirm){authStatus(at('Şifrələr eyni deyil.','Passwords do not match.'),true);return;}
+ if(mode==='register'&&authEmailAvailable===false){authStatus(authText('EMAIL_UNAVAILABLE'),true);return;}
+ authSetBusy(true);authStatus(at('Bir an…','One moment…'));
+ try{
+  if(snDevice())return await snDeviceOpen(authEmail,data.password,mode==='register');
+  if(!snAuthHosted)return await snFirebaseSubmit(mode,data.password);
+  if(mode==='verify'){await authRequest('verify',{challenge:authChallenge,code:data.code,remember:authRemember});location.reload();return;}
+  const result=await authRequest(mode,{email:authEmail,password:data.password,remember:authRemember,language:snLanguage});
   if(mode==='login'){form.reset();location.reload();return;}
-  form.reset();authChallenge=result.challenge;authResendAt=Date.now()+result.resend_after*1000;authMode='verify';authBusy=false;authMessage=at('Kod e-poçt xidmətinə göndərildi.','Code submitted to the email service.');authError=false;authRender();
- }catch(error){authStatus(authText(error.message),true);}finally{authSetBusy(false);}
+  if(!result.challenge)throw Error('NETWORK');
+  form.reset();authChallenge=result.challenge;authResendAt=Date.now()+result.resend_after*1000;authMode='verify';authRender();
+ }catch(error){
+  authStatus(authIssue(error.message),true);
+  $('snAuthStatus')?.scrollIntoView({block:'nearest'});
+ }finally{authSetBusy(false);}
 });
-const authOldLocale=snSetLanguage;snSetLanguage=lang=>{authOldLocale(lang);if(authDialog.open){authMessage='';authError=false;authRender();}else{authTrigger.innerHTML=authPerson+'<span>'+at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in')+'</span>';authTrigger.setAttribute('aria-label',at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in'));}};
+const authOldLocale=snSetLanguage;
+snSetLanguage=lang=>{
+ const form=$('snAuthForm'),values=form?Object.fromEntries(new FormData(form)):{};
+ authOldLocale(lang);authLabel();
+ if(!authDialog.open)return;
+ authRender();
+ for(const [name,value] of Object.entries(values)){
+  const field=$('snAuthForm')?.elements.namedItem(name);
+  if(field){if(field.type==='checkbox')field.checked=true;else field.value=value;}
+ }
+};
 document.addEventListener('visibilitychange',()=>{authFilmUpdate();if(snAuthHosted&&!document.hidden)authCheckSession();});
 $('auroraMotionToggle').addEventListener('click',()=>queueMicrotask(authFilmUpdate));
 window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',authFilmUpdate);
 async function authCheckSession(){if(!snAuthHosted||authBusy)return;try{const r=await fetch('/auth/me',{credentials:'same-origin',cache:'no-store'});if(r.ok&&( (await r.json()).account?.id||'')!==snAuthId)location.reload();}catch{}}
 window.addEventListener('pageshow',e=>{if(e.persisted)authCheckSession();});
 if(snAuthHosted){setInterval(()=>{if(!document.hidden)authCheckSession();},60000);}
-authRender();if(snAuthHosted&&!snAuthId)queueMicrotask(authOpen);
+authLabel();if(snAuthHosted&&!snAuthId)queueMicrotask(authOpen);
 
+$('snBudgetEdit').addEventListener('click',()=>{
+ go('settings');
+ $('budgetInput').focus();$('budgetInput').select();
+});
+// Only a short-lived, verified Firebase ID token stays in this tab.
+// Never cache passwords or refresh tokens. Recheck status on every reload.
+async function snRestoreTab(){
+ if(snAuthHosted)return;
+ const redirect=new URLSearchParams(location.search).get('signin')==='1';
+ if(redirect)history.replaceState(null,'',location.pathname);
+ let session;
+ try{session=JSON.parse(sessionStorage.getItem(snTabKey));}catch{}
+ if(!session?.token){if(redirect)authOpen();return;}
+ const shell=document.querySelector('.shell');
+ shell.inert=true;
+ try{
+  await snConfigReady;
+  if(snFirebase?.projectId!==session.project||!snFirebase)return;
+  snProvider='firebase';authEmail=session.email;snPendingToken=session.token;
+  if(await snCheckLink())return;
+ }catch{}finally{
+  shell.inert=false;
+  if(!snCloudUser){
+   snClearTab();snPendingToken='';authEmail='';
+   toast(at('Profilinə yenidən daxil ol.','Sign in again to open your profile.'));
+   if(redirect)authOpen();
+  }
+ }
+}
+queueMicrotask(snRestoreTab);
 
 render();snStudioActivate(document.getElementById('view-dashboard'));save();if(!storageOK)toast('Yerli yaddaş əlçatan deyil.',true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 </script></body></html>

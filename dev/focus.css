@@ -1,0 +1,117 @@
+/* SpendNote dashboard and account layouts */
+body .main{padding-top:24px}
+.main .top{padding-bottom:14px;gap:12px;margin-bottom:16px}
+.main .top h1{font-size:clamp(24px,2.4vw,34px);letter-spacing:-1.3px}
+.main .top .avatar,.top .aurora-trail,.main .top #monthLabel,.side-bottom,.aurora-group-number,.main:has(#view-dashboard:not([hidden])) .lumen-routebar{display:none!important}
+.top-actions #snAccountTrigger{order:8;min-height:40px;border:0;border-radius:12px;background:#10363a;color:#f2fffb;padding:9px 16px;font-size:13px}
+.top-actions #snAccountTrigger span{display:inline}
+.top-actions #snAccountTrigger:hover{background:#086d5e}
+.top-actions #newExpense{min-height:40px;font-size:13px}
+.top-actions #auroraMotionToggle{min-width:38px;justify-content:center}
+.top-actions .aurora-motion-text{display:none}
+.sidebar .nav button{font-size:13px}
+.sidebar .sn-nav-group-label{letter-spacing:1.1px;font-size:10px}
+.sidebar .nav button.active{background:#b6f5d6;color:#0a3734;border-color:transparent}
+.sidebar .nav button.active:before{display:none}
+#demoBanner:not([hidden]){display:flex;align-items:center;justify-content:space-between;color:var(--ink);background:var(--paper);border:1px dashed var(--line);border-radius:15px;padding:9px 12px 9px 17px;font-size:13px;margin:0 0 14px;gap:8px}
+#demoBanner #clearDemo,#snBudgetEdit{border-radius:9px;font-size:12px;text-decoration:none;font-weight:700;padding:8px 12px;background:var(--mint);color:var(--green)}
+#demoBanner #clearDemo:after{content:' →'}
+#view-dashboard .hero.sn-hero-grid{padding:22px 28px 22px 34px;min-height:286px;grid-template-columns:minmax(0,1.44fr) minmax(242px,1fr);border:0;border-radius:26px;background:#092632;isolation:isolate;box-shadow:0 14px 36px -20px #00423482}
+#view-dashboard .hero.aurora-hero>.aurora-scrim{background:radial-gradient(ellipse at 84% 45%,#11bc9040,transparent 43%),linear-gradient(104deg,#061d2afc 5%,#0b303af5 46%,#145a52aa)}
+#view-dashboard .hero .sn-hero-copy{padding:0}
+#view-dashboard .sn-motion>svg{max-width:385px;width:100%;filter:drop-shadow(0 14px 16px #000d1640)}
+#view-dashboard .sn-motion .sn-motion-replay{top:auto;bottom:4px}
+#view-dashboard .sn-hero-copy>p,#view-dashboard .sn-hero-copy>.eyebrow,#view-dashboard .infinity-chapter,#view-dashboard .lumen-film-caption{display:none}
+#view-dashboard .infinity-brandline{margin:0 0 14px;font-size:11px;letter-spacing:1.25px;color:#98efc6;gap:10px;opacity:1}
+#view-dashboard .sn-hero-copy h2{font-size:clamp(29px,2.85vw,44px);letter-spacing:-1.6px;line-height:1.12;margin:0 0 20px}
+#view-dashboard .quick{background:#fff;padding:5px;gap:5px;border:0;box-shadow:0 6px 20px #02162233;border-radius:16px}
+#view-dashboard #quickInput{background:transparent;color:#102d36;font-size:16px;box-shadow:none;border:0;min-width:0;padding-inline:12px}
+#view-dashboard #quickInput::placeholder{color:#577174;opacity:1}
+#view-dashboard .quick:focus-within{outline:3px solid #74f7bc;outline-offset:3px}
+#view-dashboard .quick #micBtn{background:#ebf7f3;color:#0c675a;border:0}
+#view-dashboard .quick button[type=submit]{background:#087b64;color:white;font-size:13px;box-shadow:none}
+#view-dashboard .quick button[type=submit]:hover{background:#075446}
+#view-dashboard .examples{gap:7px;margin-top:14px}
+#view-dashboard .examples button{font-size:12px;padding:8px 11px;border-radius:25px;color:#effff8;border:1px solid #d2fff22b;background:#e5fff509}
+#view-dashboard .examples button:hover{background:#ffffff20}
+#view-dashboard .sn-kpi-section{margin:22px 0 12px}
+#view-dashboard #stats .card{padding:17px 18px;border-top:1px solid var(--line);min-height:128px;box-shadow:0 4px 17px #132a2c06}
+#stats .card:before,#stats .card:after,.atlas-meter:after{display:none}
+#stats .stat-head{font-size:13px}
+#stats .stat-val{font-size:clamp(22px,2.2vw,32px);margin-top:6px;line-height:1.25;font-variant-numeric:tabular-nums}
+#stats .stat-icon{border-radius:11px;border:0;box-shadow:none}
+#stats .card:nth-child(2) .stat-icon{background:#e3eeff;color:#376cc2}
+#stats .card:nth-child(3) .stat-icon{background:#eeeaff;color:#7653c4}
+#stats .card:nth-child(4) .stat-icon{background:#fff0d5;color:#ac5a0b}
+#stats .stat-note{font-size:12px}
+.sn-auth .sn-auth-art{padding:34px;gap:10px;background:#0c3540}
+.sn-auth .sn-auth-art:after{background:radial-gradient(circle at 70% 42%,#0ba77a66,transparent 54%),linear-gradient(145deg,#082430ef,#0f423fa8)}
+.sn-auth .sn-auth-wallet{width:100%;max-height:250px;filter:drop-shadow(0 20px 16px #02232566)}
+.sn-auth .sn-auth-content{padding:25px 30px}
+.sn-auth .sn-auth-content h3{font-size:26px;line-height:1.18;letter-spacing:-.9px}
+.sn-auth .sn-auth-note,.sn-auth .sn-auth-form label,.sn-auth .sn-auth-status{font-size:13px;line-height:1.5}
+.sn-auth .sn-auth-form input:not([type=checkbox]){font-size:16px;font-weight:450}
+.sn-auth .sn-auth-info{font-size:12px}
+.sn-auth .sn-auth-status:empty{display:none}
+.sn-auth .sn-auth-status[data-error=true]{padding:9px 12px;background:#ffefea;color:#932c16;border-radius:9px}
+.sn-auth .sn-text-link{border:0;background:transparent;font-size:13px;font-weight:650;color:var(--green);padding:6px 0;align-self:flex-end}
+.sn-auth #snProvider{display:block;margin:8px auto 0}
+.sn-auth .sn-auth-form .btn,.sn-auth #snAuthGuest,.sn-auth #snAuthSignOut{width:100%;justify-content:center;min-height:45px;font-size:14px}
+.sn-auth .sn-auth-tabs button{padding:10px;font-size:13px}
+.sn-auth button:disabled{opacity:.65;cursor:wait}
+.sn-auth input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+html[data-sn-theme=dark] .top-actions #snAccountTrigger{background:#adf3d6;color:#0c3031}
+@media(max-width:1150px){
+ #view-dashboard .hero.sn-hero-grid{grid-template-columns:minmax(0,1.55fr) minmax(180px,.85fr);padding:24px;gap:12px;min-height:240px}
+ #view-dashboard .examples button{font-size:11px;padding:7px}
+ .top-actions #prismFind kbd{display:none}
+}
+@media(max-width:850px){
+ .main .top{flex-wrap:wrap;padding-bottom:10px;gap:10px;margin-bottom:10px}
+ .main .top-actions{max-width:none;gap:6px}
+ .top-actions #snAccountTrigger{min-height:34px;padding:7px 10px}
+ .main .top h1{font-size:23px}
+ body .main{padding-top:15px}
+ #view-dashboard .hero.sn-hero-grid{padding:20px}
+}
+@media(max-width:620px){
+ .main .top{flex-direction:column;align-items:stretch}
+ .main .top>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ .main .top h1{max-width:none;order:-1;font-size:21px;letter-spacing:-.8px}
+ .main .top .eyebrow{margin:0;font-size:9px;white-space:nowrap}
+ .main .top-actions{width:100%;flex-wrap:nowrap;justify-content:space-between;align-items:center}
+ .main .top-actions #newExpense,.main .top-actions #prismFind{display:none}
+ .sidebar .nav button{font-size:11px}
+ .main .top-actions #snAccountTrigger{order:-1;flex:1;max-width:130px}
+ #demoBanner:not([hidden]){font-size:11px;line-height:1.4;padding:7px 9px;margin-bottom:10px}
+ #demoBanner #clearDemo{font-size:11px;padding:7px 8px;flex-shrink:0}
+ #view-dashboard .hero.sn-hero-grid{display:block;min-height:0;position:relative;border-radius:20px;padding:18px 15px}
+ #view-dashboard .hero .sn-motion{position:absolute;top:8px;right:3px;width:35%;height:auto;pointer-events:none}
+ #view-dashboard .sn-motion .sn-motion-replay{display:none}
+ #view-dashboard .infinity-brandline{font-size:9px;margin-bottom:7px;letter-spacing:.6px;gap:5px}
+ #view-dashboard .sn-hero-copy h2{font-size:clamp(22px,6.4vw,29px);letter-spacing:-.8px;max-width:67%;min-height:55px;margin-bottom:12px;text-wrap:balance}
+ #view-dashboard #quickForm{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:4px;gap:3px;border-radius:13px}
+ #view-dashboard #quickInput{width:100%;padding:6px;height:44px}
+ #view-dashboard .quick button[type=submit]{grid-column:auto;width:auto;font-size:12px;padding:6px 11px;min-height:44px}
+ #view-dashboard .quick button[type=submit] svg{display:none}
+ #view-dashboard #micBtn{min-width:34px;padding:7px}
+ #view-dashboard .examples{gap:5px;margin-top:11px}
+ #view-dashboard .examples button{font-size:11px;padding:7px 9px}
+ #view-dashboard .examples button:last-child{display:none}
+ #view-dashboard .sn-kpi-section{margin:14px 0 9px}
+ #view-dashboard .sn-kpi-section h2{font-size:17px}
+ #snBudgetEdit{font-size:11px;padding:7px}
+ #view-dashboard #stats{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-dashboard #stats .card{padding:12px;min-height:108px}
+ #stats .stat-head{font-size:11px;gap:2px}
+ #stats .stat-icon{width:23px;height:23px;flex:none}
+ #stats .stat-icon svg{width:14px;height:14px}
+ #stats .stat-val{font-size:clamp(18px,5.4vw,25px);overflow-wrap:anywhere}
+ #stats .stat-note{font-size:11px}
+ .sn-auth .sn-auth-art{padding:18px 21px;min-height:68px;justify-content:center}
+ .sn-auth .sn-auth-wallet{position:absolute;right:10px;top:3px;width:95px}
+ .sn-auth .sn-auth-art>div:last-child{display:none}
+ .sn-auth .sn-auth-content{padding:14px 20px 18px}
+ .sn-auth .sn-auth-content h3{font-size:23px}
+}
+@media(max-width:360px){#stats .stat-icon{display:none}#demoBanner #clearDemo:after{display:none}#view-dashboard .examples button{font-size:10px;padding:6px}}

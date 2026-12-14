@@ -1,6 +1,18 @@
-# SpendNote Accounts — deployment guide
+# SpendNote accounts
 
-GitHub Pages remains a static guest build. Its account dialog allows fictional inputs for a local form-validation preview, but does not submit credentials, create accounts or pretend to send a code. Deploy the whole application with the same-origin FastAPI host and use that host's HTTPS URL for real verified accounts.
+## GitHub Pages
+
+The public web settings in `auth-config.json` identify the SpendNote Firebase project. Use a Firebase-only browser key. Keep all admin credentials and mail credentials out of the repository. Email/Password must be enabled. Authorize `turqan522.github.io` for the return link. When forking, set up your own project, adjust both continuation URLs in the profiles source and rebuild the inline script. See [Firebase REST](https://firebase.google.com/docs/reference/rest/auth) and [API key restrictions](https://firebase.google.com/docs/projects/api-keys).
+
+Sign-up requests VERIFY_EMAIL. An unverified user can sign in to request another message. The dashboard switches to the UID-scoped local budget only after the provider confirms emailVerified. The short-lived ID token is rechecked on reload and held only in sessionStorage. Passwords and refresh tokens are never persisted by the app. Sign-out clears the tab session. Firebase verification gates this UI, it does not encrypt localStorage, protect data from other scripts sharing the origin, or sync records. Keep this in mind on shared devices. Any future server must verify tokens and enforce authorization independently.
+
+The device profile uses an independent password-derived AES-GCM key in memory. Each save writes an encrypted snapshot to this browser. There is no email or recovery for this mode. Clearing site data removes the budget. Export backups before changing browsers. Plain JSON and CSV exports are readable, including when exported from an unlocked profile.
+
+The runtime is inline in index.html. The paths dev/auth.js, dev/profiles.js (inserted before authTrigger), dev/start.js and dev/focus.css mirror the changes. Run `python tests/test_firebase.py` with Playwright for synthetic email flows, including rejected mail, verification, session restore, and logout. No real mail is sent by the test suite.
+
+## Optional self-hosted service
+
+Serving the full app on the FastAPI host selects same-origin sessions and six-digit email codes instead of the Firebase link flow.
 
 ## Configuration
 
@@ -40,6 +52,6 @@ Passwords use salted scrypt hashes. OTP and token verifiers are keyed hashes. Pr
 
 ## Verification
 
-The deployed host exposes /healthz, including email_configured. This indicates configuration presence and format only, not a successful test delivery. GitHub Pages cannot register accounts. Use the actual hosted HTTPS URL after configuration.
+The deployed host exposes /healthz, including email_configured. This indicates configuration presence and format only, not a successful test delivery. This endpoint applies to the FastAPI deployment only.
 
 Run tests/test_auth.py and tests/test_auth_browser.py (mocked email). Before public launch, verify real email delivery to an inbox you control, HTTPS cookie flags, password manager behavior, mobile layout, different accounts and database persistence. 

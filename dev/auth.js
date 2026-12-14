@@ -10,63 +10,195 @@ const authDialog=document.createElement('dialog');authDialog.id='snAuthDialog';a
 const authPerson='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M4.5 20c.6-4 3.1-6 7.5-6s6.9 2 7.5 6" stroke-linecap="round"/></svg>';
 const authText=(key)=>({INVALID_INPUT:at('E-poçt ünvanını və ən az 8 simvolluq şifrəni yoxla.','Check your email and password (at least 8 characters).'),ACCOUNT_EXISTS:at('Bu ünvanla hesab mövcuddur. Giriş et.','An account already exists for this email. Sign in.'),INVALID_CODE:at('Kod yanlışdır. Yenidən yoxla.','Incorrect code. Check it and try again.'),EXPIRED_CODE:at('Kodun vaxtı bitib və ya cəhd limiti dolub. Qeydiyyatı yenidən başlat.','Code expired or attempt limit reached. Restart registration.'),BAD_LOGIN:at('E-poçt və ya şifrə yanlışdır.','Incorrect email or password.'),TRY_LATER:at('Çox cəhd etdin. Bir qədər sonra yenidən yoxla.','Too many attempts. Try again later.'),EMAIL_UNAVAILABLE:at('E-poçt xidməti hazırda əlçatan deyil. Kod göndərilməyib.','Email delivery is unavailable. No code was sent.'),ORIGIN_REQUIRED:at('Təhlükəsiz server ünvanı tələb olunur.','A secure server origin is required.'),NETWORK:at('Serverə qoşulmaq alınmadı.','Could not connect to the server.')})[key]||at('Əməliyyat alınmadı.','Operation failed.');
 function authStatus(msg='',bad=false){authMessage=msg;authError=bad;const node=$('snAuthStatus');if(node){node.textContent=msg;node.dataset.error=String(bad);}}
-function authSetBusy(b){authBusy=b;authDialog.querySelectorAll('button[type=submit],#snAuthResend,#snAuthSignOut').forEach(x=>x.disabled=b);}
-function authPasswordField(){return '<label>'+at('Şifrə','Password')+'<span class="sn-auth-password"><input name="password" id="snAuthPassword" type="password" minlength="8" maxlength="200" required autocomplete="'+(authMode==='register'?'new-password':'current-password')+'"><button type="button" id="snAuthShowPassword">'+at('Göstər','Show')+'</button></span></label>';}
+function authIssue(code){
+ return ({
+  NAME_TAKEN:at('Bu profil artıq var. Giriş bölməsini seç.','Profile exists. Choose Sign in.'),
+  DEVICE_LOGIN:at('Profil adını və şifrəni yoxla. Eyni brauzerdə olmalısan.','Check the name and password. Use the browser where you created this profile.'),
+  STORAGE:at('Yaddaş əlçatan deyil. Brauzer ayarlarını yoxla.','Storage is unavailable. Check browser settings.'),
+  UNVERIFIED:at('Təsdiq hələ görünmür. Məktubdakı keçidi açıb yenidən yoxla.','Open the link in your email, then try again.'),
+  EXPIRED_LINK:at('Yenidən daxil ol və yeni məktub istə.','Sign in again and request another email.'),
+  PROVIDER:at('E-poçt xidməti sorğunu qəbul etmədi. Bir qədər sonra yenidən yoxla.','The email service declined this request. Please try again later.')
+ })[code]||authText(code);
+}
+function authLabel(){
+ const text=snSigned()?at('Hesabım','Account'):at('Giriş','Sign in');
+ authTrigger.innerHTML=authPerson+'<span>'+text+'</span>';
+ authTrigger.setAttribute('aria-label',text);
+}
+let authClock;
+function authCountdown(){
+ clearTimeout(authClock);
+ const b=$('snAuthResend');
+ if(!b)return;
+ const seconds=Math.max(0,Math.ceil((authResendAt-Date.now())/1000));
+ b.disabled=authBusy||seconds>0;
+ b.textContent=(authMode==='link'?at('Yeni məktub istə','Resend email'):at('Kodu yenidən göndər','Resend code'))+(seconds?' · '+seconds+' s':'');
+ if(seconds)authClock=setTimeout(authCountdown,1000);
+}
+function authSetBusy(value){
+ authBusy=value;
+ authDialog.querySelectorAll('button,input').forEach(el=>el.disabled=value);
+ authCountdown();
+ authUpdateReadiness();
+}
 function authRender(){
- authTrigger.innerHTML=authPerson+'<span>'+at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in')+'</span>';authTrigger.setAttribute('aria-label',at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in'));
- const login=authMode==='login',reg=authMode==='register',verify=authMode==='verify',signed=authMode==='account';
+ authLabel();
+ const login=authMode==='login',reg=authMode==='register',link=authMode==='link',verify=authMode==='verify',signed=authMode==='account',recover=authMode==='reset',device=snDevice();
+ const heading=(title,note)=>`<h3 id="snAuthTitle">${title}</h3><p class="sn-auth-note">${note}</p>`;
+ const action=(mode,title)=>`<button type="button" class="sn-text-link" data-auth-mode="${mode}">${title}</button>`;
+ const submit=title=>`<button type="submit" class="btn">${title} <span aria-hidden="true">→</span></button>`;
  let main='';
- if(signed){main='<h3 id="snAuthTitle">'+at('Hesabın','Your account')+'</h3><p class="sn-auth-note">'+at('E-poçt təsdiqlənib.','Email verified.')+'</p><div class="sn-auth-account-email"></div><div class="sn-auth-account-scope">'+at('Maliyyə qeydləri bu brauzerdə hesab üzrə ayrılmış lokal yaddaşda saxlanılır. Bu hesab məlumatlarını avtomatik cloud-a göndərmir. Lokal yaddaş şifrələnmir; paylaşılmış cihazda ehtiyatlı ol.','Financial records are stored in a separate local browser area for this account. They are not automatically sent to the cloud. Local storage is not encrypted; use caution on shared devices.')+'</div><button id="snAuthSignOut" class="btn" type="button">'+at('Hesabdan çıx','Sign out')+'</button>';}
- else if(verify){main='<h3 id="snAuthTitle">'+at('E-poçtunu təsdiqlə','Verify your email')+'</h3><p class="sn-auth-note">'+at('Göndərilən 6 rəqəmli kodu daxil et. Kod 10 dəqiqə etibarlıdır. Spam qovluğunu da yoxla.','Enter the 6-digit code sent to your email. It is valid for 10 minutes. Check spam as well.')+'</p><p class="sn-auth-account-email"></p><form id="snAuthForm" class="sn-auth-form"><label class="sn-auth-code">'+at('Təsdiq kodu','Verification code')+'<input name="code" id="snAuthCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><button type="submit" class="btn">'+at('Təsdiqlə və daxil ol','Verify & sign in')+'</button></form><div class="sn-auth-secondary"><button id="snAuthResend" type="button" class="btn alt">'+at('Kodu yenidən göndər','Resend code')+'</button><button data-auth-mode="register" type="button" class="btn alt">'+at('Yenidən başla','Start over')+'</button></div>';}
- else {main='<h3 id="snAuthTitle">'+(login?at('Yenidən xoş gəlmisən','Welcome back'):at('Hesabını yarat','Create your account'))+'</h3><p class="sn-auth-note">'+(login?at('E-poçtun və şifrənlə daxil ol.','Sign in with your email and password.'):at('E-poçtuna göndərilən kodla hesabını aktivləşdir.','Activate your account with a code sent to your email.'))+'</p><div class="sn-auth-tabs" role="group"><button data-auth-mode="login" type="button" aria-pressed="'+login+'">'+at('Giriş','Sign in')+'</button><button data-auth-mode="register" type="button" aria-pressed="'+reg+'">'+at('Qeydiyyat','Register')+'</button></div>'+(!snAuthHosted?'<p class="sn-auth-account-scope">'+at('Sınaq rejimi — yalnız uydurma e-poçt və şifrə yaz. Real hesab və kod göndərişi server qoşulana qədər işləmir.','Preview mode — use fictional email and password only. Real accounts and email delivery require the server.')+'</p>':'')+'<form id="snAuthForm" class="sn-auth-form" autocomplete="'+(snAuthHosted?'on':'off')+'"><label>'+at('E-poçt','Email')+'<input name="email" id="snAuthEmail" type="email" required maxlength="254" autocomplete="username" placeholder="name@gmail.com"></label>'+authPasswordField()+(reg?'<label>'+at('Şifrəni təkrarla','Confirm password')+'<input name="confirm" type="password" minlength="8" maxlength="200" required autocomplete="new-password"></label><p class="sn-auth-note">'+at('Minimum 8 simvol. Məcburi böyük hərf, rəqəm və xüsusi simvol yoxdur. Daha uzun şifrə tövsiyə edilir.','Minimum 8 characters. No mandatory uppercase letters, digits or symbols. A longer password is recommended.')+'</p>':'')+'<label class="sn-auth-check"><input name="remember" type="checkbox"> '+at('Bu cihazda daxil olmuş qal (30 gün)','Stay signed in on this device (30 days)')+'</label><button type="submit" class="btn">'+(!snAuthHosted?at('Formanı sına','Test form'):login?at('Daxil ol','Sign in'):at('Təsdiq kodu göndər','Send verification code'))+'</button></form>';if(!snAuthHosted)main+='<div class="sn-auth-account-scope">'+at('Bu GitHub Pages versiyası statikdir. Real hesab və e-poçt təsdiqi üçün SpendNote auth serverini HTTPS-də yerləşdirmək lazımdır. Burada şifrə və e-poçt göndərilmir.','This GitHub Pages build is static. Real accounts and email verification require the SpendNote auth server on HTTPS. Credentials are not sent here.')+'</div>';}
- authDialog.innerHTML='<div class="sn-auth-grid"><div class="sn-auth-art"><video id="snAuthFilm" muted playsinline loop aria-hidden="true" preload="none"></video><div class="sn-auth-brand"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg>SpendNote</div><div><h2>'+at('Maliyyənin gələcəyi sənin əlindədir.','Your financial future starts here.')+'</h2><p>'+at('Ağıllı maliyyə. Mənbəli izahlar. Daha aydın qərarlar.','Smart finance. Grounded insights. Clearer decisions.')+'</p></div><div class="sn-auth-orbit" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="57" fill="#19564d" fill-opacity=".5" stroke="#84e4bf" stroke-opacity=".4"/><g class="auth-ring" fill="none" stroke="#a1f3d0"><circle cx="80" cy="80" r="70" stroke-dasharray="35 38 110 257"/><ellipse cx="80" cy="80" rx="72" ry="36" transform="rotate(40 80 80)" stroke-opacity=".7"/></g><path d="M80 51l8 21 21 8-21 8-8 21-8-21-21-8 21-8Z" fill="#a5f5ce"/></svg></div><div class="sn-auth-footer-art">PREDICT · OPTIMIZE · RECOVER</div></div><div class="sn-auth-content"><div class="sn-auth-top"><div class="sn-auth-lang"><button data-auth-lang="az" type="button" aria-pressed="'+(snLanguage==='az')+'">AZ</button><button data-auth-lang="en" type="button" aria-pressed="'+(snLanguage==='en')+'">EN</button></div><button type="button" id="snAuthClose" class="icon-btn" aria-label="'+at('Bağla','Close')+'">✕</button></div>'+main+'<div id="snAuthStatus" class="sn-auth-status" role="status" aria-live="polite"></div>'+(signed?'':'<button type="button" class="btn alt sn-auth-guest" id="snAuthGuest">'+at('Qonaq kimi davam et','Continue as guest')+'</button>')+'<p class="sn-auth-info">'+at('Şifrə brauzerin yaddaşında açıq mətn kimi saxlanmır. İstəsən brauzerin öz şifrə menecerindən istifadə et.','Your password is not stored as plaintext in browser storage. You may use your browser password manager.')+'</p></div></div>';
- const emailLabel=authDialog.querySelector('.sn-auth-account-email');if(emailLabel)emailLabel.textContent=signed?snAuthEmail:authEmail;
+ if(signed){
+  main=heading(device?at('Cihaz profili','Device profile'):at('Hesabım','Your account'),device?at('Qeydlər bu brauzerdə şifrələnir.','Records are encrypted in this browser.'):at('E-poçt təsdiqlənib.','Email verified.'))+
+  `<div class="sn-auth-account-email"></div><p class="sn-auth-account-scope">${device?snDeviceWarning():snCloudWarning()+' '+at('Yerli yaddaş şifrələnmir.','Local storage is unencrypted.')}</p><button id="snAuthSignOut" class="btn" type="button">${at('Hesabdan çıx','Sign out')}</button>`;
+ }else if(link||verify){
+  main=heading(at('E-poçtunu təsdiqlə','Verify your email'),link?at('Məktubdakı keçidi aç, sonra buraya qayıdıb təsdiqi yoxla.','Open the link in your email, then return here and check verification.'):at('6 rəqəmli kod 10 dəqiqə qüvvədədir. Spam qovluğunu da yoxla.','The 6-digit code lasts 10 minutes. Check spam too.'))+
+  `<p class="sn-auth-account-email"></p><form id="snAuthForm" class="sn-auth-form">
+   ${link?'':'<label class="sn-auth-code">'+at('Təsdiq kodu','Verification code')+'<input name="code" id="snAuthCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>'}
+   ${submit(link?at('Təsdiqi yoxla','Check verification'):at('Təsdiqlə və daxil ol','Verify & sign in'))}</form>
+   <div class="sn-auth-secondary"><button id="snAuthResend" type="button" class="btn alt"></button>${action(link?'login':'register',at('Geri','Back'))}</div>`;
+ }else{
+  const title=recover?at('Şifrəni yenilə','Reset password'):device?(login?at('Profilini aç','Unlock your profile'):at('Cihaz profili yarat','Create a device profile')):login?at('Yenidən xoş gəlmisən','Welcome back'):at('Hesabını yarat','Create your account');
+  const hint=recover?at('Şifrəni yeniləmək üçün e-poçt ünvanını yaz.','Enter your email for a reset link.'):device?at('Yalnız bu brauzerdə. E-poçt göndərilmir.','Only in this browser. No email is sent.'):login?at('E-poçtun və şifrənlə daxil ol.','Sign in with your email and password.'):snAuthHosted?at('E-poçtuna 6 rəqəmli kod göndərəcəyik.','We will email a six-digit code.'):at('E-poçtuna təsdiq keçidi göndərəcəyik.','We will email you a verification link.');
+  main=heading(title,hint);
+  if(!recover)main+=`<div class="sn-auth-tabs" role="group">
+   <button data-auth-mode="login" type="button" aria-pressed="${login}">${at('Giriş','Sign in')}</button>
+   <button data-auth-mode="register" type="button" aria-pressed="${reg}">${at('Qeydiyyat','Register')}</button></div>`;
+  main+=`<form id="snAuthForm" class="sn-auth-form" method="post">
+   <label>${device?at('Profil adı','Profile name'):at('E-poçt','Email')}<input name="email" id="snAuthEmail" type="${device?'text':'email'}" autocapitalize="none" spellcheck="false" required maxlength="${device?60:254}" autocomplete="username" placeholder="${device?at('Məsələn, Turqan','e.g. Alex'):'name@gmail.com'}"></label>`;
+  if(!recover)main+=`<label>${at('Şifrə','Password')}${reg?at(' · ən az 8 simvol',' · at least 8 characters'):''}
+    <span class="sn-auth-password"><input name="password" id="snAuthPassword" type="password" minlength="8" maxlength="200" required autocomplete="${reg?'new-password':'current-password'}"><button type="button" id="snAuthShowPassword">${at('Göstər','Show')}</button></span></label>
+    ${reg?'<label>'+at('Şifrəni təkrarla','Confirm password')+'<input name="confirm" type="password" minlength="8" maxlength="200" required autocomplete="new-password"></label>':''}
+    ${snAuthHosted?'<label class="sn-auth-check"><input name="remember" type="checkbox">'+at('30 gün daxil olmuş qal','Stay signed in for 30 days')+'</label>':''}
+    ${login&&snFirebase&&!device?action('reset',at('Şifrəni unutmusan?','Forgot password?')):''}`;
+  main+=submit(recover?at('Bərpa keçidi istə','Request reset link'):login?at('Daxil ol','Sign in'):device?at('Profil yarat','Create profile'):snAuthHosted?at('Təsdiq kodu göndər','Send verification code'):at('Təsdiq məktubu göndər','Send verification email'))+'</form>';
+  if(recover)main+=action('login',at('Girişə qayıt','Back to sign in'));
+  else if(snFirebase)main+='<button type="button" id="snProvider" class="sn-text-link">'+(device?at('E-poçtla davam et','Use email'):at('Cihaz profilini aç','Use a device profile'))+'</button>';
+ }
+ authDialog.innerHTML=`<div class="sn-auth-grid"><div class="sn-auth-art">
+  <video id="snAuthFilm" muted playsinline loop aria-hidden="true" preload="none"></video>
+  <div class="sn-auth-brand">${icon('logo')} SpendNote</div>
+  <svg aria-hidden="true" class="sn-auth-wallet" viewBox="0 0 400 272"><use href="#snWalletArt"/></svg>
+  <div><h2>${at('Büdcən bir baxışda.','Your budget at a glance.')}</h2><p>${at('Xərclərini qeyd et, ayın sonuna nə qədər qalacağını gör.','Track your spending and see what you may have left at month-end.')}</p></div></div>
+  <div class="sn-auth-content"><div class="sn-auth-top"><div class="sn-auth-lang">${['az','en'].map(l=>'<button data-auth-lang="'+l+'" type="button" aria-pressed="'+(snLanguage===l)+'">'+l.toUpperCase()+'</button>').join('')}</div>
+  <button type="button" id="snAuthClose" class="icon-btn" aria-label="${at('Bağla','Close')}">✕</button></div>
+  ${main}<div id="snAuthStatus" class="sn-auth-status" role="status" aria-live="polite"></div>
+  ${signed?'':'<button type="button" class="btn alt sn-auth-guest" id="snAuthGuest">'+at('Qonaq kimi davam et','Continue as guest')+'</button>'}
+  ${!signed&&!recover&&!verify&&!link?'<p class="sn-auth-info">'+(device?snDeviceWarning():snCloudWarning())+'</p>':''}</div></div>`;
+ const who=authDialog.querySelector('.sn-auth-account-email');
+ if(who)who.textContent=signed?(snAuthEmail||snCloudUser||snPrivate?.name):authEmail;
  if($('snAuthEmail'))$('snAuthEmail').value=authEmail;
  if(authDialog.querySelector('[name=remember]'))authDialog.querySelector('[name=remember]').checked=authRemember;
- authStatus(authMessage,authError);authSetBusy(authBusy);authUpdateReadiness();if(!snAuthHosted){authDialog.querySelectorAll('#snAuthForm input').forEach(x=>x.setAttribute('autocomplete','off'));}
- authFilmUpdate();
+ authStatus();authSetBusy(authBusy);authFilmUpdate();
+ authDialog.scrollTop=0;
 }
 function authUpdateReadiness(){
- const form=$('snAuthForm');if(!form||!snAuthHosted||authMode!=='register')return;
- let el=$('snAuthReadiness');if(!el){el=document.createElement('p');el.id='snAuthReadiness';el.className='sn-auth-note';form.before(el);}
- el.textContent=authEmailAvailable===false?at('Server aktivdir, lakin e-poçt xidməti qurulmayıb. Bu halda təsdiq kodu göndərilə bilməz.','The server is online, but email delivery is not configured. Verification codes cannot be sent.'):authEmailAvailable===true?at('E-poçt göndərişi serverdə konfiqurasiya edilib. Çatdırılma ayrıca yoxlanılır.','Email delivery is configured on the server. Actual delivery is checked separately.'):at('E-poçt xidmətinin vəziyyəti hələ təsdiqlənməyib.','Email service status has not been confirmed.');
+ if(!snAuthHosted||authMode!=='register'||!$('snAuthForm')||authEmailAvailable!==false)return;
+ authDialog.querySelector('[type=submit]').disabled=true;
+ authStatus(authText('EMAIL_UNAVAILABLE'),true);
 }
 function authFilmUpdate(){const video=$('snAuthFilm');if(!video)return;if(!authDialog.open||!auroraAllowed()||document.hidden||navigator.connection?.saveData){video.pause();return;}if(!video.getAttribute('src'))video.src='./assets/nebula.webm';video.play().then(()=>{if(!authDialog.open||!auroraAllowed()||document.hidden)video.pause();}).catch(()=>{});}
 async function authRequest(path,data){if(!snAuthHosted)throw Error('NETWORK');let response;try{response=await fetch('/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(30000)});}catch{throw Error('NETWORK');}const result=await response.json().catch(()=>({}));if(!response.ok)throw Error(typeof result.detail==='string'?result.detail:'NETWORK');return result;}
-async function authOpen(){if(authDialog.open||document.querySelector('dialog[open]'))return;authMode=snAuthId?'account':'login';authMessage='';authError=false;authRender();authDialog.showModal();authFilmUpdate();if(snAuthHosted){try{const r=await fetch('/auth/me',{cache:'no-store',credentials:'same-origin'});if(r.ok){const v=await r.json();authEmailAvailable=v.email_available;authUpdateReadiness();if((v.account?.id||'')!==snAuthId)location.reload();}}catch{}}}
-function authClose(){if(authBusy)return;authChallenge='';authEmail='';authRemember=false;authMessage='';authDialog.close();$('snAuthFilm')?.pause();authDialog.replaceChildren();}
+async function authOpen(){
+ if(authDialog.open||document.querySelector('dialog[open]'))return;
+ await snConfigReady;
+ if(document.querySelector('dialog[open]'))return;
+ if(!snSigned())snProvider=snFirebase?'firebase':'device';
+ authMode=snSigned()?'account':'login';
+ authRender();authDialog.showModal();authFilmUpdate();
+ if(snAuthHosted){
+  try{
+   const r=await fetch('/auth/me',{cache:'no-store',credentials:'same-origin'});
+   if(r.ok){
+    const v=await r.json();authEmailAvailable=v.email_available;authUpdateReadiness();
+    if((v.account?.id||'')!==snAuthId)location.reload();
+   }
+  }catch{}
+ }
+}
+function authClose(){
+ if(authBusy)return;
+ authChallenge='';authEmail='';snPendingToken='';authRemember=false;authMessage='';
+ clearTimeout(authClock);authDialog.close();$('snAuthFilm')?.pause();authDialog.replaceChildren();
+}
 authTrigger.onclick=authOpen;
 authDialog.addEventListener('cancel',e=>{e.preventDefault();authClose();});
 authDialog.addEventListener('click',async e=>{
  const button=e.target.closest('button');if(!button||authBusy)return;
  if(button.id==='snAuthClose'||button.id==='snAuthGuest'){authClose();return;}
- if(button.dataset.authLang){const email=$('snAuthEmail')?.value;if(email)authEmail=email;snSetLanguage(button.dataset.authLang);return;}
- if(button.dataset.authMode){authEmail=$('snAuthEmail')?.value||authEmail;authChallenge='';authMode=button.dataset.authMode;authMessage='';authError=false;authRender();return;}
- if(button.id==='snAuthShowPassword'){const input=$('snAuthPassword');input.type=input.type==='password'?'text':'password';button.textContent=input.type==='password'?at('Göstər','Show'):at('Gizlət','Hide');return;}
- if(button.id==='snAuthSignOut'){authSetBusy(true);try{await authRequest('logout',{});location.reload();}catch(error){authStatus(authText(error.message),true);authSetBusy(false);}return;}
- if(button.id==='snAuthResend'){if(Date.now()<authResendAt){authStatus(at('Yeni kod üçün 60 saniyəlik müddətin bitməsini gözlə.','Wait until the 60-second resend interval ends.'),true);return;}authSetBusy(true);try{const r=await authRequest('resend',{challenge:authChallenge});authResendAt=Date.now()+r.resend_after*1000;authStatus(at('Yeni kod göndərildi.','A new code was sent.'));}catch(error){authStatus(authText(error.message),true);}finally{authSetBusy(false);}}
+ if(button.dataset.authLang){snSetLanguage(button.dataset.authLang);return;}
+ if(button.id==='snProvider'||button.dataset.authMode){
+  if(button.dataset.authMode===authMode)return;
+  authEmail=$('snAuthEmail')?.value??authEmail;
+  if(button.id==='snProvider'){snProvider=snDevice()?'firebase':'device';authEmail='';}
+  authChallenge='';snPendingToken='';authMode=button.dataset.authMode||'login';authRender();return;
+ }
+ if(button.id==='snAuthShowPassword'){
+  const input=$('snAuthPassword');input.type=input.type==='password'?'text':'password';
+  button.textContent=input.type==='password'?at('Göstər','Show'):at('Gizlət','Hide');return;
+ }
+ if(button.id==='snAuthSignOut'){
+  authSetBusy(true);
+  try{
+   if(snAuthHosted)await authRequest('logout',{});
+   if(snPrivate)await snPrivate.queue;
+   if(snPrivate?.failed)throw Error('STORAGE');
+   if(snCloudUser)snClearTab();
+   location.reload();
+  }catch(error){authStatus(authIssue(error.message),true);authSetBusy(false);}
+  return;
+ }
+ if(button.id==='snAuthResend'&&Date.now()>=authResendAt){
+  authSetBusy(true);authStatus(at('Göndərilir…','Sending…'));
+  try{
+   if(authMode==='link')await snSendLink();
+   else{
+    const r=await authRequest('resend',{challenge:authChallenge});
+    authResendAt=Date.now()+r.resend_after*1000;authStatus(at('Yeni kod göndərildi.','A new code was sent.'));
+   }
+  }catch(error){authStatus(authIssue(error.message),true);}finally{authSetBusy(false);}
+ }
 });
 authDialog.addEventListener('submit',async e=>{
- if(e.target.id!=='snAuthForm')return;e.preventDefault();if(authBusy)return;
+ if(e.target.id!=='snAuthForm')return;
+ e.preventDefault();if(authBusy)return;
  const form=e.target,data=Object.fromEntries(new FormData(form)),mode=authMode;
- if(mode!=='verify'&&([...String(data.password||'')].length<8||[...String(data.password||'')].length>200)){authStatus(at('Şifrə 8–200 simvol olmalıdır.','Password must be 8–200 characters.'),true);return;}
- if(mode==='register'&&data.password!==data.confirm){authStatus(at('Şifrələr eyni deyil.','Passwords do not match.'),true);return;}
- if(!snAuthHosted){form.reset();authEmail='';authRemember=false;authStatus(at('Forma yoxlanıldı. Hesab yaradılmadı və kod göndərilmədi. Real qeydiyyat üçün HTTPS backend və e-poçt xidməti aktiv olmalıdır.','Form validated. No account was created and no code was sent. Real registration requires the HTTPS backend and email service.'),false);return;}
- if(mode==='register'&&authEmailAvailable===false){authStatus(authText('EMAIL_UNAVAILABLE'),true);return;}
- authSetBusy(true);authStatus(at('Sorğu işlənir…','Processing request…'));
- try{
-  if(mode==='verify'){await authRequest('verify',{challenge:authChallenge,code:data.code,remember:authRemember});authChallenge='';location.reload();return;}
+ if('email' in data){
   authEmail=data.email.trim();authRemember=!!data.remember;
-  const result=await authRequest(mode==='login'?'login':'register',{email:authEmail,password:data.password,remember:authRemember,language:snLanguage});
+  if(!authEmail){authStatus(at('Adı daxil et.','Enter a name.'),true);return;}
+ }
+ if('password' in data&&([...data.password].length<8||[...data.password].length>200)){authStatus(at('Şifrə 8–200 simvol olmalıdır.','Password must be 8–200 characters.'),true);return;}
+ if(mode==='register'&&data.password!==data.confirm){authStatus(at('Şifrələr eyni deyil.','Passwords do not match.'),true);return;}
+ if(mode==='register'&&authEmailAvailable===false){authStatus(authText('EMAIL_UNAVAILABLE'),true);return;}
+ authSetBusy(true);authStatus(at('Bir an…','One moment…'));
+ try{
+  if(snDevice())return await snDeviceOpen(authEmail,data.password,mode==='register');
+  if(!snAuthHosted)return await snFirebaseSubmit(mode,data.password);
+  if(mode==='verify'){await authRequest('verify',{challenge:authChallenge,code:data.code,remember:authRemember});location.reload();return;}
+  const result=await authRequest(mode,{email:authEmail,password:data.password,remember:authRemember,language:snLanguage});
   if(mode==='login'){form.reset();location.reload();return;}
-  form.reset();authChallenge=result.challenge;authResendAt=Date.now()+result.resend_after*1000;authMode='verify';authBusy=false;authMessage=at('Kod e-poçt xidmətinə göndərildi.','Code submitted to the email service.');authError=false;authRender();
- }catch(error){authStatus(authText(error.message),true);}finally{authSetBusy(false);}
+  if(!result.challenge)throw Error('NETWORK');
+  form.reset();authChallenge=result.challenge;authResendAt=Date.now()+result.resend_after*1000;authMode='verify';authRender();
+ }catch(error){
+  authStatus(authIssue(error.message),true);
+  $('snAuthStatus')?.scrollIntoView({block:'nearest'});
+ }finally{authSetBusy(false);}
 });
-const authOldLocale=snSetLanguage;snSetLanguage=lang=>{authOldLocale(lang);if(authDialog.open){authMessage='';authError=false;authRender();}else{authTrigger.innerHTML=authPerson+'<span>'+at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in')+'</span>';authTrigger.setAttribute('aria-label',at(snAuthId?'Hesabım':'Giriş',snAuthId?'Account':'Sign in'));}};
+const authOldLocale=snSetLanguage;
+snSetLanguage=lang=>{
+ const form=$('snAuthForm'),values=form?Object.fromEntries(new FormData(form)):{};
+ authOldLocale(lang);authLabel();
+ if(!authDialog.open)return;
+ authRender();
+ for(const [name,value] of Object.entries(values)){
+  const field=$('snAuthForm')?.elements.namedItem(name);
+  if(field){if(field.type==='checkbox')field.checked=true;else field.value=value;}
+ }
+};
 document.addEventListener('visibilitychange',()=>{authFilmUpdate();if(snAuthHosted&&!document.hidden)authCheckSession();});
 $('auroraMotionToggle').addEventListener('click',()=>queueMicrotask(authFilmUpdate));
 window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',authFilmUpdate);
 async function authCheckSession(){if(!snAuthHosted||authBusy)return;try{const r=await fetch('/auth/me',{credentials:'same-origin',cache:'no-store'});if(r.ok&&( (await r.json()).account?.id||'')!==snAuthId)location.reload();}catch{}}
 window.addEventListener('pageshow',e=>{if(e.persisted)authCheckSession();});
 if(snAuthHosted){setInterval(()=>{if(!document.hidden)authCheckSession();},60000);}
-authRender();if(snAuthHosted&&!snAuthId)queueMicrotask(authOpen);
+authLabel();if(snAuthHosted&&!snAuthId)queueMicrotask(authOpen);

@@ -66,14 +66,26 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#snAuthPassword").fill("test1234")
             page.locator('#snAuthForm [name=confirm]').fill("test1234")
             page.locator("#snAuthForm button[type=submit]").click()
-            expect(page.locator("#snAuthStatus")).to_contain_text("No account was created")
-            expect(page.locator("#snAuthPassword")).to_have_value("")
-            assert len(delivered)==1
-            assert not page.evaluate("Object.values(localStorage).some(v=>v.includes('test1234'))")
-            page.locator("#snAuthGuest").click()
             expect(page.locator("#snAuthDialog")).to_be_hidden()
+            page.evaluate("state.budget=942.37; save(); snPrivate.queue")
+            assert len(delivered)==1
+            assert not page.evaluate("Object.values(localStorage).some(v=>v.includes('test1234')||v.includes('942.37'))")
+            page.locator("#snAccountTrigger").click()
+            page.locator("#snAuthSignOut").click()
+            page.wait_for_function("!snPrivate")
+            assert page.evaluate("state.demo")
+            page.locator("#snAccountTrigger").click()
+            page.locator("#snAuthEmail").fill("preview@example.invalid")
+            page.locator("#snAuthPassword").fill("test-fail")
+            page.locator("#snAuthForm button[type=submit]").click()
+            expect(page.locator("#snAuthStatus")).to_have_attribute("data-error","true")
+            page.locator("#snAuthPassword").fill("test1234")
+            page.locator("#snAuthForm button[type=submit]").click()
+            expect(page.locator("#snAuthDialog")).to_be_hidden()
+            assert page.evaluate("state.budget")==942.37
+            assert not errors,errors
             browser.close()
     finally:
         server.should_exit=True
         thread.join(5)
-print("PASS: registration UI, OTP, login, logout, local account isolation, static fallback")
+print("PASS: registration, OTP, login, logout, account isolation and encrypted device profile")
