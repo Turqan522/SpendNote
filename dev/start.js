@@ -1,7 +1,3 @@
-$('snBudgetEdit').addEventListener('click',()=>{
- go('settings');
- $('budgetInput').focus();$('budgetInput').select();
-});
 // Only a short-lived, verified Firebase ID token stays in this tab.
 // Never cache passwords or refresh tokens. Recheck status on every reload.
 async function snRestoreTab(){
