@@ -4655,11 +4655,6 @@ function makeSphere(canvas){
  const links=ui(settings,'div','focusLinks',[
   ['expenses','list','Xərclər','Expenses'],['subscriptions','repeat','Abunəliklər','Subscriptions'],['alerts','bell','Bildirişlər','Alerts']
  ].map(r=>navButton(r,false)).join(''),true);links.className='focus-ui';
- const launch=ui(side,'button','snFull',icon('list')+both('Bütün alətlər','All tools'));
- launch.className='focus-ui';
- const back=ui(side,'button','snSimple',both('← İcmala qayıt','← Back to overview'));
- back.className='focus-ui';
- $('snNav').before(back);
  const advanced=ui(settings,'details','otherTools','<summary>'+both('Əlavə alətlər','More tools')+'</summary>');advanced.className='card focus-ui';
  const oldTools=ui(advanced,'div','focusTools');
  for(const el of $('snNav').querySelectorAll('button')){
@@ -4680,7 +4675,7 @@ function makeSphere(canvas){
  goals.className='card focus-ui';
  const goalCard=$('v3GoalForm').closest('.card');
  const goalHome=document.createComment('goal slot');goalCard.before(goalHome);
- // The separate tools workspace never changes the default landing page or the data.
+ // All tools are the single default workspace; the finance data is unchanged.
  // Date filters affect only the summary and its linked category list.
  const vista=ui(report,'section','vpReport',summits()+`
   <div class="vp-info">
@@ -4786,34 +4781,21 @@ function makeSphere(canvas){
   $('vpProfileInfo').querySelector('h2').textContent=state.needsBudget?at('Aylıq büdcəni təyin et','Set your monthly budget'):at('Aylıq büdcə','Monthly budget');
   $('vpProfileInfo').querySelector('strong').textContent=state.needsBudget?'':money(state.budget);
  }
- const everydayDock=prismDock.innerHTML;
- const assistantParts=[...assistant.children];
- function workspace(expanded){
+ function activateWorkspace(){
   trend.hidden=true;
-  simple=!expanded;
-  root.classList.toggle('day-simple',simple);
+  simple=false;
+  root.classList.remove('day-simple');
   closePrefs();snSetMobileMenu(false);
-  prismDock.innerHTML=simple?everydayDock:legacyDock;
-  if(expanded){
-   copy.append(quick,chips);chips.innerHTML=examples;check.innerHTML=originalCheck;
-   options.forEach((el,i)=>slots[i].after(el));
-   for(const el of [...analysis.children])if(el.tagName!=='SUMMARY')assistant.append(el);
-   chat.parentElement.append($('scenarioResult').closest('.card'));
-   chat.parentElement.classList.remove('focus-single');
-   if(goalCard.parentNode===goals)goalHome.after(goalCard);
-  }else{
-   entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
-   for(const el of [...assistant.children])if(!assistantParts.includes(el))analysis.append(el);
-   analysis.prepend($('scenarioResult').closest('.card'));
-   chat.parentElement.classList.add('focus-single');
-   updateLabels();
-  }
-  try{history.replaceState(null,'',location.href.split('#')[0]+(expanded?'#tools':''));}catch{}
+  prismDock.innerHTML=legacyDock;
+  copy.append(quick,chips);chips.innerHTML=examples;check.innerHTML=originalCheck;
+  options.forEach((el,i)=>slots[i].after(el));
+  for(const el of [...analysis.children])if(el.tagName!=='SUMMARY')assistant.append(el);
+  chat.parentElement.append($('scenarioResult').closest('.card'));
+  chat.parentElement.classList.remove('focus-single');
+  if(goalCard.parentNode===goals)goalHome.after(goalCard);
+  if(location.hash==='#tools'){try{history.replaceState(null,'',location.href.split('#')[0]);}catch{}}
   go('dashboard');
  }
- launch.onclick=()=>workspace(true);back.onclick=()=>workspace(false);
- const toolsLink=ui(oldTools,'button','openWorkspace',both('Bütün alətlər','All tools'));
- toolsLink.onclick=launch.onclick;
  function refresh(){
   if(!simple){bakuView.update();return;}
   if(view==='analytics'){goals.append(goalCard);compareMonths();drawReport();}
@@ -4840,8 +4822,8 @@ function makeSphere(canvas){
   if(owner!==state){owner=state;period='month';drill.close();$('vpItems').replaceChildren();$('vpMeta').textContent='';$('vpTitle').textContent='';categoryList.replaceChildren();$('vpSum').textContent='';$('vpCurve').replaceChildren();$('vpProfileInfo').querySelector('strong').textContent='';price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
   refresh();
  };
+ activateWorkspace();
  updateLabels();
- if(location.hash==='#tools')workspace(true);
 })();
 
 /* History and recurring payments. Read the same records as the budget. */
