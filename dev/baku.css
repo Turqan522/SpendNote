@@ -1,0 +1,278 @@
+/* Baku waterfront. Colours follow the local hour, independently of UI theme. */
+:root {
+ --zenith:#414eac;--sky:#959fed;--haze:#ffaca2;--horizon:#ffe68e;
+ --glow:#ffeea4;--ridge:#775d96;--far0:#8173a5;--far1:#a483ac;--far2:#605d92;
+ --front0:#463e78;--front1:#625387;--front2:#384071;--pier:#1a2850;
+ --foam:#ffaaa0;--sea:#626db3;--deep:#142f62;
+ --glassA:#a188ca;--glassB:#424593;--glassC:#ffb199;--glassD:#243667;
+ --edge:#ffd3a7;--rim:#ffe7b6;--sunY:169px;
+ --cloudTop:#fff6d5;--cloudBottom:#ffe3da;--lit:.49;--towerLights:.28;--lamp:.53;
+ --color-a:#a8baff;--color-b:#ffbb9d;--color-c:#a6ece7;--bk-meter:#74f0d3;
+}
+html[data-baku=day]{
+ --zenith:#1161b4;--sky:#45b2ea;--haze:#95e5f6;--horizon:#fff7c8;
+ --glow:#fffccc;--ridge:#5384b4;--far0:#699bc0;--far1:#7db5cf;--far2:#4272a5;
+ --front0:#185794;--front1:#327aa9;--front2:#234e82;--pier:#102e59;
+ --foam:#7fe2df;--sea:#159ab9;--deep:#104374;
+ --glassA:#42a4c9;--glassB:#145e99;--glassC:#9be9fa;--glassD:#1c3b75;
+ --edge:#8deaff;--rim:#fff8d5;--sunY:114px;
+ --cloudTop:#fff;--cloudBottom:#c2f1fc;--lit:.38;--towerLights:.15;--lamp:.18;
+ --color-a:#96dafa;--color-b:#b4b5ff;--color-c:#86ebdc;
+}
+html[data-baku=sunset]{
+ --zenith:#2f236b;--sky:#985bba;--haze:#ff817d;--horizon:#ffe388;
+ --glow:#ffda78;--ridge:#79417b;--far0:#783e83;--far1:#9b4d82;--far2:#453373;
+ --front0:#382658;--front1:#653561;--front2:#28316a;--pier:#141838;
+ --foam:#fd8379;--sea:#8b448c;--deep:#172259;
+ --glassA:#c35891;--glassB:#3c2475;--glassC:#ff9469;--glassD:#171b54;
+ --edge:#ff8a8e;--rim:#ffdb91;--sunY:205px;
+ --cloudTop:#f499b6;--cloudBottom:#ffba85;--lit:.74;--towerLights:.45;--lamp:.9;
+ --color-a:#a697ff;--color-b:#ffa288;--color-c:#6ad9cf;
+}
+html[data-baku=night]{
+ --zenith:#060e32;--sky:#15286a;--haze:#4447a0;--horizon:#cb75b6;
+ --glow:#b3eeff;--ridge:#392c70;--far0:#2c2c6f;--far1:#393779;--far2:#242356;
+ --front0:#151e4d;--front1:#20205d;--front2:#102044;--pier:#090f30;
+ --foam:#6050b3;--sea:#1c3577;--deep:#051535;
+ --glassA:#46dfff;--glassB:#4931b1;--glassC:#e13898;--glassD:#12195b;
+ --edge:#44eaff;--rim:#ffa6ce;
+ --cloudTop:#4861af;--cloudBottom:#947ac8;--lit:.86;--towerLights:.62;--lamp:1;
+ --color-a:#7fa5ff;--color-b:#c59bff;--color-c:#52d7c8;
+}
+:root[data-sky=clouds]{--bk-meter:#ffdb8c}
+:root:is([data-sky=overcast],[data-sky=rain]){
+ --cloudTop:#53678d;--cloudBottom:#a3b4cb;--bk-meter:#ffc576;
+}
+:root[data-sky=rain]{--bk-meter:#ffa48b}
+:root[data-baku=night]:is([data-sky=overcast],[data-sky=rain]){--cloudTop:#16214c;--cloudBottom:#4e5289}
+.coast .bk-night,.coast .bk-clouds,.coast .bk-storm,.coast .bk-veil,.coast .bk-rain{opacity:0}
+.coast .bk-night,.coast .bk-daylight,.coast .bk-clouds,.coast .bk-storm,.coast .bk-veil,.coast .bk-rain,.coast .bk-breeze,.coast .bk-flock{transition:opacity 1.2s ease}
+.bk-sun{transform:translate(1060px,var(--sunY));transition:transform 2.6s ease}
+.coast .bk-breeze{opacity:.46}
+.coast .bk-wisp{opacity:.49}
+[data-baku=night] .bk-night{opacity:1}
+[data-baku=night] .bk-daylight,[data-baku=night] .bk-flock{opacity:0}
+[data-baku=night] .bk-breeze,[data-baku=night] .bk-wisp{opacity:.13}
+[data-sky=clear] .bk-breeze{opacity:.08}
+[data-sky=calm] .bk-breeze{opacity:.25}
+[data-sky=clouds] .bk-clouds{opacity:.62}
+[data-sky=clouds] .bk-veil{opacity:.15}
+[data-sky=overcast] .bk-veil{opacity:.6}
+[data-sky=overcast] .bk-storm{opacity:.68}
+[data-sky=overcast] .bk-clouds{opacity:.85}
+[data-sky=rain] .bk-veil,[data-sky=rain] .bk-storm,[data-sky=rain] .bk-rain{opacity:1}
+[data-sky=rain] .bk-clouds{opacity:.92}
+[data-sky=rain] .bk-flock{opacity:0}
+[data-sky=rain] .bk-night,[data-sky=rain] .bk-daylight{opacity:.09}
+[data-sky=overcast] .bk-night,[data-sky=overcast] .bk-daylight{opacity:.29}
+[data-sky=rain] .coast{filter:saturate(.73)}
+[data-sky=rain] .bk-drops0{animation:bkFall 1.25s linear infinite}
+[data-sky=rain] .bk-drops1{animation:bkFall .84s linear infinite}
+.bk-spark{animation:bkTwinkle 4s ease infinite alternate}
+.bk-streak{opacity:0;animation:bkStreak 24s linear infinite}
+.bk-flock{animation:bkGulls 26s ease-in-out infinite alternate}
+.bk-wheel{animation:bkTurn 85s linear infinite}
+.bk-wisp,.bk-clouds,.bk-breeze,.bk-storm{animation:bkWind 39s ease-in-out infinite alternate}
+.bk-breeze{animation-duration:26s;animation-delay:-17s}
+.bk-clouds{animation-duration:32s;animation-delay:-9s}
+.bk-wisp{animation-direction:alternate-reverse}
+.bk-glints{animation:bkShine 2.2s ease-in-out infinite alternate}
+.bk-shine{animation:bkShine 3.6s ease-in-out infinite alternate-reverse}
+.bk-cruise{animation:bkSail 58s linear infinite alternate}
+.bk-bob{animation:bkBob 3.8s ease-in-out infinite alternate}
+.coast .tide{animation:bkTide 6s ease-in-out infinite alternate}
+@keyframes bkTurn{to{transform:rotate(360deg)}}
+@keyframes bkWind{from{transform:translateX(-46px)}to{transform:translateX(52px)}}
+@keyframes bkTwinkle{to{opacity:.28}}
+@keyframes bkStreak{0%,77%{opacity:0;transform:translate(170px,-42px)}78%{opacity:.9}81%,100%{opacity:0;transform:translate(-137px,79px)}}
+@keyframes bkGulls{0%{transform:translate(-42px,-12px)}48%{transform:translateY(15px)}100%{transform:translate(85px,-35px)}}
+@keyframes bkFall{0%{opacity:0}18%,80%{opacity:1}100%{transform:translate(-50px,196px);opacity:0}}
+@keyframes bkShine{0%{transform:translateX(-3px)}65%{transform:translateX(4px)}100%{transform:translate(-1px,2px);opacity:.39}}
+@keyframes bkSail{to{transform:translate(218px,-17px)}}
+@keyframes bkBob{from{transform:rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
+@keyframes bkTide{0%{opacity:.56}to{transform:translate(15px,2px)}}
+.bk-rest .coast *, .bk-rest.bk-ambient{animation-play-state:paused!important}
+.bk-time{
+ position:absolute;display:flex;align-items:center;gap:6px;right:19px;top:18px;z-index:4;color:white;
+ background:rgba(10,25,57,.64);border:1px solid #ffffff50;padding:7px 12px;
+ border-radius:24px;backdrop-filter:blur(14px);font-size:13px;line-height:1.2;font-weight:600;pointer-events:none
+}
+.bk-time time{font-variant-numeric:tabular-nums;border-left:1px solid #ffffff63;padding-left:8px;margin-left:2px}
+/* One continuous scene, even in the optional workspace. */
+#view-dashboard .hero.sn-hero-grid{container-type:inline-size;background:var(--deep);isolation:isolate}
+#view-dashboard .hero.aurora-hero .coast{inset:0;width:100%;height:100%;z-index:1}
+html:not(.day-simple) #view-dashboard .bk-time{display:none}
+html:not(.day-simple) #view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(90deg,#111940f5 0%,#131f49df 32%,#27335f78 55%,transparent 72%)}
+.day-simple #view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(90deg,#0f205d60,transparent 59%),linear-gradient(0deg,#0b1c453d,transparent 23%);pointer-events:none}
+.day-simple #view-dashboard .hero.sn-hero-grid{padding:14px;min-height:clamp(310px,26vw,368px);border-radius:27px;box-shadow:0 14px 38px -18px #2739776e,0 0 0 1px #ffffff75}
+#daySummary{
+ width:45%;max-width:455px;min-width:0;padding:22px 24px;position:relative;border:1px solid #ffffff50;
+ background:radial-gradient(ellipse at 0% 0%,#80a0fe30,transparent 69%),linear-gradient(127deg,rgba(9,23,59,.89),rgba(20,34,74,.74));
+ backdrop-filter:blur(19px) saturate(128%);box-shadow:inset 0 1px 1px #ffffff2b,0 12px 34px #0c1d4d42;border-radius:21px;
+}
+#daySummary h2{font-size:clamp(24px,2.15vw,31px);max-width:360px;letter-spacing:-1px;line-height:1.2}
+#dayBalance>strong{margin:5px 0 14px;font-size:clamp(35px,3.6vw,52px);letter-spacing:-1.6px}
+.day-track{height:6px;background:#ffffff35}
+.day-track i{background:var(--bk-meter)}
+.day-values{color:#e0e6ff;gap:5px}
+.day-values b{display:block;margin:3px 0 0;font-size:15px;font-weight:650}
+.day-values span:last-child{text-align:right}
+#dayBalance .day-balance-title{justify-content:space-between;color:#f1f4ff}
+#dayBalance #dayEdit{background:#ffffff14;border-color:#ffffff45}
+#dayMath{margin-top:9px}
+#dayMath summary{font-size:13px;color:#f1f5ff;line-height:1.7}
+#dayMath #bkNote{color:var(--bk-meter);font-weight:600}
+#tryBuy{margin-top:10px;width:100%;background:linear-gradient(110deg,#b2fce0,#bcf2fa);border:1px solid #ffffff8c;box-shadow:0 4px 15px #081d3c2e;color:#102450}
+#tryBuy:hover{filter:brightness(1.05)}
+@container (max-width:790px){
+ #daySummary{width:48%;padding:16px}
+ #daySummary .day-values b{font-size:13px}
+ #daySummary .day-values{font-size:12px}
+ #daySummary .day-presets{gap:6px}
+ #daySummary .day-presets button{font-size:12px;padding-inline:9px}
+}
+@container (max-width:631px){
+ .hero.aurora-hero .bk-time{top:11px;right:auto;left:12px;font-size:11px;gap:4px;padding:5px 9px}
+ .bk-time svg{width:13px;height:13px}
+ .day-simple #view-dashboard .hero.aurora-hero .coast{height:calc(54cqw + 9px);--bk-narrow:1}
+ .day-simple #view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(0deg,var(--deep) 3%,transparent 62%)}
+ #daySummary{width:100%;max-width:none;margin-top:calc(47cqw - 1px);padding:15px 16px;border-radius:18px}
+ #daySummary h2{max-width:none;width:100%;font-size:21px;min-height:0;margin-bottom:13px}
+ #daySummary #dayBalance>strong{margin:0 0 11px;font-size:34px;max-width:100%}
+ #daySummary #dayBalance .day-balance-title{font-size:14px}
+ #daySummary #dayEdit{min-height:30px}
+ #daySummary #dayBalance .day-values{font-size:12px;margin-top:9px}
+ #daySummary #dayBalance .day-values b{font-size:13px}
+ #daySummary .day-limit button{min-height:41px;padding:9px 12px}
+ #daySummary .day-presets{gap:4px}
+ #daySummary .day-presets button{font-size:12px;min-height:34px;padding:6px 8px}
+ #daySummary .day-presets #snTryDemo{padding-inline:4px}
+ #dayMath summary{font-size:12px}
+ #dayMath{margin-top:6px}
+ #tryBuy{margin-top:8px;min-height:40px}
+}
+@container (max-width:330px){
+ #daySummary{padding:12px}
+ #daySummary .day-presets button{font-size:11px;padding:5px 7px}
+ #daySummary .day-values{font-size:11px!important}
+ #daySummary .day-values b{font-size:12px!important}
+}
+@media(max-width:700px),(min-width:851px) and (max-width:943px){
+ .day-simple #view-dashboard .hero.sn-hero-grid{padding:14px;min-height:0;border-radius:23px}
+}
+@media(max-width:620px){
+ html:not(.day-simple) #view-dashboard .hero.aurora-hero .coast{height:150px;--bk-narrow:1}
+ html:not(.day-simple) #view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(0deg,#121d43 46%,transparent 66%),linear-gradient(90deg,#111c42e6,transparent 76%)}
+}
+/* Pearl surfaces above a slowly moving field of sky and lagoon colours. */
+html[data-baku] body{background:#ecf0fc;isolation:isolate}
+html[data-baku][data-sn-theme=dark] body{background:#091125}
+.bk-ambient{
+ position:fixed;inset:-9vh -8vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 45% 55% at 29% 15%,var(--color-a),transparent 89%),
+ radial-gradient(ellipse 49% 60% at 92% 15%,var(--color-b),transparent 85%),
+ radial-gradient(ellipse 36% 53% at 82% 87%,var(--color-c),transparent 92%),
+ radial-gradient(ellipse 48% 44% at 26% 86%,var(--color-b),transparent 89%);
+ opacity:.49;animation:bkAurora 22s ease-in-out infinite alternate
+}
+html[data-sn-theme=dark] .bk-ambient{opacity:.18;filter:saturate(1.5)}
+@keyframes bkAurora{from{transform:translate(-1%,2%)}to{transform:translate(4%,-5%) scale(1.04)}}
+html[data-baku] .sidebar{
+ background:radial-gradient(ellipse 120% 52% at 0 0,#49569475,transparent 77%),radial-gradient(ellipse 100% 48% at 7% 92%,#32aca12b,transparent),linear-gradient(166deg,#1a2851ef,#0b1534fa 63%,#112445f5);
+ border-right:1px solid #ffffff36;isolation:isolate
+}
+.bk-waves{display:none;pointer-events:none}
+@media(min-width:851px){
+ .day-simple .sidebar .bk-waves{position:absolute;display:block;width:100%;height:auto;bottom:6vh;left:0;opacity:.36;z-index:-1}
+ .sidebar .brand{letter-spacing:-.75px}
+ #dayNav{gap:8px}
+ #dayNav button{color:#e5ebfc;font-weight:550;transition:background .22s ease,box-shadow .22s ease}
+ #dayNav button[aria-current=page]{background:#ffffff20;color:#fff;box-shadow:inset 0 0 0 1px #ffffff33,0 6px 15px #0001}
+ #dayNav button[aria-current=page] .icon{color:#a7ffe4}
+ #dayNav .prism-add{color:#112548;background:linear-gradient(110deg,#adf8dd,#aff1f6);box-shadow:inset 0 1px 1px #fff9,0 4px 17px #74ffce1f}
+ #dayNav .prism-add:hover{background:#cbf9f1}
+}
+.day-simple {
+ --bk-paper:linear-gradient(127deg,#ffffffeb,#ffffffb8);
+ --bk-sub:#f8fbffd9;--bk-edge:#ffffffed;--bk-glint:#ffffffc9;
+ --bk-line:#4f598824;--bk-shadow:0 10px 32px -18px #2434644a,0 2px 6px #38447c06;
+ --ink:#132241;--muted:#50617a;--day-ink:#413990;--day-pale:#eceafa;
+}
+html.day-simple[data-sn-theme=dark]{
+ --bk-paper:linear-gradient(127deg,#182948e8,#101b34df);
+ --bk-sub:#0f1b35c9;--bk-edge:#c9ddff30;--bk-glint:#ffffff12;
+ --bk-line:#cee2ff29;--bk-shadow:0 12px 32px -16px #03092499;
+ --ink:#f3f7ff;--muted:#bdcce7;--day-ink:#d3d3ff;--day-pale:#393764
+}
+.day-simple #dayEntry,.day-simple #view-dashboard .dayLists>.card,
+.day-simple :is(#view-analytics,#view-settings,#view-expenses,#view-intelligence,#view-alerts,#view-subscriptions,#view-receipts)>.card,
+.day-simple :is(#view-analytics,#view-settings,#view-intelligence,#view-subscriptions,#view-receipts)>.grid2>.card,
+.day-simple #dayPrefs,.day-simple #focusLinks button,.day-simple #demoBanner{
+ background:var(--bk-paper);border:1px solid var(--bk-edge);box-shadow:inset 0 1px 0 var(--bk-glint),var(--bk-shadow);
+ -webkit-backdrop-filter:blur(18px) saturate(124%);backdrop-filter:blur(18px) saturate(124%)
+}
+.day-simple #dayEntry,.day-simple #view-dashboard .dayLists>.card{border-radius:23px}
+.day-simple #demoBanner{padding:7px 12px;min-height:42px;align-items:center;border-radius:15px}
+.day-simple #demoBanner #clearDemo{color:var(--day-ink);background:var(--day-pale);border:1px solid var(--bk-edge)}
+.day-simple .main .top{padding:0;min-height:0}
+.day-simple .main .top h1{letter-spacing:-.9px;color:var(--ink);font-weight:730}
+.day-simple .main .top .eyebrow{color:var(--muted)}
+.day-simple .top-actions #snAccountTrigger{background:#192b54;border:1px solid #ffffff35;box-shadow:0 4px 12px #14244914}
+.day-simple #dayOptions{background:var(--paper);box-shadow:0 14px 46px -12px #0a214254}
+.day-simple #view-dashboard #dayEntry #quickForm,.day-simple .day-empty{
+ background:var(--bk-sub);border-color:var(--bk-line);box-shadow:inset 0 1px 3px #101b5309
+}
+.day-simple #view-dashboard #dayEntry #quickInput{background:transparent}
+.day-simple #view-dashboard #dayEntry #quickForm button[type=submit],.day-limit button,.day-simple .prism-dock .prism-add{
+ background:linear-gradient(123deg,#5754c6,#4940af);box-shadow:inset 0 1px 0 #ffffff42,0 4px 10px #21196720
+}
+.day-simple #view-dashboard #dayEntry #quickForm button[type=submit]:hover,.day-limit button:hover{background:#35308a}
+.day-simple #view-dashboard #dayEntry .examples button{background:var(--day-pale);box-shadow:inset 0 0 0 1px var(--bk-line)}
+.day-simple .dayLists .row{border-color:var(--bk-line)}
+.day-simple .dayLists .row-main b{font-weight:650}
+.day-simple .dayLists .row-amount{letter-spacing:-.1px;font-variant-numeric:tabular-nums}
+.day-simple .dayLists .day-row:hover{background:#7769ff0d;box-shadow:inset 0 0 0 1px #7266e21c}
+@media(max-width:850px){
+ .day-simple .prism-dock{background:var(--bk-paper);border-top:1px solid var(--bk-edge);box-shadow:0 -12px 34px -14px #21375a24;backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+ .day-simple .prism-dock button:not(.prism-add){color:var(--muted)}
+ .day-simple .prism-dock button:not(.prism-add)[aria-current=page]{background:var(--day-pale);color:var(--day-ink);font-weight:700}
+ .day-simple .sidebar{padding-block:8px;min-height:0}
+ .day-simple .main .top{margin-bottom:11px}
+ .day-simple #dayEntry,.day-simple #view-dashboard .dayLists>.card{border-radius:19px}
+ .day-simple #dayEntry{margin:14px 0}
+}
+@media(prefers-reduced-transparency:reduce){
+ .day-simple{--bk-paper:var(--paper)}
+ #daySummary{background:#152750}
+ .bk-ambient{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .bk-ambient,.coast *{animation:none!important;transition:none!important}
+}
+/* The expandable calculation uses the same icon as the budget conditions. */
+#dayMath summary{display:flex;gap:7px;align-items:center;list-style:none;min-height:29px}
+#dayMath summary::-webkit-details-marker{display:none}
+#dayMath summary svg{color:var(--bk-meter);flex-shrink:0}
+#dayMath summary::after{content:'';width:6px;height:6px;display:block;transform:rotate(45deg);border-bottom:1.8px solid;border-right:1.8px solid;margin-left:3px;margin-bottom:3px;transition:transform .22s}
+#dayMath[open] summary::after{transform:rotate(225deg);margin:4px 0 0 3px}
+#dayMath #bkNote{margin:10px 0 0;line-height:1.5}
+#dayMath p{line-height:1.55}
+@media(min-width:1110px){.day-simple #view-dashboard .hero.sn-hero-grid{padding:20px}}
+@media(max-width:640px){.day-simple #view-dashboard .hero.sn-hero-grid{padding:10px}}
+@media(max-width:385px){
+ #dayEntry .day-head{gap:8px}
+ #dayEntry .day-head #dayManual .icon,#dayEntry .day-head #focusReceipt .icon{display:none}
+ #dayEntry .day-head #dayManual,#dayEntry .day-head #focusReceipt{font-size:12px}
+ .day-simple #dayEntry .day-head h2{font-size:15px}
+}
+@media(max-width:350px){
+ #dayEntry .day-head{column-gap:7px}
+ #daySummary .day-presets #snTryDemo{padding:0}
+ #dayBalance .day-values b{overflow-wrap:anywhere}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #dayEntry,.day-simple #view-dashboard .dayLists>.card{transition:border-color .25s,box-shadow .25s}
+ #dayEntry:is(:hover,:focus-within),.day-simple #view-dashboard .dayLists>.card:hover{box-shadow:0 14px 36px -22px #363f9466,inset 0 1px 0 var(--bk-glint);border-color:#9eabf69c}
+ #tryBuy .icon:last-child{transition:transform .24s}
+ #tryBuy:hover .icon:last-child{transform:translate(2px,-2px)}
+}

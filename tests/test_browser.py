@@ -24,3 +24,5 @@ with sync_playwright() as p:
 if __name__ == "__main__":
     from test_simple import run
     run()
+    from test_baku import run as run_baku
+    run_baku()

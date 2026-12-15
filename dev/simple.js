@@ -61,10 +61,10 @@
   balance.innerHTML=`<div class="day-balance-title">${over?at('Büdcə çatışmazlığı','Budget shortfall'):at('Gündəlik büdcə','Daily budget')}
    <button id="dayEdit">${icon('edit')}${at('Dəyiş','Edit')}</button></div>
    <strong>${money(over?-free/100:pace/100)}</strong>
-   <div class="day-track" aria-hidden="true"><i style="width:${Math.min(100,100*(m.used+m.up)/state.budget)}%;background:${over?'#ff9878':'#90eccf'}"></i></div>
+   <div class="day-track" aria-hidden="true"><i style="width:${Math.min(100,100*(m.used+m.up)/state.budget)}%;background:var(--bk-meter)"></i></div>
    <div class="day-values"><span>${at('Aylıq büdcə','Budget')} <b>${money(state.budget)}</b></span><span>${at('Qeyd edilib','Recorded')} <b>${money(m.used)}</b></span><span>${at('Ödəniləcək','Bills due')} <b>${money(m.up)}</b></span></div>
    <details id="dayMath" ${open?'open':''}><summary>${over?at('Necə hesablanır?','How is this calculated?'):money(free/100)+at(' qalıb · ',' left · ')+days+at(' gün',' days')}</summary>
-   <p>${at('Büdcədən bu aya yazılan bütün xərclər və ayın sonunadək ödənilməli abunəliklər çıxılır. Müsbət qalıq bu gün daxil qalan günlərə bölünür. Yalnız qeydlərinə əsaslanır.','The budget excludes all entries dated this month and unpaid subscriptions due through month-end. A positive balance is divided over the days left, including today. Based only on your entries.')}</p></details>`;
+   <p id="bkNote"></p><p>${at('Büdcədən bu aya yazılan bütün xərclər və ayın sonunadək ödənilməli abunəliklər çıxılır. Müsbət qalıq bu gün daxil qalan günlərə bölünür. Yalnız qeydlərinə əsaslanır.','The budget excludes all entries dated this month and unpaid subscriptions due through month-end. A positive balance is divided over the days left, including today. Based only on your entries.')}</p></details>`;
   $('dayEdit').onclick=()=>$('snBudgetEdit').click();
  }
  setup.addEventListener('click',e=>{
@@ -291,19 +291,19 @@
  const toolsLink=ui(oldTools,'button','openWorkspace',both('Bütün alətlər','All tools'));
  toolsLink.onclick=launch.onclick;
  function refresh(){
-  if(!simple)return;
+  if(!simple){bakuView.update();return;}
   if(view==='analytics'){goals.append(goalCard);compareMonths();}
   else if(goalCard.parentNode===goals)goalHome.after(goalCard);
   if(view==='intelligence'||view==='settings'||view==='analytics')$('pageTitle').textContent=view==='intelligence'?at('Köməkçi','Assistant'):view==='settings'?at('Profil','Profile'):at('Hesabat','Report');
   for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
-  updateBalance();recent();preview();compare();
+  updateBalance();bakuView.update();recent();preview();compare();
  }
  function updateLabels(){
   alerts.setAttribute("aria-label",at("Bildirişlər","Alerts"));
   preferences.setAttribute('aria-label',at('Dil və görünüş','Language and appearance'));
   primary.setAttribute('aria-label',at('Əsas menyu','Main navigation'));
   prismDock.setAttribute('aria-label',primary.getAttribute('aria-label'));
-  if(!simple)return;
+  if(!simple){bakuView.update();return;}
   check.innerHTML=at('Yoxla','Review')+icon('arrow');
   $('quickInput').placeholder=at('Məsələn, kofe 4,50','e.g. coffee 4.50');
   refresh();

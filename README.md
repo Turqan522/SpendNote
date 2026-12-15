@@ -1,8 +1,27 @@
-# SpendNote 7.5 — AZ / EN
+# SpendNote 7.6 — AZ / EN
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
 Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. Guest budgeting works offline. Hosted email sign-in uses Firebase Authentication.
+
+## Baku waterfront
+
+![Four dashboard examples at different Baku times and budget levels](docs/baku-scenes.jpg)
+
+The skyline follows the Asia/Baku clock. Morning begins at 06:00, daytime at 12:00, sunset at 17:00 and night at 20:00. The sky represents your budget. The app uses no weather service or location permission. The translucent cards follow your light or dark theme. Pause animation under the gear or use your device’s reduced motion preference.
+
+The default alert threshold is 80%. Recorded expenses for the month plus pending subscriptions through month-end determine the scene. The samples above use fictitious budgets. Expand the remaining balance under the progress bar for an explanation.
+
+| With the default alert setting | Scene |
+| --- | --- |
+| Budget not yet set | Neutral skyline |
+| Under 40% | Clear |
+| 40% to under 70% | Calm |
+| 70% to under 80% | Light clouds |
+| 80% to 100% | Overcast |
+| Above 100% | Light rain |
+
+With a custom threshold, the first three transitions occur at 50%, 87.5% and 100% of that threshold. Rain begins only when the budget is exceeded. The view does not change any financial records. Run `python tests/test_baku.py` for the clock, budget, motion, localization and layout checks.
 
 ## Accounts and storage
 
