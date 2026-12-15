@@ -204,6 +204,9 @@
  };
  $('expenseForm').addEventListener('submit',()=>{if(!$('expenseModal').open){price.value='';compare();}});
  function compare(){
+  comparePrice();drawBalance();
+ }
+ function comparePrice(){
   const unset=!!state.needsBudget;
   tryBuy.hidden=unset;$('firstBudget').hidden=!unset;$('pricePanel').hidden=unset;
   if(unset)return;
@@ -263,9 +266,115 @@
  const goalCard=$('v3GoalForm').closest('.card');
  const goalHome=document.createComment('goal slot');goalCard.before(goalHome);
  // The separate tools workspace never changes the default landing page or the data.
+ // Date filters affect only the summary and its linked category list.
+ const vista=ui(report,'section','vpReport',summits()+`
+  <div class="vp-info">
+   <div class="vp-period">${[['month','Bu ay','This month'],['7','7 gün','7 days'],['30','30 gün','30 days']].map(([key,az,en])=>`<button type="button" data-range="${key}">${both(az,en)}</button>`).join('')}</div>
+   <div class="vp-kicker">${both('Ümumi xərc','Total expenses')}</div>
+   <strong id="vpSum" aria-live="polite"></strong>
+   <div id="vpCurve"></div>
+  </div>`,true);
+ vista.className='focus-ui vp-panel';
+ const categories=$('analyticsCategories'),catCard=categories.closest('.card');
+ const categoryList=ui(catCard,'div','vpCategories');
+ const catPeriod=ui(catCard.querySelector('.card-title'),'span','vpPeriod');
+ const drill=ui(document.body,'dialog','vpRecords','<header><div><h2 id="vpTitle"></h2><div id="vpMeta"></div></div><button type="button" id="vpClose">'+icon('close')+'</button></header><div id="vpItems"></div>');
+ drill.setAttribute('aria-labelledby','vpTitle');
+ $('vpClose').onclick=()=>drill.close();
+ let period='month';
+ function periodData(){
+  const now=dateOf(today()),start=period==='month'?month()+'-01':shiftDay(today(),1-Number(period));
+  const size=period==='month'?daysIn(now.getFullYear(),now.getMonth()):Number(period);
+  const end=shiftDay(start,size-1),days=Array(size).fill(0);
+  const rows=state.expenses.filter(x=>x.date>=start&&x.date<=end);
+  for(const x of rows)days[diff(x.date,start)]+=cents(x.amount);
+  return {start,end,rows,days};
+ }
+ function shortDate(value){
+  const d=dateOf(value);
+  return d.getDate()+' '+at(['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[d.getMonth()];
+ }
+ function drawReport(){
+  const {start,end,rows,days}=periodData(),total=sum(rows),groups=group(rows);
+  const span=shortDate(start)+' – '+shortDate(end);
+  for(const b of vista.querySelectorAll('[data-range]'))b.setAttribute('aria-pressed',String(period===b.dataset.range));
+  $('vpSum').textContent=money(total);
+  const peak=Math.max(1,...days);
+  const graph=days.map((amount,i)=>`<i style="--height:${100*amount/peak}%;--delay:${i*13}ms" title="${shortDate(shiftDay(start,i))} · ${money(amount/100)}"></i>`).join('');
+  $('vpCurve').innerHTML=`<div class="vp-bars" aria-hidden="true">${graph}</div><div class="vp-dates"><span>${span}</span><span>${at('Qeyd sayı','Entries')} · ${rows.length}</span></div>`;
+  catPeriod.textContent=period==='month'?at('Bu ay','This month'):span;
+  const shades={shopping:'#df8150',transport:'#4586cc',food:'#269d84',health:'#d75d81',home:'#a57753',education:'#816bd5',subscriptions:'#8761ad',entertainment:'#bc6995',other:'#5688a4'};
+  categoryList.innerHTML=groups.map(x=>{
+   const fraction=x.amount/total*100;
+   return `<button type="button" class="vp-row" data-cat="${x.k}" style="--vp-tint:${shades[x.k]}">
+    <span class="vp-line"><span>${x.emoji}  ${snTr(x.name)}</span><strong>${money(x.amount)} <small>· ${Math.round(fraction)}%</small></strong></span>
+    <span class="vp-track"><i style="width:${fraction}%"></i></span>
+   </button>`;
+  }).join('')||`<div class="vp-empty">${icon('chart')}<p>${at('Bu dövr üçün xərc yoxdur.','No expenses in this period.')}</p><button class="btn" type="button" id="vpAdd">${at('Xərc əlavə et','Add expense')}</button></div>`;
+  if(!groups.length){$('vpAdd').onclick=focusEntry;}
+  if(period!=='month')trend.hidden=true;
+ }
+ vista.addEventListener('click',e=>{
+  const b=e.target.closest('[data-range]');if(!b)return;
+  period=b.dataset.range;compareMonths();drawReport();
+ });
+ categoryList.onclick=e=>{
+  const b=e.target.closest('[data-cat]');if(!b)return;
+  const {rows,start,end}=periodData();
+  const list=sorted(rows.filter(x=>x.category===b.dataset.cat));
+  $('vpTitle').textContent=snTr(CATS[b.dataset.cat].name);
+  $('vpMeta').textContent=shortDate(start)+' – '+shortDate(end)+'  ·  '+money(sum(list));
+  $('vpClose').setAttribute('aria-label',at('Bağla','Close'));
+  const items=$('vpItems');items.replaceChildren();
+  for(const expense of list){
+   const btn=document.createElement('button');btn.type='button';
+   btn.innerHTML='<span><b></b><small>'+shortDate(expense.date)+'</small></span><strong>'+money(expense.amount)+'</strong>'+icon('edit');
+   btn.querySelector('b').textContent=expense.name;
+   btn.onclick=()=>{drill.close();openExp(expense);};
+   items.append(btn);
+  }
+  drill.showModal();items.scrollTop=0;
+ };
+ // Keep the existing expense form, action buttons and live result region.
+ const orbPanel=ui(purchase,'div','vpAssist',`<canvas width="520" height="520" aria-hidden="true" id="vpOrb"></canvas><div id="vpReadout"><span></span><strong></strong></div>`,true);
+ const inputPanel=ui(purchase,'div','vpPrice');
+ inputPanel.append(purchase.querySelector('h2'),$('firstBudget'),$('pricePanel'));
+ const setOrb=makeSphere($('vpOrb'));
+ function drawBalance(){
+  const greeting=$('chatLog').firstElementChild;
+  if(greeting?.classList.contains('bot')&&/^(Salam! |Hello! Ask about)/.test(greeting.textContent)){
+   greeting.textContent=at('Salam! Xərclərin, büdcən və qənaət imkanların haqqında sual ver.','Hello! Ask about expenses, your budget and saving opportunities.');
+  }
+  const first=!!state.needsBudget,raw=price.value.trim(),n=first?0:priceValue();
+  const invalid=raw&&!n;
+  const m=metrics(),before=dailyPlan(m),after=dailyPlan(m,n);
+  const mode=!n?'base':after.free<=0?'low':'good';
+  orbPanel.dataset.hue=mode;setOrb(mode);
+  orbPanel.querySelector('span').textContent=first?at('Alışı planla','Plan a purchase'):invalid?at('Qiyməti yoxla','Check the price'):after.free<0?at('Büdcə çatışmazlığı','Budget shortfall'):n?at('Alışdan sonra qalıq','Left after purchase'):at('Sərbəst qalıq','Available budget');
+  orbPanel.querySelector('strong').textContent=first||invalid?'':money(Math.abs(after.free)/100);
+  for(const b of purchase.querySelectorAll('[data-price]'))b.setAttribute('aria-pressed',String(n===100*Number(b.dataset.price)));
+  if(first||!n)return;
+  const parts=$('comparison').querySelectorAll(':scope>div');
+  if(parts.length!==4)return;
+  const scale=Math.max(1,Math.abs(before.free),Math.abs(after.free));
+  [before.free,after.free].forEach((free,i)=>{
+   const bar=parts[i+1];
+   bar.classList.add('vp-compare');bar.dataset.sign=free<0?'negative':'positive';
+   bar.style.setProperty('--length',Math.abs(free)*100/scale+'%');
+  });
+ }
+ const folio=ui(settings,'section','vpProfile',`<div id="vpProfileInfo"><span id="vpAccount"></span><h2></h2><strong></strong></div>${walletArt()}`,true);
+ folio.className='vp-panel focus-ui';
+ $('vpProfileInfo').append(links);
+ function drawProfile(){
+  $('vpAccount').textContent=state.demo?at('Nümunə büdcə','Sample budget'):snSigned()?at('Hesabım','My account'):at('Qonaq profili','Guest profile');
+  $('vpProfileInfo').querySelector('h2').textContent=state.needsBudget?at('Aylıq büdcəni təyin et','Set your monthly budget'):at('Aylıq büdcə','Monthly budget');
+  $('vpProfileInfo').querySelector('strong').textContent=state.needsBudget?'':money(state.budget);
+ }
  const everydayDock=prismDock.innerHTML;
  const assistantParts=[...assistant.children];
  function workspace(expanded){
+  trend.hidden=true;
   simple=!expanded;
   root.classList.toggle('day-simple',simple);
   closePrefs();snSetMobileMenu(false);
@@ -292,10 +401,11 @@
  toolsLink.onclick=launch.onclick;
  function refresh(){
   if(!simple){bakuView.update();return;}
-  if(view==='analytics'){goals.append(goalCard);compareMonths();}
+  if(view==='analytics'){goals.append(goalCard);compareMonths();drawReport();}
   else if(goalCard.parentNode===goals)goalHome.after(goalCard);
   if(view==='intelligence'||view==='settings'||view==='analytics')$('pageTitle').textContent=view==='intelligence'?at('Köməkçi','Assistant'):view==='settings'?at('Profil','Profile'):at('Hesabat','Report');
   for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
+  if(view==='settings')drawProfile();
   updateBalance();bakuView.update();recent();preview();compare();
  }
  function updateLabels(){
@@ -312,7 +422,7 @@
  let owner=state;
  render=()=>{
   oldRender();
-  if(owner!==state){owner=state;price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
+  if(owner!==state){owner=state;period='month';drill.close();$('vpItems').replaceChildren();$('vpMeta').textContent='';$('vpTitle').textContent='';categoryList.replaceChildren();$('vpSum').textContent='';$('vpCurve').replaceChildren();$('vpProfileInfo').querySelector('strong').textContent='';price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
   refresh();
  };
  updateLabels();

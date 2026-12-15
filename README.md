@@ -1,8 +1,18 @@
-# SpendNote 7.6 — AZ / EN
+# SpendNote 7.7 — AZ / EN
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
 Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. Guest budgeting works offline. Hosted email sign-in uses Firebase Authentication.
+
+## Interactive reports, purchase previews and profile
+
+![Report, Assistant and Profile on a phone with sample data](docs/spendnote-views.jpg)
+
+- **Report** shows the selected period’s total and daily bars. The 7-day and 30-day ranges end today. This month includes all entries dated in the current calendar month, including future entries. Select a category to see the matching transactions and open one for editing. Forecasts and the full calendar retain their monthly scope.
+- **Assistant** shows the remaining budget for a proposed purchase. The orb turns turquoise for a positive remaining budget and warm when the purchase leaves zero or a shortfall. Text and exact values remain available with animations off. Previewing a price does not save a purchase.
+- **Profile** shows the configured monthly budget beside the wallet illustration. Expenses, subscriptions and alerts remain directly accessible.
+
+All artwork is drawn locally. The illustrations contain no third-party embeds or tracking. Run `python tests/test_visuals.py` for date boundaries, drill-downs, price comparisons, motion, language and responsive display tests.
 
 ## Baku waterfront
 

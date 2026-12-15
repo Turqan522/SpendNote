@@ -882,6 +882,186 @@ html.day-simple[data-sn-theme=dark]{
  #tryBuy .icon:last-child{transition:transform .24s}
  #tryBuy:hover .icon:last-child{transform:translate(2px,-2px)}
 }
+/* Scenic surfaces share the Baku colour system and the existing motion switch. */
+html:not(.day-simple) :is(#vpProfile,#vpReport,#vpCategories,#vpPeriod),
+.day-simple #analyticsCategories,.day-simple .card:has(>#vpCategories)>.card-title small{display:none!important}
+.vp-panel{position:relative;isolation:isolate;color:#fff;overflow:hidden;margin:0 0 18px;border-radius:26px;box-shadow:0 16px 40px -22px #1b255b94,0 0 0 1px #ffffff60}
+#vpReport{background:#222061;min-height:268px;display:flex;align-items:center;padding:26px clamp(24px,3vw,40px)}
+.vp-art{position:absolute;right:0;top:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+#vpReport:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10143afc 0%,#1b1c50e6 23%,#1d1f5485 39%,transparent 58%);z-index:-1}
+.vp-info{width:min(37%,375px);min-width:288px}
+.vp-period{display:inline-flex;align-items:center;gap:3px;padding:4px;border-radius:14px;border:1px solid #ffffff40;background:#0c153a70;backdrop-filter:blur(13px)}
+.vp-period button{color:#ecedff;background:transparent;border-radius:10px;font-weight:600;font-size:13px;min-height:34px;padding:6px 14px}
+.vp-period button:hover{background:#ffffff18}
+.vp-period button[aria-pressed=true]{color:#1a2551;background:#f2f1ff}
+.vp-kicker{font-weight:550;color:#e4e6ff;margin:18px 0 2px;font-size:15px}
+#vpSum,#vpProfileInfo>strong{display:block;letter-spacing:-.045em;font-size:clamp(37px,3.5vw,53px);font-weight:710;line-height:1.14;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vp-bars{height:52px;display:flex;align-items:flex-end;gap:clamp(2px,.3vw,5px);margin-top:16px}
+.vp-bars i{flex:1;min-width:1px;min-height:2px;height:var(--height);border-radius:4px 4px 2px 2px;background:linear-gradient(#abffe6,#5dc8ce);transform-origin:bottom;animation:vp-rise .38s var(--delay) ease-out backwards}
+.vp-bars i[style^="--height:0%"]{background:#c6dcff6b}
+.vp-dates{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#eef5ff;margin-top:8px;flex-wrap:wrap}
+.vp-float,.vp-token{animation:vp-air 7s ease-in-out infinite alternate}
+.vp-drift,.vp-token2{animation:vp-air 8.5s ease-in-out -4s infinite alternate-reverse}
+.vp-spark{animation:vp-blink 3s ease-in-out infinite alternate}
+.vp-ripple{animation:vp-water 5s ease-in-out infinite alternate}
+.vp-cloud{animation:vp-cloud 24s ease-in-out infinite alternate}
+@keyframes vp-air{to{transform:translate(8px,-12px)}}
+@keyframes vp-cloud{to{transform:translateX(-52px)}}
+@keyframes vp-blink{to{opacity:.4}}
+@keyframes vp-water{to{transform:translate(12px,2px);opacity:.64}}
+@keyframes vp-rise{from{transform:scaleY(.03)}}
+#vpPeriod{font-size:12px;color:var(--muted);white-space:nowrap}
+#vpCategories{display:grid;gap:2px}
+.vp-empty{text-align:center;margin:22px auto;color:var(--muted)}
+.vp-empty .icon{width:42px;height:42px;color:var(--day-ink)}
+.vp-row{min-width:0;width:100%;display:block;text-align:left;background:transparent;color:var(--ink);padding:10px 6px;border-radius:12px}
+.vp-row:hover{background:var(--day-pale)}
+.vp-line{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px;font-weight:570;flex-wrap:wrap}
+.vp-line strong{font-size:14px;font-variant-numeric:tabular-nums}
+.vp-line strong:after{content:'›';margin-left:9px;font-size:18px;line-height:1;color:var(--muted)}
+.vp-line small{color:var(--muted);font-size:12px}
+.vp-track{height:6px;margin-top:8px;display:block;border-radius:10px;background:var(--bk-line)}
+.vp-track i{display:block;background:var(--vp-tint);height:100%;border-radius:inherit;transform-origin:left;animation:vp-fill .58s ease-out}
+@keyframes vp-fill{from{transform:scaleX(.01)}}
+#vpRecords{background:var(--paper);color:var(--ink);width:min(450px,92vw);border-radius:24px;box-shadow:0 15px 65px #0b193852;border:1px solid var(--line);padding:21px}
+#vpRecords::backdrop{background:#07143194;backdrop-filter:blur(8px)}
+#vpRecords header,#vpItems button{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#vpRecords h2{font-size:21px;margin:0 0 4px}
+#vpMeta,#vpItems small{font-size:13px;color:var(--muted)}
+#vpClose{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;color:var(--day-ink);background:var(--day-pale);border-radius:13px}
+#vpItems{max-height:58vh;overflow:auto;margin-top:14px}
+#vpItems button{padding:14px 4px;color:var(--ink);background:transparent;text-align:left;width:100%;border-top:1px solid var(--line)}
+#vpItems button:hover{background:var(--day-pale)}
+#vpItems span{margin-right:auto;overflow-wrap:anywhere;min-width:0}
+#vpItems small{display:block}
+#vpItems .icon{color:var(--day-ink);flex-shrink:0}
+#vpItems strong{font-variant-numeric:tabular-nums}
+.day-simple #view-intelligence #purchase{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);padding:0;overflow:hidden;border-radius:25px}
+#vpAssist{--a:#414bcb;--b:#412890;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:8px 14px 28px;color:white;text-align:center;background:radial-gradient(ellipse at 50% 44%,var(--a),transparent 52%),radial-gradient(ellipse at 20% 110%,var(--b),transparent 54%),#090e32}
+#vpAssist[data-hue=good]{--a:#0b807d;--b:#104968}
+#vpAssist[data-hue=low]{--a:#813058;--b:#742e52}
+#vpAssist:before,#vpAssist:after{content:'';position:absolute;width:97%;height:48%;border:1px solid #cef3ff26;transform:rotate(-22deg);border-radius:50%;top:16%;z-index:-1}
+#vpAssist:after{transform:rotate(34deg);border-style:dashed;opacity:.73}
+#vpOrb{width:100%;max-width:324px;height:auto;aspect-ratio:1/1;display:block}
+#vpReadout{max-width:100%}
+#vpReadout span{display:block;color:#e2eaff;font-size:15px;font-weight:580}
+#vpReadout strong{display:block;font-size:clamp(32px,3vw,43px);letter-spacing:-.045em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#vpPrice{padding:clamp(20px,2vw,32px);min-width:0;align-self:center}
+#vpPrice h2{font-size:clamp(22px,2vw,28px);letter-spacing:-.8px}
+#vpPrice .price-line input{border-radius:14px;background:var(--bk-sub);font-weight:650;font-size:23px;padding:10px 13px}
+#vpPrice .price-line button[aria-pressed=true]{color:#fff;background:#4e46b9}
+#vpPrice .price-line{margin-bottom:13px}
+#vpPrice #comparison .vp-compare{border:0;position:relative;padding-bottom:14px}
+.vp-compare:after,.vp-compare:before{content:'';position:absolute;bottom:2px;height:6px;border-radius:5px;left:0}
+.vp-compare:before{width:100%;background:var(--bk-line)}
+.vp-compare:after{width:var(--length);background:linear-gradient(90deg,#6264d6,#9f97f7);animation:vp-fill .3s ease-out;transform-origin:left}
+.vp-compare+.vp-compare:after{background:linear-gradient(90deg,#148473,#31c3a0)}
+#vpPrice [data-sign=negative]:after{background:linear-gradient(90deg,#d36262,#ed9962)}
+#vpPrice .pace{margin-top:6px}
+#vpPrice .verdict{border-radius:13px;margin:12px 0}
+#vpPrice #recordPrice{width:100%;justify-content:center;min-height:45px;border-radius:13px;background:linear-gradient(115deg,#5554c9,#4a3ea6);color:#fff}
+#vpPrice .note{font-size:13px;line-height:1.52}
+.day-simple #view-intelligence .chat-msg.bot{background:var(--day-pale);color:var(--ink)}
+.day-simple #view-intelligence :is(.ask-chips,.copilot) button{border-radius:12px}
+.day-simple #view-intelligence .ask-chips button{background:var(--bk-sub);color:var(--day-ink);border:1px solid var(--bk-line)}
+#vpProfile{position:relative;display:flex;align-items:center;min-height:254px;background:radial-gradient(ellipse 45% 110% at 79% 22%,#4f86cb,transparent),radial-gradient(ellipse 45% 150% at 105% 112%,#32cbbf,transparent),linear-gradient(120deg,#0e1746,#393a92 72%,#332585);padding:28px clamp(24px,3vw,40px)}
+#vpProfile:before,#vpProfile:after{content:'';position:absolute;z-index:-2;inset:-36% -17% -28% 37%;border-radius:50%;border:1px solid #8db8fb55;transform:rotate(-18deg);box-shadow:0 0 0 26px #b9b5ff0a,0 0 0 52px #b9b5ff0a,0 0 0 78px #b9b5ff0b}
+#vpProfile:after{inset:-48% -4% 5% 54%;transform:rotate(31deg)}
+.vp-wallet{position:absolute;right:1%;top:50%;transform:translateY(-50%);width:52%;height:100%;z-index:-1;pointer-events:none}
+.vp-carry{animation:vp-bob 6s ease-in-out infinite alternate}
+@keyframes vp-bob{to{transform:translateY(-7px)}}
+#vpProfileInfo{min-width:0;max-width:60%}
+#vpAccount{display:inline-flex;align-items:center;border:1px solid #ffffff42;gap:8px;padding:6px 11px;border-radius:22px;background:#ffffff0d;color:#eff4ff;font-size:13px}
+#vpAccount:before{content:'';width:7px;height:7px;background:#aff3e2;box-shadow:0 0 12px #5ceedb;border-radius:50%}
+#vpProfileInfo h2{margin:17px 0 6px;color:#e2e8ff;font-size:17px;font-weight:550;letter-spacing:-.2px}
+#vpProfileInfo h2:has(+strong:empty){font-size:26px;color:#fff;line-height:1.22;max-width:295px;font-weight:680;letter-spacing:-.8px}
+#vpProfileInfo #focusLinks{margin:20px 0 0;gap:7px}
+#vpProfileInfo #focusLinks button{background:#10245469;color:white;border:1px solid #ffffff42;backdrop-filter:blur(12px);min-height:44px;font-size:13px;padding:9px 12px}
+#vpProfileInfo #focusLinks button:hover{background:#ffffff35}
+@media(max-width:1150px){
+ .vp-art{width:90%;height:100%;right:-3%}
+ #vpProfileInfo #focusLinks button{font-size:12px;padding:8px}
+ #vpProfileInfo #focusLinks .icon{width:15px}
+ #vpPrice .price-line{gap:5px}
+ #vpPrice .price-line button{padding:7px}
+}
+@media(max-width:740px),(min-width:851px) and (max-width:989px){
+ .day-simple #view-intelligence #purchase{grid-template-columns:100%}
+ #vpAssist{flex-direction:row;gap:6px;min-height:144px;padding:0 15px 0 0;text-align:left}
+ #vpOrb{width:45%;max-width:178px;flex-shrink:0}
+ #vpReadout{width:55%}
+ #vpReadout strong{font-size:clamp(23px,6vw,34px);line-height:1.16;margin-top:6px}
+ #vpReadout span{font-size:13px}
+ #vpPrice{padding:18px}
+ #vpPrice h2{font-size:21px}
+ #vpAssist:before,#vpAssist:after{left:-6%;width:60%;top:20%;height:67%}
+ #vpProfile{min-height:212px;padding:20px}
+ #vpProfileInfo{max-width:none;width:100%}
+ #vpProfileInfo h2{max-width:55%;font-size:15px;margin:13px 0 4px}
+ #vpProfileInfo>strong{font-size:30px;max-width:62%}
+ #vpProfileInfo h2:has(+strong:empty){font-size:21px;max-width:54%}
+ #vpProfileInfo #focusLinks{gap:6px}
+ #vpProfileInfo #focusLinks button{flex:1;justify-content:center;min-height:42px}
+ .vp-wallet{height:80%;width:57%;right:-6%;top:34%}
+}
+@media(max-width:780px),(min-width:851px) and (max-width:1030px){
+ #vpReport{padding:0 17px 16px;min-height:0;background:#161c49}
+ .vp-art{width:100%;height:auto;aspect-ratio:2.05;top:0;right:0}
+ #vpReport:before{background:linear-gradient(0deg,#161c49 26%,transparent 63%)}
+ .vp-info{width:100%;min-width:0;display:grid;align-items:end;grid-template-columns:1fr 1fr;column-gap:10px;padding-top:37%}
+ .vp-period{position:absolute;top:10px;left:10px;gap:1px;padding:3px}
+ .vp-period button{min-height:30px;padding:6px 11px;font-size:12px}
+ .vp-kicker{grid-column:1;grid-row:1;align-self:end;font-size:13px;margin:0}
+ #vpSum{grid-column:1;grid-row:2;font-size:29px}
+ #vpCurve{grid-column:2;grid-row:1/3}
+ .vp-bars{height:36px;gap:2px;margin:0}
+ .vp-dates{font-size:11px;margin-top:6px}
+ .vp-dates span:last-child{display:none}
+}
+@media(max-width:380px){
+ #vpProfileInfo #focusLinks .icon{display:none}
+ #vpProfileInfo #focusLinks button{padding:6px 4px}
+ #vpProfile{padding:14px}
+ #vpProfileInfo>strong{font-size:26px}
+ #vpPrice{padding:14px}
+ #vpReport{padding-inline:13px}
+ #vpSum{font-size:24px}
+ .vp-line,.vp-line strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .vp-panel *,#vpCategories *,#vpPrice *{animation:none!important;transition:none!important}
+}
+.day-simple .main{align-self:start}
+.vp-art{mask-image:linear-gradient(90deg,transparent 0%,#000 15%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 15%)}
+.vp-period button:focus-visible,#vpProfileInfo #focusLinks button:focus-visible{outline-color:white}
+.day-simple #view-settings .field input,.day-simple #view-intelligence .focus-chat .quick{background:var(--bk-sub);border-color:var(--bk-line);color:var(--ink)}
+.day-simple #view-settings button[type=submit],.day-simple #view-intelligence #copilotForm button[type=submit],.day-simple #firstBudget,.day-simple #vpAdd{background:#4e45ae;color:white}
+.day-simple #view-intelligence #copilotForm{max-width:none}
+#vpProfileInfo #focusLinks button:hover,.vp-period button:hover{box-shadow:inset 0 0 0 1px #ffffff60}
+@media(max-width:780px),(min-width:851px) and (max-width:1030px){
+ .vp-art{mask-image:linear-gradient(#000 62%,transparent 99%);-webkit-mask-image:linear-gradient(#000 62%,transparent 99%)}
+ #vpReport:before{background:linear-gradient(0deg,#161c49 18%,transparent 55%)}
+ .vp-info{padding-top:43%}
+ .vp-period{top:8px;left:10px}
+}
+@media(max-width:420px){
+ .vp-period button{padding:4px 9px;font-size:11px}
+ #vpReport .vp-art{top:15px}
+ #vpReport{background:linear-gradient(#232471 15px,#161c49 76%)}
+ .vp-info{padding-top:48%}
+ #vpSum{font-size:clamp(22px,7vw,29px)}
+ .vp-period{background:#151645bd}
+}
+@media(max-width:350px){
+ .vp-period{top:6px}
+ .vp-period button{font-size:11px;padding-inline:7px}
+ #vpPrice .price-line{gap:4px}
+ #vpPrice .price-line button{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .vp-token,.vp-carry,.vp-cloud,.vp-drift,.vp-ripple,.vp-float,.vp-spark{animation:none!important}
+}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 012-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 01-2 2H3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 3 5-7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2m-7 9v3m-3 0h6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l13-3v3m5 6h-6a2 2 0 000 4h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 12-12-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol></svg>
@@ -3021,7 +3201,7 @@ function snTranslateCore(value){
 function snTr(value){if(snLanguage!=='en'||typeof value!=='string')return value;const trimmed=value.trim();if(!trimmed)return value;const out=snTranslateCore(trimmed);return value.slice(0,value.indexOf(trimmed))+out+value.slice(value.indexOf(trimmed)+trimmed.length);}
 function snLocaleSearch(value){return snLanguage==='en'?value+' '+snTr(value):value;}
 const snOriginalTexts=new Map(),snOriginalAttrs=new Map();
-const snTextSkip='[lang=az]:not(html),[lang=en]:not(html),#dayBalance,.day-row,script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
+const snTextSkip='#vpRecords,#vpCategories,#vpProfile,#vpReport,#vpReadout,[lang=az]:not(html),[lang=en]:not(html),#dayBalance,.day-row,script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
 function snUserStrings(){const out=new Set();function walk(v){if(!v||typeof v!=='object')return;for(const [k,x] of Object.entries(v)){if(typeof x==='string'&&['name','store','product','account','note','memory','evidence','detail','unit','text','description','username'].includes(k)&&x.trim())out.add(x.trim());else if(typeof x==='object')walk(x);}}walk(state);return out;}
 function snProtectText(parent,value,users){
  if(!parent)return value;
@@ -3881,6 +4061,188 @@ const bakuView=(()=>{
  return {update};
 })();
 
+// Illustrated landscape behind the spending report. The peaks are scenery,
+// not a chart. The graph on the left uses only recorded daily totals.
+function summits(){
+ const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ let seed=4139;
+ const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
+ const trees=(x,y,n,scale,dir=1)=>times(n,i=>`<use href="#vp-pine" transform="translate(${x+i*dir*7} ${y+i*.78}) scale(${scale*(.27+rand(74)/100)})"/>`);
+ const snow=times(3,i=>`<use href="#vp-range" transform="translate(${[692,1180,925][i]} ${[246,258,273][i]}) scale(${[.79,.77,1][i]})"/>`);
+ const stars=times(64,i=>`<circle cx="${rand(1400)}" cy="${rand(120)}" r="${.45+rand(11)/10}" opacity=".${rand(6)+3}"/>`);
+ const wave=times(105,i=>`M${rand(1400)} ${273+rand(107)}h${rand(42)+2}`);
+ const reflection=times(31,i=>`M${718+rand(65)} ${277+i*4}h${10+rand(66)}`);
+ return `<svg class="vp-art" viewBox="0 0 1400 392" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+ <defs>
+ <linearGradient id="vp-sky" x2="0" y2="1"><stop stop-color="#232471"/><stop offset=".28" stop-color="#9066da"/><stop offset=".5" stop-color="#ff99ad"/><stop offset=".74" stop-color="#ffe4ae"/><stop offset="1" stop-color="#faba9f"/></linearGradient>
+ <radialGradient id="vp-halo"><stop stop-color="#fff7c4"/><stop offset=".41" stop-color="#ffb39b" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e90" stop-opacity="0"/></radialGradient>
+ <linearGradient id="vp-lake" x2="0" y2="1"><stop stop-color="#ffc5b0"/><stop offset=".17" stop-color="#c59fd6"/><stop offset=".58" stop-color="#666bc3"/><stop offset="1" stop-color="#1b367e"/></linearGradient>
+ <linearGradient id="vp-ridge" x2=".3" y2="1"><stop stop-color="#4b3489"/><stop offset="1" stop-color="#a288d9"/></linearGradient>
+ <linearGradient id="vp-snow" x2=".2" y2="1"><stop stop-color="#fffad5"/><stop offset=".6" stop-color="#ffa69d"/><stop offset="1" stop-color="#eb91c7"/></linearGradient>
+ <linearGradient id="vp-silk"><stop stop-color="#ffdb93"/><stop offset=".4" stop-color="#ff7072"/><stop offset="1" stop-color="#842556"/></linearGradient>
+ <g id="vp-range">
+ <path d="M-272 9L-147-81-116-77-52-140-44-140-10-185 0-189 12-181 30-145 63-115 73-119 137-50 160-58 226 10Z" fill="url(#vp-ridge)"/>
+ <path d="M-272 9L-147-81-116-77-52-140-44-140-10-185 0-189-19-118-59-66-73-57-93-21-150 0Z" fill="url(#vp-snow)"/>
+ <path d="M0-189L8-147 36-115 8-124 28-78 19-81 53-30-9-88-25-57-17-118-36-91-23-141Z" fill="#b0a3f1"/>
+ <path d="M0-189L12-181 30-145 63-115 39-123 16-144 22-131 2-156-8-160-21-135Z" fill="#fae5ff"/>
+ <path d="M-140-42L-78-96-52-140-80-110-91-110-121-74-157-80-199-37-157-60-170-43-111-77Z" fill="#fff1cf"/>
+ <path d="M-133 8L-45-86-61-51-30-79-10-48-61 8ZM5-100L51-70 46-85 112-21 88-31 131 9H70Z" fill="#6552a6"/>
+ <path d="M-104-10L-74-69-53-85-75-55-68-57ZM-29-95L-17-117-13-101-18-101-21-84ZM69-115L53-83 111-29 84-71 95-64Z" fill="#fac5ec"/>
+ </g>
+ <path id="vp-pine" d="M0 0v-16h-19l12-24-8 2 10-21h-6L0-89l10 30H5l9 21-7-2 12 24H2V0Z"/>
+ <g id="vp-balloon">
+  <path d="M-9 23l5 11h8l5-11M0 27v8" stroke="#401e54" fill="none" stroke-width="1.6"/>
+  <path d="M-6 33H6L4 40H-4Z" fill="#4c255a"/>
+  <path d="M-8 26C-46-7-25-34 0-34S46-7 8 26Z" fill="url(#vp-silk)"/>
+  <path d="M-6 26C-31-16-11-34 0-34Q-16-21-3 26ZM5 26C20-7 13-30 0-34Q28-28 8 17Z" fill="#ffe0ad"/>
+  <path d="M-9 24H9L6 28H-6Z" fill="#712450"/>
+ </g>
+ </defs>
+ <rect width="1400" height="281" fill="url(#vp-sky)"/>
+ <circle cx="774" cy="161" r="224" fill="url(#vp-halo)"/>
+ <g fill="#fffbe4" class="vp-spark">${stars}</g>
+ <circle cx="774" cy="161" r="66" fill="#fff6d2" opacity=".17"/><circle cx="774" cy="161" r="49" fill="#fff7d1"/>
+ <g class="vp-cloud" fill="#ffd4d7" opacity=".44"><path d="M519 110l246-19 80 3-206 13ZM955 106l197-19 149 7-141 1ZM660 164l152-10-117 14ZM920 53l194-26-102 20Z"/></g>
+ <path d="M0 171l322-74 122 115 88-72 151 61 88-31 88 47 192-116 68 49 184-74 97 62v137H0" fill="#b875b0" opacity=".71"/>
+ ${snow}
+ <path d="M0 103L237 158 368 133 560 213 679 210 732 247 794 215 860 203 935 218 1038 160 1084 181 1144 168 1212 193 1400 143V286H0" fill="#544296"/>
+ <path d="M768 264L912 224 988 228 1083 198 1140 219 1350 134 1400 145V286H0V181L407 150 621 219Z" fill="#443583"/>
+ <path d="M394 187Q616 189 790 274H0V180ZM850 279L1162 231 1291 170 1400 195V285Z" fill="#302963"/>
+ <g fill="#ffd58e">${times(42,i=>`<path d="M${920+rand(248)} ${262+rand(9)}h${1+rand(4)}" stroke="#ffe9af" stroke-width="1.8"/>`)}</g>
+ <rect y="273" width="1400" height="119" fill="url(#vp-lake)"/>
+ <path d="M878 274L1224 274 941 360 967 306Z" fill="#403f9b" opacity=".29"/>
+ <g class="vp-ripple" stroke-linecap="round"><path d="${wave}" stroke="#d2e8ff" opacity=".48"/><path d="${reflection}" stroke="#ffeba9" stroke-width="2" opacity=".85"/></g>
+ <g fill="#1f225a"><path d="M1033 304L1201 267 1400 249V292Z"/>${trees(1407,258,45,.78,-1)}</g>
+ <g fill="#111942"><path d="M912 393L1110 346 1211 320 1400 291V393Z"/>${trees(1398,308,24,1.5,-1)}${trees(1261,342,19,.68,-1)}
+ <path d="M0 225L490 293 612 314 748 365 841 392H0Z"/>${trees(448,300,23,1.2)}${trees(615,330,14,.62)}</g>
+ <g class="vp-float"><use href="#vp-balloon" transform="translate(1140 95) scale(1.13)"/></g>
+ <g class="vp-drift"><use href="#vp-balloon" transform="translate(1052 131) scale(.49)"/><use href="#vp-balloon" transform="translate(663 78) scale(.38)"/></g>
+ <path d="M725 75q8-2 14 4 5-9 14-10-8 5-13 15ZM689 100q7-1 13 4 3-7 11-8-7 5-10 13Z" fill="#372453"/>
+ </svg>`;
+}
+
+function walletArt(){
+ const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ return `<svg class="vp-wallet" aria-hidden="true" viewBox="0 0 600 320">
+ <defs>
+ <linearGradient id="vp-back" x1=".1" x2="1" y2="1"><stop stop-color="#57ffdb"/><stop offset=".52" stop-color="#25abbc"/><stop offset="1" stop-color="#164b96"/></linearGradient>
+ <linearGradient id="vp-metal" x1=".1" x2=".8" y2=".93"><stop stop-color="#ffedb0"/><stop offset=".42" stop-color="#ffba43"/><stop offset=".7" stop-color="#ffde79"/><stop offset="1" stop-color="#f4982b"/></linearGradient>
+ <linearGradient id="vp-gold" x2=".55" y2="1"><stop stop-color="#ffd979"/><stop offset=".4" stop-color="#fff4b9"/><stop offset="1" stop-color="#b96615"/></linearGradient>
+ <linearGradient id="vp-edge"><stop stop-color="#f48716"/><stop offset=".35" stop-color="#a24b10"/><stop offset=".7" stop-color="#ffa42e"/><stop offset="1" stop-color="#ffe99d"/></linearGradient>
+ <linearGradient id="vp-main" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#eef6ff"/><stop offset=".18" stop-color="#a19fff"/><stop offset=".64" stop-color="#6367df"/><stop offset="1" stop-color="#3c378e"/></linearGradient>
+ <linearGradient id="vp-face" x2=".77" y2=".91"><stop stop-color="#6466da"/><stop offset=".39" stop-color="#4b4ac2"/><stop offset=".69" stop-color="#373094"/><stop offset="1" stop-color="#27276d"/></linearGradient>
+ <linearGradient id="vp-tab" x1=".1" x2=".9" y2="1"><stop stop-color="#969dff"/><stop offset=".5" stop-color="#6a7df1"/><stop offset="1" stop-color="#39449c"/></linearGradient>
+ <radialGradient id="vp-shade"><stop stop-color="#050d3f" stop-opacity=".64"/><stop offset="1" stop-color="#050d3f" stop-opacity="0"/></radialGradient>
+ <g id="vp-coin">
+  <ellipse cx="5" cy="6" rx="41" ry="44" fill="url(#vp-edge)"/>
+  <ellipse rx="41" ry="44" stroke="#fff6b0" stroke-width="2" fill="url(#vp-metal)"/>
+  <ellipse rx="33" ry="36" fill="url(#vp-gold)" stroke="#bd6816" stroke-width="2"/>
+  <ellipse cy="2" rx="30" ry="33" fill="url(#vp-metal)" stroke="#ffe79a" stroke-width="1.5"/>
+  <path d="M-16 17V-3Q-14-13-4-13V18M4 18V-13Q14-13 16-3V17M0-22V-14" fill="none" stroke="#a75c16" stroke-linejoin="round" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-17 15V-5Q-15-15-5-15V16M3 16V-15Q13-15 15-5V15M-1-24V-16" fill="none" stroke="#fff5c1" stroke-linejoin="round" stroke-width="3.5" stroke-linecap="round"/>
+ </g>
+ <path id="vp-star" d="M0-19Q2-2 15 0Q2 1 0 19Q-2 2-15 0Q-2-2 0-19" fill="#fffee8"/>
+ <clipPath id="vp-clip"><rect x="169" y="123" width="276" height="164" rx="24"/></clipPath>
+ </defs>
+ <ellipse cx="313" cy="289" rx="179" ry="22" fill="url(#vp-shade)"/>
+ <g class="vp-carry">
+ <g transform="rotate(-6 310 160)">
+ <rect x="164" y="70" width="280" height="204" rx="29" fill="url(#vp-main)"/>
+ <rect x="171" y="78" width="267" height="186" rx="23" fill="#181d5b"/>
+ <g transform="rotate(-13 299 146)"><rect x="194" y="42" width="233" height="146" rx="15" fill="url(#vp-back)" stroke="#c5fffc" stroke-width="2"/><rect x="195" y="65" width="231" height="25" fill="#182b62"/></g>
+ <g transform="rotate(15 310 155)"><rect x="202" y="58" width="236" height="142" rx="16" fill="url(#vp-metal)" stroke="#ffe991" stroke-width="2"/><circle cx="395" cy="85" r="14" fill="#fff5bf"/><circle cx="378" cy="85" r="14" fill="#fff6d2" opacity=".65"/><rect x="219" y="74" width="31" height="22" rx="4" fill="#ffecad" stroke="#df8a22" stroke-width="1.6"/></g>
+ <rect x="165" y="118" width="288" height="177" rx="28" fill="#262668"/>
+ <rect x="165" y="113" width="287" height="175" rx="27" fill="url(#vp-main)" stroke="#dcdeff" stroke-width="1.5"/>
+ <rect x="169" y="120" width="278" height="166" rx="24" fill="url(#vp-face)"/>
+ <g clip-path="url(#vp-clip)">${times(21,i=>`<path d="M151 ${177+i*6} Q281 ${355-i*4} 342 ${201+i*6} T523 178" stroke="#9ecfff" opacity=".38" fill="none" stroke-width="1.3"/>`)}</g>
+ <rect x="178" y="129" width="259" height="147" rx="16" stroke="#b6bafa" stroke-width="1.5" stroke-dasharray="4 5" opacity=".75" fill="none"/>
+ <g transform="translate(199 146) scale(1.7)" stroke="#bdffeb" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></g>
+ <rect x="366" y="177" width="95" height="61" rx="18" fill="#181a51" opacity=".8"/>
+ <rect x="368" y="170" width="94" height="60" rx="17" fill="url(#vp-tab)" stroke="#cecaff" stroke-width="1.6"/>
+ <circle cx="402" cy="201" r="15" fill="#303185"/><circle cx="401" cy="199" r="12" fill="url(#vp-metal)" stroke="#fff7d0" stroke-width="2"/>
+ </g></g>
+ <g class="vp-token"><use href="#vp-coin" transform="translate(157 244) rotate(-25) scale(1.09)"/></g>
+ <g class="vp-token vp-token2"><use href="#vp-coin" transform="translate(499 83) rotate(22) scale(.78)"/></g>
+ <g class="vp-spark"><use href="#vp-star" transform="translate(112 124) scale(.83)"/><use href="#vp-star" transform="translate(353 25) scale(.58)"/><use href="#vp-star" transform="translate(504 236) scale(.7)"/><use href="#vp-star" transform="translate(536 216) scale(.37)"/></g>
+ </svg>`;
+}
+
+// A luminous sphere built from projected, slowly precessing 3D curves.
+function makeSphere(canvas){
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return ()=>{};
+ const TAU=2*Math.PI,s=Math.sin,c=Math.cos;
+ let visible=false,frame=0,last=0,phase=0,palette='base',energy=0;
+ const hues={base:[181,219,253,286],good:[154,168,190,218],low:[28,13,350,324]};
+ function paint(t){
+  const n=canvas.width/2,h=hues[palette];
+  ctx.setTransform(n,0,0,n,n,n);
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(-1,-1,2,2);
+  const glow=(x,y,r,color,alpha)=>{
+   const g=ctx.createRadialGradient(x,y,0,x,y,r);
+   g.addColorStop(0,`hsla(${color},100%,69%,${alpha})`);g.addColorStop(1,`hsla(${color},97%,50%,0)`);
+   ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+  };
+  glow(0,0,.96,h[2],.4);
+  const body=ctx.createRadialGradient(-.22,-.3,.06,.03,.02,.65);
+  for(const [pos,color] of [[0,`hsla(${h[1]},83%,67%,.65)`],[.5,'#1a1b58d9'],[.84,`hsla(${h[2]},79%,44%,.55)`],[1,`hsla(${h[0]},90%,74%,.15)`]])body.addColorStop(pos,color);
+  ctx.fillStyle=body;ctx.beginPath();ctx.arc(0,0,.66,0,TAU);ctx.fill();
+  ctx.globalCompositeOperation='lighter';
+  for(let band=0;band<4;band++){
+   const angle=t*.17+band*1.59+.2,tilt=.57+.34*s(t*.7+band*2);
+   const ca=c(angle),sa=s(angle);
+   for(let j=0;j<15;j++){
+    const offset=(j-7)*.027;
+    ctx.beginPath();
+    for(let i=0;i<=108;i++){
+     const a=i*TAU/108,v=tilt+offset+.38*s(3*a+t*.69+band+offset*4);
+     const rad=.63+.055*s(2*a+band-t*.55)+offset*.08+.027*energy;
+     const x=rad*c(a),y=rad*s(a)*c(v),z=rad*s(a)*s(v);
+     const scale=2.8/(2.8-z);
+     const u=(x*ca-y*sa)*scale,w=(x*sa+y*ca)*scale;
+     if(i)ctx.lineTo(u,w);else ctx.moveTo(u,w);
+    }
+    ctx.lineWidth=j===7 ? .008 : .0038;
+    ctx.strokeStyle=`hsla(${h[band]},100%,66%,${j===7 ? .78 : .33})`;ctx.stroke();
+   }
+  }
+  for(let k=0;k<3;k++){
+   let a=t*.53+k*TAU/3;
+   glow(.58*s(a),.59*c(a),.25,h[k],.53);
+  }
+  for(let i=0;i<116;i++){
+   const r=.32+(i*53%107)*.0063,a=i*2.399+t*(i%2 ? .06 : -.09);
+   ctx.fillStyle=`rgba(223,249,255,${.48+.38*s(i+t)})`;
+   ctx.beginPath();ctx.arc(r*s(a),r*c(a),i%13 ? .003 : .007,0,TAU);ctx.fill();
+  }
+  glow(0,0,.26,h[0],.5);
+  ctx.fillStyle='#f2ffff';ctx.beginPath();
+  ctx.moveTo(0,-.215);ctx.quadraticCurveTo(.025,-.024,.195,0);ctx.quadraticCurveTo(.025,.024,0,.215);
+  ctx.quadraticCurveTo(-.025,.024,-.195,0);ctx.quadraticCurveTo(-.025,-.024,0,-.215);ctx.fill();
+ }
+ const animate=()=>visible&&!document.hidden&&auroraAllowed()&&!navigator.connection?.saveData;
+ function loop(now){
+  frame=0;if(!animate())return;
+  if(now-last>=40){
+   phase+=Math.min(90,now-last)*.001*(1+energy*2);last=now;energy*=.89;paint(phase);
+  }
+  frame=requestAnimationFrame(loop);
+ }
+ function sync(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;
+  if(!visible||document.hidden)return;
+  paint(phase);if(animate())frame=requestAnimationFrame(loop);
+ }
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(canvas);
+ else {visible=true;paint(0);}
+ document.addEventListener('visibilitychange',sync);
+ auroraMedia.addEventListener?.('change',sync);
+ auroraToggle.addEventListener('click',sync);
+ navigator.connection?.addEventListener?.('change',sync);
+ return mode=>{if(mode!==palette){palette=mode;energy=1;sync();}};
+}
+
 /* Everyday budget and purchase preview. No separate data store. */
 (()=>{
  const root=document.documentElement,side=document.querySelector('.sidebar');
@@ -4087,6 +4449,9 @@ const bakuView=(()=>{
  };
  $('expenseForm').addEventListener('submit',()=>{if(!$('expenseModal').open){price.value='';compare();}});
  function compare(){
+  comparePrice();drawBalance();
+ }
+ function comparePrice(){
   const unset=!!state.needsBudget;
   tryBuy.hidden=unset;$('firstBudget').hidden=!unset;$('pricePanel').hidden=unset;
   if(unset)return;
@@ -4146,9 +4511,115 @@ const bakuView=(()=>{
  const goalCard=$('v3GoalForm').closest('.card');
  const goalHome=document.createComment('goal slot');goalCard.before(goalHome);
  // The separate tools workspace never changes the default landing page or the data.
+ // Date filters affect only the summary and its linked category list.
+ const vista=ui(report,'section','vpReport',summits()+`
+  <div class="vp-info">
+   <div class="vp-period">${[['month','Bu ay','This month'],['7','7 gün','7 days'],['30','30 gün','30 days']].map(([key,az,en])=>`<button type="button" data-range="${key}">${both(az,en)}</button>`).join('')}</div>
+   <div class="vp-kicker">${both('Ümumi xərc','Total expenses')}</div>
+   <strong id="vpSum" aria-live="polite"></strong>
+   <div id="vpCurve"></div>
+  </div>`,true);
+ vista.className='focus-ui vp-panel';
+ const categories=$('analyticsCategories'),catCard=categories.closest('.card');
+ const categoryList=ui(catCard,'div','vpCategories');
+ const catPeriod=ui(catCard.querySelector('.card-title'),'span','vpPeriod');
+ const drill=ui(document.body,'dialog','vpRecords','<header><div><h2 id="vpTitle"></h2><div id="vpMeta"></div></div><button type="button" id="vpClose">'+icon('close')+'</button></header><div id="vpItems"></div>');
+ drill.setAttribute('aria-labelledby','vpTitle');
+ $('vpClose').onclick=()=>drill.close();
+ let period='month';
+ function periodData(){
+  const now=dateOf(today()),start=period==='month'?month()+'-01':shiftDay(today(),1-Number(period));
+  const size=period==='month'?daysIn(now.getFullYear(),now.getMonth()):Number(period);
+  const end=shiftDay(start,size-1),days=Array(size).fill(0);
+  const rows=state.expenses.filter(x=>x.date>=start&&x.date<=end);
+  for(const x of rows)days[diff(x.date,start)]+=cents(x.amount);
+  return {start,end,rows,days};
+ }
+ function shortDate(value){
+  const d=dateOf(value);
+  return d.getDate()+' '+at(['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[d.getMonth()];
+ }
+ function drawReport(){
+  const {start,end,rows,days}=periodData(),total=sum(rows),groups=group(rows);
+  const span=shortDate(start)+' – '+shortDate(end);
+  for(const b of vista.querySelectorAll('[data-range]'))b.setAttribute('aria-pressed',String(period===b.dataset.range));
+  $('vpSum').textContent=money(total);
+  const peak=Math.max(1,...days);
+  const graph=days.map((amount,i)=>`<i style="--height:${100*amount/peak}%;--delay:${i*13}ms" title="${shortDate(shiftDay(start,i))} · ${money(amount/100)}"></i>`).join('');
+  $('vpCurve').innerHTML=`<div class="vp-bars" aria-hidden="true">${graph}</div><div class="vp-dates"><span>${span}</span><span>${at('Qeyd sayı','Entries')} · ${rows.length}</span></div>`;
+  catPeriod.textContent=period==='month'?at('Bu ay','This month'):span;
+  const shades={shopping:'#df8150',transport:'#4586cc',food:'#269d84',health:'#d75d81',home:'#a57753',education:'#816bd5',subscriptions:'#8761ad',entertainment:'#bc6995',other:'#5688a4'};
+  categoryList.innerHTML=groups.map(x=>{
+   const fraction=x.amount/total*100;
+   return `<button type="button" class="vp-row" data-cat="${x.k}" style="--vp-tint:${shades[x.k]}">
+    <span class="vp-line"><span>${x.emoji}  ${snTr(x.name)}</span><strong>${money(x.amount)} <small>· ${Math.round(fraction)}%</small></strong></span>
+    <span class="vp-track"><i style="width:${fraction}%"></i></span>
+   </button>`;
+  }).join('')||`<div class="vp-empty">${icon('chart')}<p>${at('Bu dövr üçün xərc yoxdur.','No expenses in this period.')}</p><button class="btn" type="button" id="vpAdd">${at('Xərc əlavə et','Add expense')}</button></div>`;
+  if(!groups.length){$('vpAdd').onclick=focusEntry;}
+  if(period!=='month')trend.hidden=true;
+ }
+ vista.addEventListener('click',e=>{
+  const b=e.target.closest('[data-range]');if(!b)return;
+  period=b.dataset.range;compareMonths();drawReport();
+ });
+ categoryList.onclick=e=>{
+  const b=e.target.closest('[data-cat]');if(!b)return;
+  const {rows,start,end}=periodData();
+  const list=sorted(rows.filter(x=>x.category===b.dataset.cat));
+  $('vpTitle').textContent=snTr(CATS[b.dataset.cat].name);
+  $('vpMeta').textContent=shortDate(start)+' – '+shortDate(end)+'  ·  '+money(sum(list));
+  $('vpClose').setAttribute('aria-label',at('Bağla','Close'));
+  const items=$('vpItems');items.replaceChildren();
+  for(const expense of list){
+   const btn=document.createElement('button');btn.type='button';
+   btn.innerHTML='<span><b></b><small>'+shortDate(expense.date)+'</small></span><strong>'+money(expense.amount)+'</strong>'+icon('edit');
+   btn.querySelector('b').textContent=expense.name;
+   btn.onclick=()=>{drill.close();openExp(expense);};
+   items.append(btn);
+  }
+  drill.showModal();items.scrollTop=0;
+ };
+ // Keep the existing expense form, action buttons and live result region.
+ const orbPanel=ui(purchase,'div','vpAssist',`<canvas width="520" height="520" aria-hidden="true" id="vpOrb"></canvas><div id="vpReadout"><span></span><strong></strong></div>`,true);
+ const inputPanel=ui(purchase,'div','vpPrice');
+ inputPanel.append(purchase.querySelector('h2'),$('firstBudget'),$('pricePanel'));
+ const setOrb=makeSphere($('vpOrb'));
+ function drawBalance(){
+  const greeting=$('chatLog').firstElementChild;
+  if(greeting?.classList.contains('bot')&&/^(Salam! |Hello! Ask about)/.test(greeting.textContent)){
+   greeting.textContent=at('Salam! Xərclərin, büdcən və qənaət imkanların haqqında sual ver.','Hello! Ask about expenses, your budget and saving opportunities.');
+  }
+  const first=!!state.needsBudget,raw=price.value.trim(),n=first?0:priceValue();
+  const invalid=raw&&!n;
+  const m=metrics(),before=dailyPlan(m),after=dailyPlan(m,n);
+  const mode=!n?'base':after.free<=0?'low':'good';
+  orbPanel.dataset.hue=mode;setOrb(mode);
+  orbPanel.querySelector('span').textContent=first?at('Alışı planla','Plan a purchase'):invalid?at('Qiyməti yoxla','Check the price'):after.free<0?at('Büdcə çatışmazlığı','Budget shortfall'):n?at('Alışdan sonra qalıq','Left after purchase'):at('Sərbəst qalıq','Available budget');
+  orbPanel.querySelector('strong').textContent=first||invalid?'':money(Math.abs(after.free)/100);
+  for(const b of purchase.querySelectorAll('[data-price]'))b.setAttribute('aria-pressed',String(n===100*Number(b.dataset.price)));
+  if(first||!n)return;
+  const parts=$('comparison').querySelectorAll(':scope>div');
+  if(parts.length!==4)return;
+  const scale=Math.max(1,Math.abs(before.free),Math.abs(after.free));
+  [before.free,after.free].forEach((free,i)=>{
+   const bar=parts[i+1];
+   bar.classList.add('vp-compare');bar.dataset.sign=free<0?'negative':'positive';
+   bar.style.setProperty('--length',Math.abs(free)*100/scale+'%');
+  });
+ }
+ const folio=ui(settings,'section','vpProfile',`<div id="vpProfileInfo"><span id="vpAccount"></span><h2></h2><strong></strong></div>${walletArt()}`,true);
+ folio.className='vp-panel focus-ui';
+ $('vpProfileInfo').append(links);
+ function drawProfile(){
+  $('vpAccount').textContent=state.demo?at('Nümunə büdcə','Sample budget'):snSigned()?at('Hesabım','My account'):at('Qonaq profili','Guest profile');
+  $('vpProfileInfo').querySelector('h2').textContent=state.needsBudget?at('Aylıq büdcəni təyin et','Set your monthly budget'):at('Aylıq büdcə','Monthly budget');
+  $('vpProfileInfo').querySelector('strong').textContent=state.needsBudget?'':money(state.budget);
+ }
  const everydayDock=prismDock.innerHTML;
  const assistantParts=[...assistant.children];
  function workspace(expanded){
+  trend.hidden=true;
   simple=!expanded;
   root.classList.toggle('day-simple',simple);
   closePrefs();snSetMobileMenu(false);
@@ -4175,10 +4646,11 @@ const bakuView=(()=>{
  toolsLink.onclick=launch.onclick;
  function refresh(){
   if(!simple){bakuView.update();return;}
-  if(view==='analytics'){goals.append(goalCard);compareMonths();}
+  if(view==='analytics'){goals.append(goalCard);compareMonths();drawReport();}
   else if(goalCard.parentNode===goals)goalHome.after(goalCard);
   if(view==='intelligence'||view==='settings'||view==='analytics')$('pageTitle').textContent=view==='intelligence'?at('Köməkçi','Assistant'):view==='settings'?at('Profil','Profile'):at('Hesabat','Report');
   for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
+  if(view==='settings')drawProfile();
   updateBalance();bakuView.update();recent();preview();compare();
  }
  function updateLabels(){
@@ -4195,7 +4667,7 @@ const bakuView=(()=>{
  let owner=state;
  render=()=>{
   oldRender();
-  if(owner!==state){owner=state;price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
+  if(owner!==state){owner=state;period='month';drill.close();$('vpItems').replaceChildren();$('vpMeta').textContent='';$('vpTitle').textContent='';categoryList.replaceChildren();$('vpSum').textContent='';$('vpCurve').replaceChildren();$('vpProfileInfo').querySelector('strong').textContent='';price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
   refresh();
  };
  updateLabels();

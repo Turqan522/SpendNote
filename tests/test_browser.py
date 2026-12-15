@@ -26,3 +26,5 @@ if __name__ == "__main__":
     run()
     from test_baku import run as run_baku
     run_baku()
+    from test_visuals import run as run_visuals
+    run_visuals()
