@@ -1,8 +1,20 @@
-# SpendNote 7.7 — AZ / EN
+# SpendNote 7.8 — AZ / EN
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
 Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. Guest budgeting works offline. Hosted email sign-in uses Firebase Authentication.
+
+## Upcoming payments and expense history
+
+![The subscriptions and expense views on a phone using demo data](docs/spendnote-ledger.jpg)
+
+Open **Profile → Subscriptions** or **Profile → Expenses** in the everyday view.
+
+- The calendar counts each subscription’s next scheduled date from today through day 13, inclusive. Select a marked day for that day’s subtotal and entries. Overdue amounts are shown separately. The paid tab uses expenses linked to a subscription period and dated from the first of the current month through today. Logging a payment records an expense after confirmation and advances the due date. SpendNote does not initiate transfers.
+- Find a transaction by name, category or exact amount in AZN, including decimal commas. Combine the search with a category and a date range. The seven-day range ends today. Month filters use calendar months. The default list groups results by day and shows subtotals. Largest first sorts across days. The CSV button exports the current results in display order.
+- The two illustrations run locally and respect reduced motion. Empty accounts show an entry point to create the first record. Run `python tests/test_ledger.py` to check the calendar, totals, CSV, layout and language switching.
+
+Read the [product comparison in Azerbaijani](docs/BAZAR-AZ.md) for sources and rationale.
 
 ## Interactive reports, purchase previews and profile
 

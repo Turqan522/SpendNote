@@ -23,6 +23,22 @@ Azərbaycan Mərkəzi Bankının [2025-ci il icmalına](https://uploads.cbar.az/
 
 Monarch 1 oktyabr 2026-da [illik təkrarlanan gəlirinin 100 milyon ABŞ dollarını keçdiyini açıqlayıb](https://www.monarch.com/blog/welcoming-MBI). Bu, şirkətin bildirdiyi kommersiya göstəricisidir. Satışa tək bir menyu seçiminin təsirini ölçmür. [YNAB](https://www.ynab.com/pain-point/paycheck-to-paycheck) 34 günlük sınaq verir. [Cashera](https://cashera.app/support) və Rocket Money pulsuz əsas funksiyalarla başlayır. Yerli qiymət həssaslığı bilinmədiyi üçün ilk mərhələdə pulsuz nüvəni saxlayardım.
 
+## Ödənişlər və xərc tarixçəsi
+
+İstifadəçinin iki sualına üstünlük verdik. Yaxın iki həftədə hansı ödənişlərim var? Məbləğini xatırladığım xərci necə tapım?
+
+| Mənbə | Məhsulda müşahidə | SpendNote 7.8-də tətbiq |
+|---|---|---|
+| [Rocket Money](https://help.rocketmoney.com/en/articles/2185531-managing-your-bills-and-subscriptions) | Qarşıdakı iki həftənin ödənişləri təqvimdə görünür. | Bu gün daxil olmaqla 14 gün göstərilir. İşarələnmiş günə toxunanda həmin günün cəmi və abunəliklər açılır. |
+| [Monarch Recurring 2.0, beta](https://help.monarch.com/hc/en-us/articles/56439150723732-Using-Recurring-2-0-Beta) | Növbəti, gecikmiş və edilmiş ödənişləri ayırır. | Vaxtı keçmiş ödəniş ayrıca görünür. “Ödənilib” bölməsinə bu ay xərc kimi qeyd edilmiş abunəlik ödənişləri düşür. |
+| [Monarch Transactions](https://help.monarch.com/hc/en-us/articles/360048393532-Editing-Transactions) | Məbləğ, ad və kateqoriya üzrə axtarışı tarix filtri ilə birlikdə işlətmək olur. | Məsələn, “8,50” və ya “8.50 ₼” yazıb son 7 günü seçmək olur. Eyni günün xərcləri birlikdə görünür. |
+| [Copilot Money](https://help.copilot.money/en/articles/5944414-exporting-your-transaction-data) | iOS və iPadOS versiyaları seçilmiş əməliyyatları ixrac edir. | Tarixçədə CSV düyməsi hazırkı nəticələri eyni ardıcıllıqla yükləyir. |
+| [Birbank](https://birbank.az/news/Ictimai-neqliyyatda-odenislere) | NFC ilə nəqliyyat ödənişlərinin tarixçəsində marşrut, stansiya və gediş tarixi göstərilir. | İstifadəçinin yazdığı “28 May metrosu” kimi adı və tarixi saxlayırıq. Xərci tapmaq üçün ada, kateqoriyaya və məbləğə görə axtarış mümkündür. |
+
+SpendNote hər abunəliyin təqvimdəki növbəti tarixini bir dəfə sayır. Gecikən borcu 14 günlük cəmdən ayrıca göstərir. İstifadəçi ödənişi etdikdən sonra “Qeyd et” düyməsi ilə onu büdcəsinə daxil edir. Banka və ya ödəniş xidmətinə sorğu göndərilmir.
+
+Bu yanaşmaların yerli istifadəçiyə faydasını ölçmək üçün iki tapşırığı əvvəlki versiya ilə müqayisə etmək olar. Nümunə büdcədə eyni günə düşən iki ödənişin cəmini tapmaq və son həftənin 8,50 ₼ məbləğində taksi xərcini seçmək. Hər tapşırıq üçün düzgün cavaba qədər vaxtı və köməksiz tamamlayanların payını ölçmək lazımdır. Hazırda real istifadəçi sınağının nəticələri yoxdur.
+
 ## Bir alış qərarı necə görünür?
 
 Nümunə büdcə 350 ₼, daxil edilmiş xərclər 194,29 ₼, ödənilməli abunəliklər 68,99 ₼, qalan müddət bu gün daxil 17 gündür.

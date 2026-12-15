@@ -28,3 +28,5 @@ if __name__ == "__main__":
     run_baku()
     from test_visuals import run as run_visuals
     run_visuals()
+    from test_ledger import run as run_ledger
+    run_ledger()

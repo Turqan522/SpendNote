@@ -1062,6 +1062,176 @@ html:not(.day-simple) :is(#vpProfile,#vpReport,#vpCategories,#vpPeriod),
  .vp-token,.vp-carry,.vp-cloud,.vp-drift,.vp-ripple,.vp-float,.vp-spark{animation:none!important}
 }
 
+/* Everyday history and subscriptions */
+html:not(.day-simple) :is(.sl-banner,#slTools,#slTabs,#slHelp,#slResult),.day-simple .sl-legacy-note{display:none!important}
+.sl-banner{position:relative;isolation:isolate;overflow:hidden;margin:0 0 16px;box-shadow:0 16px 38px -21px #1b255baa,0 0 0 1px #ffffff5e;border-radius:25px;color:#fff}
+.sl-intro{position:relative;isolation:isolate;display:flex;align-items:center;min-width:0}
+.sl-info{padding:26px 0 26px clamp(24px,3vw,40px);max-width:62%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sl-info span{font-weight:600;font-size:15px;display:block;color:#eef4ff;line-height:1.35}
+.sl-info strong{display:block;color:white;font-size:clamp(34px,3.6vw,52px);line-height:1.16;letter-spacing:-.055em;margin:8px 0 11px}
+.sl-info span:last-child{font-size:13px;font-weight:500;color:#e1eaff}
+.sl-intro svg{position:absolute;z-index:-2;height:100%;right:0;top:0;pointer-events:none}
+#slHistory{background:#191943}
+#slHistory .sl-intro{min-height:210px}
+.sl-rail{width:min(100%,910px)}
+#slHistory .sl-intro:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191943 0%,#191943 17%,#201b50dc 26%,#28205f75 41%,transparent 62%);z-index:-1}
+.sl-train{animation:sl-pass 26s linear infinite;animation-delay:-12s}
+.sl-spark{animation:sl-glimmer 4.2s ease-in-out alternate infinite}
+.sl-cloud{animation:sl-drift 20s ease-in-out alternate infinite}
+@keyframes sl-pass{from{transform:translateX(-338px)}to{transform:translateX(620px)}}
+@keyframes sl-glimmer{to{opacity:.52}}
+@keyframes sl-drift{to{transform:translateX(35px)}}
+#slBills{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;background:radial-gradient(ellipse at 40% 110%,#107383,transparent 48%),radial-gradient(ellipse at 70% -45%,#8159ce,transparent 71%),linear-gradient(120deg,#161a49,#263379 64%,#121a4a)}
+#slBills .sl-intro{min-height:230px}
+.sl-orbit{width:52%;filter:drop-shadow(0 12px 10px #12144854)}
+.sl-float{animation:sl-hover 5s ease-in-out infinite alternate}
+.sl-notes{animation:sl-hover 4s ease-in-out infinite alternate-reverse}
+@keyframes sl-hover{0%{transform:translateY(-4px)}100%{transform:translateY(6px)}}
+.sl-days{padding:20px 26px 22px 10px}
+.sl-days>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 2px 12px;line-height:1.3}
+#slDates{font-size:14px;color:#fff;font-weight:650}
+#slLegend{font-size:12px;color:#d6e9ff;white-space:nowrap}
+#slLegend:before,#slGrid i{display:inline-block;width:5px;height:5px;background:#91ffe3;border-radius:50%;box-shadow:0 0 8px #4ef8d9}
+#slLegend:before{content:"";margin:0 7px 2px 0}
+#slGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+#slGrid button{font-variant-numeric:tabular-nums;min-width:0;min-height:64px;padding:6px 0;display:grid;gap:2px;place-items:center;line-height:1.1;border-radius:14px;color:white;font-size:17px;font-weight:740;background:linear-gradient(155deg,#70fada51,#17cfbc22);border:1px solid #95f9e3a3;transition:background .2s,transform .2s}
+#slGrid button:disabled{opacity:1;background:#fcffff0d;color:#dce2ff;border-color:#dcddff18;cursor:default;font-weight:500}
+#slGrid button[aria-current=date]{border-color:#e4dfff99}
+#slGrid small{font-size:11px;font-weight:500;opacity:.9}
+#slGrid button:disabled i{visibility:hidden}
+#slGrid button[aria-pressed=true],#slGrid button:enabled:hover{background:#a1ffeb;color:#102c44;transform:translateY(-2px);box-shadow:0 6px 18px -7px #00eec6a6}
+#slGrid button[aria-pressed=true] i,#slGrid button:enabled:hover i{background:currentColor}
+#slGrid button:focus-visible{outline:2px solid white;outline-offset:2px}
+.day-simple #view-expenses .filter{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;margin:0}
+.day-simple #view-expenses .filter>*{min-width:0;width:100%;color:var(--ink);background-color:var(--bk-sub);border-radius:13px;border:1px solid var(--bk-line);font-size:14px;min-height:43px}
+.day-simple #searchExpense::placeholder{color:var(--muted);opacity:.9}
+.day-simple #view-expenses .page-head,.day-simple #view-subscriptions .page-head{margin:0 0 15px}
+.day-simple #view-expenses .page-head p,.day-simple #view-subscriptions .page-head p{font-size:12px}
+.day-simple #view-expenses #csvBtn:disabled{opacity:.52}
+#slTabs,#slTools{display:flex;align-items:center;gap:6px}
+#slTools{margin:9px 0 12px;justify-content:space-between}
+#slTabs{border-radius:14px;background:var(--bk-sub);border:1px solid var(--bk-line);padding:4px;gap:3px;margin-bottom:6px}
+#slTabs button,#slTools button,.sl-pay{font-size:13px;border:0;min-height:36px;border-radius:10px;color:var(--muted);background:transparent;font-weight:630;padding:5px 10px;line-height:1.2}
+#slTabs button{flex:1 0 auto;padding:6px 4px}
+#slTabs [data-scope=late]:not([aria-pressed=true]){color:var(--muted)}
+#slSort{display:flex;align-items:center;gap:7px}
+#slTools #slReset,.sl-pay{color:var(--day-ink);background:var(--day-pale)}
+#slTabs button:hover,#slSort:hover,.sl-pay:hover{background:var(--day-pale);color:var(--day-ink)}
+#slTools #slSort[aria-pressed=true],#slTabs button[aria-pressed=true]{background:#4944b3;color:white;box-shadow:0 3px 9px #1b235a21}
+#slResult,.sl-group{background:var(--day-pale);border-radius:11px;padding:9px 12px;color:var(--day-ink);font-size:13px;line-height:1.3;font-weight:650;margin:10px 0 0}
+.sl-group{display:flex;justify-content:space-between;align-items:center;margin:6px 0 1px;gap:5px;background:var(--bk-sub);border:1px solid var(--bk-line);color:var(--muted)}
+.sl-group b{font-weight:700;color:var(--ink)}
+.day-simple #expenseRows .row:has(+.sl-group){border-bottom:none}
+.day-simple .rows .sl-bill{gap:10px}
+.sl-bill small em{font-style:normal;font-weight:650;color:var(--day-ink)}
+.sl-bill[data-status=late] small em{color:#af3041}
+.sl-bill:is([data-status=paid],[data-status=today]) small em{color:#00745b}
+[data-sn-theme=dark] .sl-bill[data-status=late] small em{color:#ffb9c8}
+[data-sn-theme=dark] .sl-bill:is([data-status=paid],[data-status=today]) small em{color:#77ffe0}
+.sl-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;box-shadow:inset 0 1px 2px #ffffff77,0 4px 12px -7px #101443;color:white;font-size:18px;font-weight:800;background:linear-gradient(135deg,#9355d9,#5435b1)}
+.sl-m1,.sl-bill[data-status=paid] .sl-mark{background:linear-gradient(135deg,#0caa88,#03695e)}
+.sl-m2{background:linear-gradient(135deg,#ff9766,#b13950)}
+.sl-m3{background:linear-gradient(135deg,#5195ff,#3540b2)}
+.sl-m4{background:linear-gradient(135deg,#48547d,#161e46)}
+.day-simple #slHelp{margin-top:14px}
+@media(min-width:851px) and (max-width:1210px){
+ #slBills{grid-template-columns:1.1fr 1fr}
+ #slBills .sl-info{padding-left:17px;max-width:56%}
+ #slBills .sl-info strong{font-size:30px}
+ #slBills .sl-info span{font-size:12px}
+ .sl-days{padding:16px 16px 16px 0}
+ #slGrid{gap:4px}
+ #slGrid button{min-height:54px;border-radius:10px}
+ #slDates,#slLegend{font-size:11px}
+ #slBills .sl-intro{min-height:185px}
+ .day-simple #view-subscriptions .grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:850px){
+ .sl-banner{border-radius:21px;margin-bottom:12px}
+ #slHistory .sl-intro{min-height:175px}
+ #slBills{grid-template-columns:1fr}
+ #slBills .sl-intro{min-height:146px}
+ .sl-orbit{width:45%;right:2%!important}
+ .sl-days{padding:0 16px 16px}
+ #slGrid{gap:6px}
+ #slGrid button{min-height:52px;padding:5px 0;border-radius:11px;font-size:15px}
+ .sl-days>div:first-child{margin-bottom:10px}
+ .sl-info strong{font-size:36px}
+ .day-simple #view-subscriptions .grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:570px){
+ .sl-info{padding:20px 0 20px 18px;max-width:57%}
+ .sl-info span{font-size:13px}
+ .sl-info span:last-child{font-size:12px}
+ .sl-info strong{font-size:clamp(27px,8.8vw,37px);margin:6px 0}
+ #slHistory .sl-intro{min-height:162px}
+ #slHistory .sl-intro:after{background:linear-gradient(90deg,#17173fee 0%,#221952bb 29%,#2e22555c 52%,transparent 74%)}
+ #slBills .sl-intro{min-height:134px}
+ #slBills .sl-info{max-width:55%}
+ #slDates{font-size:13px}
+ #slLegend{font-size:11px}
+ .sl-days{padding:0 14px 14px}
+ .day-simple #view-expenses .filter{grid-template-columns:1.25fr 1fr;gap:7px}
+ .day-simple #view-expenses .filter>*{font-size:13px;padding:8px;min-height:42px}
+ .day-simple #view-expenses .filter #searchExpense{grid-column:1/-1;padding:10px 12px;font-size:16px}
+ .day-simple #view-expenses .page-head p,.day-simple #view-subscriptions .page-head p{font-size:11px}
+ .day-simple #view-expenses .page-head h2,.day-simple #view-subscriptions .page-head h2{font-size:18px}
+ .day-simple #view-subscriptions #newSub,.day-simple #view-expenses #csvBtn{padding:8px 12px}
+ #slTabs button,#slTools button{font-size:12px}
+ #slTabs button{letter-spacing:-.2px;min-height:35px}
+ .day-simple #subRows .sl-bill{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:6px 9px;padding:13px 1px}
+ .sl-bill .row-actions{grid-column:2/-1;display:flex;justify-content:flex-end;gap:6px}
+ .sl-bill .row-actions .sl-pay{margin-right:auto;min-height:34px;font-size:12px;padding:6px 13px}
+ .sl-mark{width:36px;height:36px;border-radius:12px;font-size:16px}
+ .day-simple #expenseRows .row{gap:7px}
+ .day-simple #expenseRows .row-main b{font-size:13px}
+ .sl-group{font-size:12px;padding:8px 10px}
+}
+@media(max-width:365px){
+ #slTabs{gap:1px;padding:3px}
+ #slTabs button{font-size:11px;padding:5px 2px}
+ #slGrid{gap:4px}
+ .sl-info{padding-left:14px}
+ .sl-days{padding:0 10px 12px}
+ #slLegend{font-size:10px}
+ .day-simple #view-subscriptions #newSub{font-size:12px;padding:7px}
+}
+@media(prefers-reduced-motion:reduce){.sl-banner *{animation:none!important;transition:none!important}}
+.aurora-still .sl-banner *{animation:none!important;transition:none!important}
+.day-simple :is(#subRows,#expenseRows){grid-template-columns:minmax(0,1fr)}
+.day-simple :is(#subRows,#expenseRows) .row-main{min-width:0}
+.day-simple :is(#subRows,#expenseRows) .row-main b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-simple :is(#subRows,#expenseRows) .row-main small{overflow-wrap:anywhere}
+.day-simple #expenseRows .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center}
+.day-simple .sl-info strong.sl-wide{font-size:clamp(22px,2.5vw,34px)}
+.day-simple .sl-info strong.sl-huge{font-size:clamp(17px,1.7vw,24px)}
+@media(max-width:570px){
+ #slHistory .sl-intro:after{background:linear-gradient(90deg,#141439f5 0%,#1f194ecc 34%,#251d5577 51%,transparent 71%)}
+ .day-simple .sl-info strong.sl-wide{font-size:6.9vw}
+ .day-simple .sl-info strong.sl-huge{font-size:5.25vw}
+ .day-simple #view-expenses .page-head{flex-wrap:nowrap;gap:8px}
+ .day-simple #expenseRows .row-amount{font-size:12px}
+ .day-simple #expenseRows .row-main small{font-size:11px}
+}
+@media(max-width:365px){
+ .day-simple #expenseRows .row{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+ .day-simple #expenseRows .row-icon{display:none}
+ .day-simple #view-expenses #csvBtn{flex-shrink:0}
+}
+#slStart,.day-simple #view-expenses.sl-new :is(.filter,#slTools,#expenseRows,#expenseCount,#csvBtn,.page-head p),
+.day-simple #view-subscriptions.sl-new :is(.sl-days,#slTabs,#slResult,#subRows,.grid2>.card:nth-child(2)){display:none!important}
+.day-simple #view-expenses.sl-new #slStart{display:block!important}
+#slStart p{font-size:14px;color:var(--muted);margin:0 0 16px}
+.day-simple #view-subscriptions.sl-new :is(#slBills,.grid2){grid-template-columns:minmax(0,1fr)}
+.day-simple #view-subscriptions.sl-new .page-head{margin:0}
+#slTabs.sl-overdue [data-scope=late]:not([aria-pressed=true]){background:#ffe7e2;color:#9b2638}
+[data-sn-theme=dark] #slTabs.sl-overdue [data-scope=late]:not([aria-pressed=true]){background:#562338;color:#ffc2c9}
+/* Keep short lists anchored when a search narrows the results. */
+.day-simple .main:has(:is(#view-expenses,#view-subscriptions):not([hidden])){align-self:start}
+@media(max-width:850px){
+ .day-simple .shell:has(:is(#view-expenses,#view-subscriptions):not([hidden])){align-content:start}
+}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 012-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 01-2 2H3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 3 5-7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2m-7 9v3m-3 0h6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l13-3v3m5 6h-6a2 2 0 000 4h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 12-12-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol></svg>
@@ -1190,8 +1360,8 @@ function empty(msg){return `<div class="empty">${icon('list')}${esc(msg)}</div>`
 function row(x,actions=false){let c=CATS[x.category];return `<div class="row"><div class="row-icon" style="background:${c.color}22">${c.emoji}</div><div class="row-main"><b title="${esc(x.name)}">${esc(x.name)}</b><small>${esc(c.name)} · ${fmtDate(x.date)} ${x.date.slice(0,4)!==today().slice(0,4)?x.date.slice(0,4):''}</small></div><div class="row-amount">−${money(x.amount)}</div>${actions?`<div class="row-actions"><button class="icon-btn" data-edit-exp="${esc(x.id)}" aria-label="Xərci düzəlt">${icon('edit')}</button><button class="icon-btn" data-del-exp="${esc(x.id)}" aria-label="Xərci sil">${icon('trash')}</button></div>`:''}</div>`}
 function subRow(s,actions=false){let d=diff(s.next,today());let status=d<0?`${-d} gün gecikib`:d===0?'Bu gün':`${d} gün qalıb`;return `<div class="row"><div class="row-icon" style="background:#eee8f6">🔁</div><div class="row-main"><b title="${esc(s.name)}">${esc(s.name)}</b><small>${fmtDate(s.next)} · ${status}</small></div><div class="row-amount">${money(s.amount)}</div>${actions?`<div class="row-actions"><button class="btn ghost" data-pay-sub="${esc(s.id)}" title="Ödənişi qeyd et">Ödə</button><button class="icon-btn" data-edit-sub="${esc(s.id)}" aria-label="Abunəliyi düzəlt">${icon('edit')}</button><button class="icon-btn" data-del-sub="${esc(s.id)}" aria-label="Abunəliyi sil">${icon('trash')}</button></div>`:''}</div>`}
 function alertsFor(m){let a=[];if(m.pct>=100)a.push({warn:true,title:'Aylıq büdcə limitinə çatmısan',body:`Limit ${money(state.budget)}, xərclər ${money(m.used)}.`});else if(m.pct>=state.threshold)a.push({warn:true,title:'Büdcə limitinə yaxınlaşırsan',body:`Büdcənin ${Math.round(m.pct)}%-i istifadə olunub.`});if(m.forecast>state.budget)a.push({warn:true,title:'Ay sonu büdcə riski',body:`Cari tempə əsasən xərclərin limiti ${money(m.forecast-state.budget)} üstələyə bilər.`});for(let s of dueSubs()){let d=diff(s.next,today());if(d<=state.reminderDays)a.push({warn:d<0,title:s.name+(d<0?' — gecikmiş ödəniş':' — yaxınlaşan ödəniş'),body:`${money(s.amount)} · ${fmtDate(s.next)}${d===0?' (bu gün)':d<0?` (${Math.abs(d)} gün gecikib)`:` (${d} gün qalıb)`}`})}if(!a.length)a.push({warn:false,title:'Hazırda risk siqnalı yoxdur',body:'Büdcə və yaxınlaşan ödənişlər üzrə limit xəbərdarlığı yoxdur.'});return a}
-function render(){let m=metrics(), t=dateOf(today());$('dateLabel').textContent=`${t.getDate()} ${labels[t.getMonth()]} ${t.getFullYear()}`;$('monthLabel').textContent=labels[t.getMonth()]+' '+t.getFullYear();$('demoBanner').hidden=!state.demo;let cards=[['Bu ay xərclənib',money(m.used),`${m.xs.length} xərc qeydi`,'wallet',false],['Qalan büdcə',money(m.remaining),`${Math.round(m.pct)}% istifadə olunub`,'chart',m.remaining<0],['Aylıq abunəliklər',money(sum(state.subs)),`${state.subs.length} aktiv abunəlik`,'repeat',false],['Ay sonu proqnozu',money(m.forecast),m.forecast>state.budget?'Limit aşımı riski':'Cari tempə əsasən','spark',m.forecast>state.budget]];$('stats').innerHTML=cards.map(([title,val,note,i,w])=>`<div class="card"><div class="stat-head">${title}<span class="stat-icon ${w?'amber':''}">${icon(i)}</span></div><div class="stat-val">${val}</div><div class="stat-note ${w?'warn':''}">${note}</div></div>`).join('');let g=group(m.xs), pos=0, stops=g.map(x=>{let start=pos;pos+=x.amount/m.used*100;return `${x.color} ${start}% ${pos}%`});$('categoryChart').innerHTML=`<div class="donut" style="background:${stops.length?'conic-gradient('+stops.join(',')+')':'#e8eee9'}"><div class="donut-inner"><strong>${money(m.used)}</strong><small>Ümumi xərc</small></div></div><div class="legend">${g.length?g.map(x=>`<div class="legend-row"><i class="dot" style="background:${x.color}"></i><span>${x.name}</span><strong>${money(x.amount)}</strong></div>`).join(''):'<span class="note">Hələ xərc qeydi yoxdur.</span>'}</div>`;$('budgetCard').innerHTML=`<div class="budget-number"><strong>${money(m.used)}</strong><small>/ ${money(state.budget)}</small></div><div class="bar" role="progressbar" aria-label="Büdcə istifadəsi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(m.pct))}"><span class="${m.pct>=state.threshold?'danger':''}" style="width:${Math.min(m.pct,100)}%"></span></div><div class="budget-caption"><span>${Math.round(m.pct)}% istifadə olunub</span><span>${money(m.remaining)} qalıb</span></div><div class="insight ${m.forecast>state.budget?'warning':''}">${icon('spark')}<div><b>${m.forecast>state.budget?'Büdcə riski aşkarlandı':'Büdcə görünüşü'}</b>${m.forecast>state.budget?`Cari temp davam edərsə, ay sonu limit ${money(m.forecast-state.budget)} aşıla bilər.`:`Qarşıdakı planlı ödənişlər daxil proqnoz ${money(m.forecast)}.`}</div></div>`;$('recentRows').innerHTML=sorted(state.expenses).slice(0,5).map(x=>row(x)).join('')||empty('İlk xərcini əlavə et.');$('upcomingRows').innerHTML=dueSubs().slice(0,5).map(x=>subRow(x)).join('')||empty('Aktiv abunəlik yoxdur.');$('subRows').innerHTML=dueSubs().map(x=>subRow(x,true)).join('')||empty('İlk abunəliyini əlavə et.');$('subSummary').innerHTML=`<div class="budget-number"><strong>${money(sum(state.subs))}</strong><small>/ ay</small></div><div class="forecast-grid"><div class="mini"><small>Aktiv abunəliklər</small><strong>${state.subs.length}</strong></div><div class="mini"><small>İllik ekvivalent</small><strong>${money(sum(state.subs)*12)}</strong></div></div><div class="insight">${icon('bell')}<div><b>Ay sonunadək planlı ödəniş</b>${money(m.up)} (gecikmiş ödənişlər daxil)</div></div>`;$('analyticsCategories').innerHTML=g.length?g.map(x=>`<div style="margin:0 0 15px"><div class="legend-row" style="margin-bottom:6px"><i class="dot" style="background:${x.color}"></i><span>${x.emoji} ${x.name}</span><strong>${money(x.amount)} · ${Math.round(x.amount/m.used*100)}%</strong></div><div class="bar"><span style="width:${x.amount/m.used*100}%;background:${x.color}"></span></div></div>`).join(''):empty('Analitika üçün xərc əlavə et.');$('forecast').innerHTML=`<div class="budget-number"><strong>${money(m.forecast)}</strong></div><div class="forecast-grid"><div class="mini"><small>Gündəlik orta (abunəliksiz)</small><strong>${money(m.avg)}</strong></div><div class="mini"><small>Planlı ödənişlər</small><strong>${money(m.up)}</strong></div></div><div class="insight ${m.forecast>state.budget?'warning':''}">${icon('spark')}<div><b>${m.forecast>state.budget?'Limit aşımı ehtimalı':'Büdcə daxilində proqnoz'}</b>${money(Math.abs(state.budget-m.forecast))} ${m.forecast>state.budget?'potensial kəsir':'potensial qalıq'}</div></div>`;let days=Array.from({length:m.total},(_,i)=>({day:i+1,amount:sum(m.xs.filter(x=>Number(x.date.slice(8))===i+1))})),max=Math.max(1,...days.map(x=>x.amount));$('dailyChart').innerHTML=`<div style="display:flex;gap:3px;align-items:end;height:165px;border-bottom:1px solid #dfe8df;padding:0 2px">${days.map(x=>`<div title="${x.day} ${labels[t.getMonth()]}: ${money(x.amount)}" aria-label="${x.day}: ${money(x.amount)}" style="flex:1;min-width:0;height:${Math.max(1,x.amount/max*100)}%;border-radius:5px 5px 0 0;background:${x.day>m.elapsed?'#b6c8bc':'#62a781'}"></div>`).join('')}</div><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:5px"><span>1 ${labels[t.getMonth()]}</span><span>15</span><span>${m.total}</span></div>`;let a=alertsFor(m);$('alertCount').textContent=a.filter(x=>x.warn||x.title.includes('ödəniş')).length+' xəbərdarlıq';$('alertRows').innerHTML=a.map(x=>`<div class="alert ${x.warn?'warn':''}">${icon(x.warn?'bell':'check')}<div><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div></div>`).join('');$('budgetInput').value=state.budget;$('thresholdInput').value=state.threshold;$('daysInput').value=state.reminderDays;renderExpenses()}
-function renderExpenses(){let q=normalize($('searchExpense').value),cat=$('filterCategory').value, mo=$('filterMonth').value;let xs=sorted(state.expenses).filter(x=>(!q||normalize(x.name+' '+CATS[x.category].name).includes(q))&&(!cat||x.category===cat)&&(mo!=='current'||x.date.slice(0,7)===month()));$('expenseRows').innerHTML=xs.map(x=>row(x,true)).join('')||empty('Uyğun xərc tapılmadı.');$('expenseCount').textContent=`${xs.length} qeyd · Cəmi ${money(sum(xs))}`}
+function render(){snLedger?.prepare();let m=metrics(), t=dateOf(today());$('dateLabel').textContent=`${t.getDate()} ${labels[t.getMonth()]} ${t.getFullYear()}`;$('monthLabel').textContent=labels[t.getMonth()]+' '+t.getFullYear();$('demoBanner').hidden=!state.demo;let cards=[['Bu ay xərclənib',money(m.used),`${m.xs.length} xərc qeydi`,'wallet',false],['Qalan büdcə',money(m.remaining),`${Math.round(m.pct)}% istifadə olunub`,'chart',m.remaining<0],['Aylıq abunəliklər',money(sum(state.subs)),`${state.subs.length} aktiv abunəlik`,'repeat',false],['Ay sonu proqnozu',money(m.forecast),m.forecast>state.budget?'Limit aşımı riski':'Cari tempə əsasən','spark',m.forecast>state.budget]];$('stats').innerHTML=cards.map(([title,val,note,i,w])=>`<div class="card"><div class="stat-head">${title}<span class="stat-icon ${w?'amber':''}">${icon(i)}</span></div><div class="stat-val">${val}</div><div class="stat-note ${w?'warn':''}">${note}</div></div>`).join('');let g=group(m.xs), pos=0, stops=g.map(x=>{let start=pos;pos+=x.amount/m.used*100;return `${x.color} ${start}% ${pos}%`});$('categoryChart').innerHTML=`<div class="donut" style="background:${stops.length?'conic-gradient('+stops.join(',')+')':'#e8eee9'}"><div class="donut-inner"><strong>${money(m.used)}</strong><small>Ümumi xərc</small></div></div><div class="legend">${g.length?g.map(x=>`<div class="legend-row"><i class="dot" style="background:${x.color}"></i><span>${x.name}</span><strong>${money(x.amount)}</strong></div>`).join(''):'<span class="note">Hələ xərc qeydi yoxdur.</span>'}</div>`;$('budgetCard').innerHTML=`<div class="budget-number"><strong>${money(m.used)}</strong><small>/ ${money(state.budget)}</small></div><div class="bar" role="progressbar" aria-label="Büdcə istifadəsi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(m.pct))}"><span class="${m.pct>=state.threshold?'danger':''}" style="width:${Math.min(m.pct,100)}%"></span></div><div class="budget-caption"><span>${Math.round(m.pct)}% istifadə olunub</span><span>${money(m.remaining)} qalıb</span></div><div class="insight ${m.forecast>state.budget?'warning':''}">${icon('spark')}<div><b>${m.forecast>state.budget?'Büdcə riski aşkarlandı':'Büdcə görünüşü'}</b>${m.forecast>state.budget?`Cari temp davam edərsə, ay sonu limit ${money(m.forecast-state.budget)} aşıla bilər.`:`Qarşıdakı planlı ödənişlər daxil proqnoz ${money(m.forecast)}.`}</div></div>`;$('recentRows').innerHTML=sorted(state.expenses).slice(0,5).map(x=>row(x)).join('')||empty('İlk xərcini əlavə et.');$('upcomingRows').innerHTML=dueSubs().slice(0,5).map(x=>subRow(x)).join('')||empty('Aktiv abunəlik yoxdur.');if(snLedger?.active()&&view==='subscriptions')snLedger.bills();else $('subRows').innerHTML=dueSubs().map(x=>subRow(x,true)).join('')||empty('İlk abunəliyini əlavə et.');$('subSummary').innerHTML=`<div class="budget-number"><strong>${money(sum(state.subs))}</strong><small>/ ay</small></div><div class="forecast-grid"><div class="mini"><small>Aktiv abunəliklər</small><strong>${state.subs.length}</strong></div><div class="mini"><small>İllik ekvivalent</small><strong>${money(sum(state.subs)*12)}</strong></div></div><div class="insight">${icon('bell')}<div><b>Ay sonunadək planlı ödəniş</b>${money(m.up)} (gecikmiş ödənişlər daxil)</div></div>`;$('analyticsCategories').innerHTML=g.length?g.map(x=>`<div style="margin:0 0 15px"><div class="legend-row" style="margin-bottom:6px"><i class="dot" style="background:${x.color}"></i><span>${x.emoji} ${x.name}</span><strong>${money(x.amount)} · ${Math.round(x.amount/m.used*100)}%</strong></div><div class="bar"><span style="width:${x.amount/m.used*100}%;background:${x.color}"></span></div></div>`).join(''):empty('Analitika üçün xərc əlavə et.');$('forecast').innerHTML=`<div class="budget-number"><strong>${money(m.forecast)}</strong></div><div class="forecast-grid"><div class="mini"><small>Gündəlik orta (abunəliksiz)</small><strong>${money(m.avg)}</strong></div><div class="mini"><small>Planlı ödənişlər</small><strong>${money(m.up)}</strong></div></div><div class="insight ${m.forecast>state.budget?'warning':''}">${icon('spark')}<div><b>${m.forecast>state.budget?'Limit aşımı ehtimalı':'Büdcə daxilində proqnoz'}</b>${money(Math.abs(state.budget-m.forecast))} ${m.forecast>state.budget?'potensial kəsir':'potensial qalıq'}</div></div>`;let days=Array.from({length:m.total},(_,i)=>({day:i+1,amount:sum(m.xs.filter(x=>Number(x.date.slice(8))===i+1))})),max=Math.max(1,...days.map(x=>x.amount));$('dailyChart').innerHTML=`<div style="display:flex;gap:3px;align-items:end;height:165px;border-bottom:1px solid #dfe8df;padding:0 2px">${days.map(x=>`<div title="${x.day} ${labels[t.getMonth()]}: ${money(x.amount)}" aria-label="${x.day}: ${money(x.amount)}" style="flex:1;min-width:0;height:${Math.max(1,x.amount/max*100)}%;border-radius:5px 5px 0 0;background:${x.day>m.elapsed?'#b6c8bc':'#62a781'}"></div>`).join('')}</div><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:5px"><span>1 ${labels[t.getMonth()]}</span><span>15</span><span>${m.total}</span></div>`;let a=alertsFor(m);$('alertCount').textContent=a.filter(x=>x.warn||x.title.includes('ödəniş')).length+' xəbərdarlıq';$('alertRows').innerHTML=a.map(x=>`<div class="alert ${x.warn?'warn':''}">${icon(x.warn?'bell':'check')}<div><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div></div>`).join('');$('budgetInput').value=state.budget;$('thresholdInput').value=state.threshold;$('daysInput').value=state.reminderDays;renderExpenses()}
+function renderExpenses(){if(snLedger?.active()&&view==='expenses')return snLedger.expenses();let q=normalize($('searchExpense').value),cat=$('filterCategory').value, mo=$('filterMonth').value;let xs=sorted(state.expenses).filter(x=>(!q||normalize(x.name+' '+CATS[x.category].name).includes(q))&&(!cat||x.category===cat)&&(mo!=='current'||x.date.slice(0,7)===month()));$('expenseRows').innerHTML=xs.map(x=>row(x,true)).join('')||empty('Uyğun xərc tapılmadı.');$('expenseCount').textContent=`${xs.length} qeyd · Cəmi ${money(sum(xs))}`}
 const opts=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c.emoji} ${c.name}</option>`).join('');$('expCategory').innerHTML=opts;$('filterCategory').innerHTML='<option value="">Bütün kateqoriyalar</option>'+opts;
 let view='dashboard';const titles={dashboard:'Büdcə icmalı',expenses:'Xərclərim',subscriptions:'Abunəliklərim',intelligence:'SpendNote Intelligence',analytics:'Maliyyə analitikası',alerts:'Bildirişlər',settings:'Ayarlar'};function go(v){if(!titles[v])return;view=v;document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='view-'+v);document.querySelectorAll('[data-view]').forEach(e=>{e.classList.toggle('active',e.dataset.view===v);e.setAttribute('aria-current',e.dataset.view===v?'page':'false')});$('pageTitle').textContent=titles[v];window.scrollTo(0,0);render()}
 let editingExp=null, parsed=null;function openExp(x=null,p=null){editingExp=x?.id||null;parsed=p;$('expenseModalTitle').textContent=x?'Xərci düzəlt':p?'Ağıllı xərc qeydi':'Yeni xərc';let z=x||p||{};$('expName').value=z.name||'';$('expAmount').value=z.amount??'';$('expDate').value=z.date||today();$('expCategory').value=z.category||'other';$('aiInfo').hidden=!p;$('aiInfo').textContent=p?(p.multiple?'Bir neçə məbləğ aşkarlandı. Bir dəfə yalnız bir xərc qeyd et; aşağıdakı ilk məbləği yoxla.':p.known?'✦ Kateqoriya lokal model tərəfindən təklif edildi. Saxlamadan əvvəl yoxla.':'Kateqoriya tam müəyyən edilmədi. Uyğun kateqoriyanı seç.'):'';$('expenseModal').showModal()}
@@ -1202,7 +1372,7 @@ function pay(id){let s=state.subs.find(x=>x.id===id);if(!s)return;let period=s.n
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.view||d.go)go(d.view||d.go);if(d.example){$('quickInput').value=d.example;$('quickInput').focus()}if(d.close)$(d.close).close();if(d.editExp)openExp(state.expenses.find(x=>x.id===d.editExp));if(d.delExp&&confirm('Bu xərc silinsin? Abunəliyin növbəti tarixi avtomatik geri çəkilmir.')){state.expenses=state.expenses.filter(x=>x.id!==d.delExp);save();render();toast('Xərc silindi.')}if(d.editSub)openSub(state.subs.find(x=>x.id===d.editSub));if(d.delSub&&confirm('Abunəlik silinsin? Keçmiş ödənişlər saxlanacaq.')){state.subs=state.subs.filter(x=>x.id!==d.delSub);save();render();toast('Abunəlik silindi.')}if(d.paySub)pay(d.paySub)});
 for(let id of ['searchExpense','filterCategory','filterMonth'])$(id).addEventListener(id==='searchExpense'?'input':'change',renderExpenses);$('settingsForm').addEventListener('submit',e=>{e.preventDefault();delete state.needsBudget;state.budget=Number($('budgetInput').value);state.threshold=Number($('thresholdInput').value);state.reminderDays=Number($('daysInput').value);save();render();toast('Ayarlar yadda saxlanıldı.')});
 function reset(s){state=s;v3Data();v4Data();v5Data();v5ResetTransient();if($('chatLog'))$('chatLog').replaceChildren(Object.assign(document.createElement('div'),{className:'chat-msg bot',textContent:'Salam! Yeni büdcən haqqında sual ver.'}));save();go('dashboard');toast(s.demo?'Nümayiş məlumatları yükləndi.':'Yeni büdcə hazırdır.')} $('clearDemo').onclick=()=>{if(confirm('Nümayiş rejimindəki bütün qeydlər (əlavə etdiklərin də) silinəcək. Davam edək?'))reset(freshBudget())};$('demoBtn').onclick=()=>{if(confirm('Mövcud bütün məlumatlar nümunə məlumatları ilə əvəz olunacaq. Davam edək?'))reset(demo())};$('resetBtn').onclick=()=>{if(confirm('Bütün məlumatlar silinsin?'))reset(freshBudget())};
-function download(name,contents,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([contents],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('backupBtn').onclick=()=>download('spendnote-'+today()+'.json',JSON.stringify(state,null,2),'application/json');$('csvBtn').onclick=()=>{let quote=s=>'"'+String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';let lines=[['Tarix','Ad','Kateqoriya','Məbləğ (AZN)'],...sorted(state.expenses).map(x=>[x.date,x.name,CATS[x.category].name,x.amount.toFixed(2)])];download('spendnote-xercler-'+today()+'.csv','\ufeff'+lines.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw Error();let s=JSON.parse(await f.text());if(!validate(s))throw Error();if(confirm('Cari məlumatlar bu ehtiyat nüsxə ilə əvəz olunsun?')){state=s;v3Data();v4Data();v5Data();v5ResetTransient();$('chatLog').replaceChildren(Object.assign(document.createElement('div'),{className:'chat-msg bot',textContent:'Məlumatlar bərpa edildi. Yeni sual ver.'}));save();render();toast('Məlumatlar bərpa edildi.')}}catch{toast('Ehtiyat nüsxənin formatı düzgün deyil.',true)}finally{e.target.value=''}};
+function download(name,contents,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([contents],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('backupBtn').onclick=()=>download('spendnote-'+today()+'.json',JSON.stringify(state,null,2),'application/json');$('csvBtn').onclick=()=>{let quote=s=>'"'+String(s).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';let lines=[at(['Tarix','Ad','Kateqoriya','Məbləğ (AZN)'],['Date','Name','Category','Amount (AZN)']),...(snLedger?.active()?snLedger.results():sorted(state.expenses)).map(x=>[x.date,x.name,snTr(CATS[x.category].name),x.amount.toFixed(2)])];download('spendnote-xercler-'+today()+'.csv','\ufeff'+lines.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw Error();let s=JSON.parse(await f.text());if(!validate(s))throw Error();if(confirm('Cari məlumatlar bu ehtiyat nüsxə ilə əvəz olunsun?')){state=s;v3Data();v4Data();v5Data();v5ResetTransient();$('chatLog').replaceChildren(Object.assign(document.createElement('div'),{className:'chat-msg bot',textContent:'Məlumatlar bərpa edildi. Yeni sual ver.'}));save();render();toast('Məlumatlar bərpa edildi.')}}catch{toast('Ehtiyat nüsxənin formatı düzgün deyil.',true)}finally{e.target.value=''}};
 let recognition=null; $('micBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Bu brauzer səs tanımanı dəstəkləmir. Chrome/Edge-də yoxla və ya mətn yaz.',true);if(recognition){recognition.stop();return}try{let r=new SR();recognition=r;r.lang=document.documentElement.lang==='en'?'en-US':'az-AZ';r.interimResults=false;r.maxAlternatives=1;r.onstart=()=>{$('micBtn').classList.add('listening');$('micBtn').setAttribute('aria-label','Səs yazısını dayandır');toast('Dinləyirəm…')};r.onresult=e=>{$('quickInput').value=e.results[0][0].transcript;$('quickInput').focus();toast('Səs mətnə çevrildi. Təhlil et düyməsini seç.')};r.onerror=e=>toast('Səs tanıma alınmadı ('+e.error+'). Mətnlə davam edə bilərsən.',true);r.onend=()=>{recognition=null;$('micBtn').classList.remove('listening');$('micBtn').setAttribute('aria-label','Səslə daxil et')};r.start()}catch{recognition=null;toast('Mikrofonu işə salmaq mümkün olmadı.',true)}};
 /* SpendNote Intelligence 2 — local, explainable models. No API key required. */
 const SN = (() => {
@@ -3201,7 +3371,7 @@ function snTranslateCore(value){
 function snTr(value){if(snLanguage!=='en'||typeof value!=='string')return value;const trimmed=value.trim();if(!trimmed)return value;const out=snTranslateCore(trimmed);return value.slice(0,value.indexOf(trimmed))+out+value.slice(value.indexOf(trimmed)+trimmed.length);}
 function snLocaleSearch(value){return snLanguage==='en'?value+' '+snTr(value):value;}
 const snOriginalTexts=new Map(),snOriginalAttrs=new Map();
-const snTextSkip='#vpRecords,#vpCategories,#vpProfile,#vpReport,#vpReadout,[lang=az]:not(html),[lang=en]:not(html),#dayBalance,.day-row,script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
+const snTextSkip='.sl-banner,#slResult,#slTabs,#slTools,.sl-group,.sl-bill,#vpRecords,#vpCategories,#vpProfile,#vpReport,#vpReadout,[lang=az]:not(html),[lang=en]:not(html),#dayBalance,.day-row,script,style,textarea,code,pre,.chat-msg.user,.chat-msg.bot,.neural,.sn-auth,.sn-account-trigger';
 function snUserStrings(){const out=new Set();function walk(v){if(!v||typeof v!=='object')return;for(const [k,x] of Object.entries(v)){if(typeof x==='string'&&['name','store','product','account','note','memory','evidence','detail','unit','text','description','username'].includes(k)&&x.trim())out.add(x.trim());else if(typeof x==='object')walk(x);}}walk(state);return out;}
 function snProtectText(parent,value,users){
  if(!parent)return value;
@@ -4672,6 +4842,251 @@ function makeSphere(canvas){
  };
  updateLabels();
  if(location.hash==='#tools')workspace(true);
+})();
+
+/* History and recurring payments. Read the same records as the budget. */
+var snLedger=(()=>{
+ const active=()=>document.documentElement.classList.contains('day-simple');
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const ex=$('view-expenses'), sub=$('view-subscriptions');
+ const search=$('searchExpense'), category=$('filterCategory'), period=$('filterMonth');
+ let owner=state, scope='all', lastDay=today(), previousMode=active();
+ // A coastal railway at sundown. Scenery is decorative and independent of amounts.
+ function coast(){
+  let seed=738;
+  const pick=n=>{seed=Math.imul(1664525,seed)+1013904223>>>0;return seed% n};
+  const towers=(x,y,count,fill)=>many(count,i=>{
+   const h=6+pick(28),w=6+pick(10);
+   return `<g transform="translate(${x+i*11} ${y-h})"><rect width="${w}" height="${h}" fill="${fill}"/><path stroke="#ffdb99" opacity=".8" stroke-dasharray="2 3" d="M2 4h${w-4}M2 9h${w-4}"/></g>`;
+  });
+  const panes=many(9,i=>`<rect x="${7+i*11}" y="4" width="8" height="6" rx="1" fill="${['#ffc684','#fff3b5','#8d6581','#ffe0a0'][i%4]}"/>`);
+  return `<svg class="sl-rail" aria-hidden="true" viewBox="0 0 950 256" preserveAspectRatio="xMaxYMid slice">
+   <defs>
+    <linearGradient id="sl-sky" x2=".1" y2="1"><stop stop-color="#2c287d"/><stop offset=".33" stop-color="#a45dba"/><stop offset=".62" stop-color="#ff927e"/><stop offset=".76" stop-color="#ffcd89"/><stop offset="1" stop-color="#ff8da1"/></linearGradient>
+    <linearGradient id="sl-water" x2="0" y2="1"><stop stop-color="#ffa496"/><stop offset=".46" stop-color="#b65f9c"/><stop offset="1" stop-color="#473a89"/></linearGradient>
+    <radialGradient id="sl-sunset"><stop stop-color="#fffac3"/><stop offset=".32" stop-color="#ffb14a" stop-opacity=".86"/><stop offset="1" stop-color="#ff967a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sl-arch" x2="0" y2="1"><stop stop-color="#211c4b"/><stop offset="1" stop-color="#392258"/></linearGradient>
+    <g id="sl-car"><rect width="112" height="17" rx="3" fill="#1c1944"/><path d="M0 3Q0 0 3 0H110L112 2H0" fill="#ffc2a1"/><path stroke="#db6566" d="M0 12H112"/>${panes}<path d="M0 15h114" stroke="#1c1944" stroke-width="3"/></g>
+    <g id="sl-tree"><path d="M0 0L-5 15L-2 14L-10 26L-6 25L-13 38L-8 37L-17 50H17L8 37L13 38L6 25L10 26L2 14L5 15Z"/><path d="M-1 48h2v9h-2Z"/></g>
+   </defs>
+   <rect width="950" height="256" fill="url(#sl-sky)"/>
+   ${many(58,i=>`<circle cx="${300+pick(650)}" cy="${pick(80)}" r="${i%5?'.68':'1.2'}" fill="#fff1dc" opacity=".${4+pick(5)}"/>`)}
+   <circle cx="791" cy="121" r="181" fill="url(#sl-sunset)"/>
+   <g fill="none" stroke="#ffe0bf" opacity=".34"><circle cx="791" cy="121" r="70"/><circle cx="791" cy="121" r="94" stroke-dasharray="1 7"/></g>
+   <circle cx="791" cy="121" r="52" fill="#fff6c4"/>
+   <g class="sl-cloud" fill="#ffc597" opacity=".56">
+    <path d="M484 63q56-2 71-13q16-10 43 5q12-3 20 3l76 3Z M580 80l79-4 18-5 20 1 23 5 54 2Z M891 50l36-8 28 5v5Z"/>
+    <path d="M777 98l48-1 29-4 8-6 28-6 60 3v16Z M630 114l72-4 22-6 21 6 51 3Z"/>
+   </g>
+   <g stroke="#5a3662" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M691 53q6-1 9 4q1-5 7-8M713 44q4 0 6 3q1-4 6-6M720 60q4-1 7 3q0-4 4-5"/></g>
+   <path fill="#c36891" d="M0 72L480 92l60 18 52-16 74 27 24-1 52 24 33 7 52-11 37-21 57-6 29-18V224H0Z"/>
+   <path fill="#784581" d="M0 80l460 11 70 52 49 2 21-10 77 32 89 18 77-24 56-24 51-9v83H0Z"/>
+   ${towers(553,187,19,'#82477d')}${towers(833,190,12,'#693873')}
+   <path fill="#56316b" d="M400 92l90 38 56 9 75 39 60 9 34 3-280 20Z"/>
+   <rect y="190" width="950" height="66" fill="url(#sl-water)"/>
+   ${many(105,i=>`<path d="M${444+pick(506)} ${191+pick(63)}h${4+pick(49)}" stroke="${i%2?'#ffe3ba':'#583684'}" opacity=".38"/>`)}
+   <g class="sl-spark" fill="none" stroke="#ffecad" stroke-linecap="round">${many(37,i=>`<path stroke-width="${i%3+1}" d="M${749+pick(52)} ${191+pick(64)}h${4+pick(51)}"/>`)}</g>
+   <path d="M310 94L950 141M310 122L950 145" stroke="#362452" stroke-width=".9"/>
+   ${many(6,i=>`<path d="M${356+i*123} 167v-61l9 6h-14" fill="none" stroke="#382657" stroke-width="2"/>`)}
+   <g class="sl-train"><use href="#sl-car" x="361" y="141"/><use href="#sl-car" x="475" y="141"/><use href="#sl-car" x="589" y="141"/><path d="M702 142q19-1 31 13v3h-31Z" fill="#201b40"/><path d="M710 145l10 1 6 5h-17Z" fill="#ffe7ac"/><path d="M729 153l63-7v15Z" fill="#ffe2a0" opacity=".26"/><circle cx="730" cy="154" r="2.5" fill="#fff9ce"/></g>
+   <path d="M0 159H950V174H0Z" fill="#231a46"/><path stroke="#ffbe7e" d="M0 161H950"/>
+   ${many(10,i=>`<path fill="url(#sl-arch)" d="M${195+i*78} 172h78v94h-7v-51a32 32 0 0 0-64 0v51h-7Z"/>`)}
+   <path d="M0 87L440 116l53 57 110 48 65 35H0ZM950 129l-47 28-32 55-69 44h148Z" fill="#221b4e"/>
+   ${many(20,i=>`<use href="#sl-tree" transform="translate(${389+i*12} ${86+i*6-pick(26)}) scale(${1.6-i*.04})" fill="#221b4e"/>`)}
+   ${many(12,i=>`<use href="#sl-tree" transform="translate(${863+i*9} ${167-i*7-pick(31)}) scale(${1+i*.12})" fill="#19183f"/>`)}
+   <path d="M950 166l-53 33-32 36-39 21h124ZM0 120l415 39 122 67 98 30H0Z" fill="#161635"/>
+  </svg>`;
+ }
+ // A floating paper desk calendar. Its date is the first upcoming payment in the strip.
+ function orbit(){
+  return `<svg class="sl-orbit" viewBox="0 0 300 220" aria-hidden="true">
+   <defs>
+    <linearGradient id="sl-sheet" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b6d7ff"/></linearGradient>
+    <linearGradient id="sl-binding" x2=".95" y2="1"><stop stop-color="#8cffe8"/><stop offset="1" stop-color="#11b8bd"/></linearGradient>
+    <linearGradient id="sl-silver" x2="1" y2=".35"><stop stop-color="#96acf8"/><stop offset=".35" stop-color="white"/><stop offset=".75" stop-color="#8095e7"/><stop offset="1" stop-color="#dee9ff"/></linearGradient>
+    <linearGradient id="sl-disc" x2=".3" y2="1"><stop stop-color="#c4a5ff"/><stop offset=".6" stop-color="#8059f0"/><stop offset="1" stop-color="#4c38c8"/></linearGradient>
+    <radialGradient id="sl-aura"><stop stop-color="#62edff" stop-opacity=".7"/><stop offset="1" stop-color="#73b6ff" stop-opacity="0"/></radialGradient>
+    <path id="sl-star" d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z" fill="#defbff"/>
+   </defs>
+   <ellipse cx="156" cy="114" rx="144" ry="105" fill="url(#sl-aura)"/>
+   <g transform="rotate(-22 150 106)" fill="none" stroke="#b7ecff">
+    <ellipse cx="150" cy="110" rx="136" ry="63" opacity=".55"/><ellipse cx="150" cy="110" rx="157" ry="77" opacity=".44" stroke-dasharray="1 6" stroke-width="2.4"/>
+    <circle cx="57" cy="64" r="4" fill="#fff"/><circle cx="246" cy="155" r="3" fill="#b0fff5"/>
+   </g>
+   <g class="sl-spark"><use href="#sl-star" x="217" y="28"/><use href="#sl-star" x="86" y="193"/><use href="#sl-star" x="82" y="49"/><use href="#sl-star" x="251" y="126"/></g>
+   <g class="sl-float"><g transform="rotate(11 146 115) skewY(-3) translate(0 6)">
+    <rect x="87" y="51" width="132" height="134" rx="24" fill="#565fc7"/>
+    <rect x="85" y="49" width="131" height="132" rx="22" fill="#a1bbff" stroke="#dcdfff"/>
+    <rect x="82" y="44" width="130" height="132" rx="22" fill="#718cda" stroke="#f5faff"/>
+    <rect x="79" y="40" width="130" height="131" rx="21" fill="url(#sl-sheet)" stroke="#fff" stroke-width="1.8"/>
+    <path d="M79 80V61Q79 40 100 40H188Q209 40 209 61V80Z" fill="url(#sl-binding)" stroke="#a4ffed"/>
+    ${[108,179].map(x=>`<circle cx="${x}" cy="58" r="9" fill="#227997"/><rect x="${x-5}" y="26" width="11" height="36" rx="6" fill="url(#sl-silver)"/>`).join('')}
+    <text id="slMonth" x="144" y="70" text-anchor="middle" font-size="16" font-weight="850" fill="#0d415c"></text>
+    <text id="slDate" x="144" y="148" text-anchor="middle" font-size="70" letter-spacing="-3" font-weight="800" fill="#252365"></text>
+   </g></g>
+   <g class="sl-notes"><g transform="translate(42 138) rotate(-13)"><circle r="26" cy="3" fill="#372283"/><circle r="26" fill="url(#sl-disc)" stroke="#d9bcff"/><path fill="white" d="M-6-10L12-13V7A6 5 0 1 1 8 2V-6L-3-4V11A6 5 0 1 1-6 6Z"/></g>
+   <g transform="translate(246 73) rotate(14)"><rect x="-24" y="-18" width="48" height="42" rx="14" fill="#ad4070"/><rect x="-24" y="-22" width="48" height="42" rx="14" fill="#ff847e" stroke="#ffdfbd"/><path d="M-5-10L10-1L-5 8Z" fill="#fff"/></g></g>
+   <g transform="translate(211 173) rotate(-10)"><circle cy="3" r="23" fill="#19749a"/><circle r="23" fill="url(#sl-binding)" stroke="#9cfff7"/><path d="M-13-5Q0-16 13-5M-8 1Q0-6 8 1M-2 7Q0 5 2 7" stroke="white" fill="none" stroke-linecap="round" stroke-width="4"/></g>
+  </svg>`;
+ }
+ const months=()=>at(['yan','fev','mar','apr','may','iyn','iyl','avq','sen','okt','noy','dek'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']);
+ const short=iso=>Number(iso.slice(-2))+' '+months()[dateOf(iso).getMonth()]+(iso.slice(0,4)!==today().slice(0,4)?' '+iso.slice(0,4):'');
+ const desc=iso=>iso===today()?at('Bu gün','Today'):iso===shiftDay(today(),-1)?at('Dünən','Yesterday'):short(iso);
+ const banner=(key,art,extra='')=>`<section id="sl${key}" class="sl-banner"><div class="sl-intro">${art}
+  <div class="sl-info"><span id="sl${key}Label"></span><strong id="sl${key}Sum"></strong><span id="sl${key}Meta"></span></div></div>${extra}</section>`;
+ ex.prepend(document.createRange().createContextualFragment(banner('History',coast())));
+ sub.prepend(document.createRange().createContextualFragment(banner('Bills',orbit(),`<div class="sl-days"><div><strong id="slDates"></strong><span id="slLegend"></span></div><div id="slGrid"></div></div>`)));
+ const filter=search.parentElement;
+ filter.insertAdjacentHTML('afterend','<div id="slStart"><p></p><button type="button" class="btn"></button></div>');
+ $('slStart').querySelector('button').onclick=()=>{go('dashboard');$('quickInput').focus({preventScroll:true});$('dayEntry').scrollIntoView({block:'center'})};
+ period.add(new Option('Son 7 gün','week'));period.add(new Option('Keçən ay','previous'));
+ filter.insertAdjacentHTML('afterend','<div class="sl-bar" id="slTools"><button id="slSort" type="button"></button><button id="slReset" type="button"></button></div>');
+ $('subRows').insertAdjacentHTML('beforebegin','<div id="slTabs"></div><div id="slResult" role="status"></div>');
+ $('snSubVisual').parentElement.nextElementSibling?.classList.add('sl-legacy-note');
+ $('snSubVisual').parentElement.insertAdjacentHTML('afterend','<p class="note" id="slHelp"></p>');
+ $('expenseCount').setAttribute('role','status');
+ const subNote=sub.querySelector('.grid2 .page-head p'),exNote=ex.querySelector('.card .page-head p');
+ const original=[subNote.textContent,exNote.textContent,search.placeholder];
+ let high=false;
+ function clearSearch(){
+  high=false;period.value='all';category.value='';search.value='';
+ }
+ function sync(){
+  const mode=active();
+  if(owner!==state||previousMode!==mode){
+   scope='all';owner=state;previousMode=mode;clearSearch();
+   ex.classList.remove('sl-new');sub.classList.remove('sl-new');
+   for(const id of ['slHistorySum','slHistoryMeta','slBillsSum','slBillsMeta','slDate','slMonth','slResult','slTabs','slGrid'])$(id).replaceChildren();
+  }
+  if(lastDay!==today()){lastDay=today();scope='all'}
+ }
+ function labels(){
+  const simple=active();
+  period.querySelector('[value=week]').textContent=at('Son 7 gün','Last 7 days');
+  period.querySelector('[value=previous]').textContent=at('Keçən ay','Last month');
+  for(const option of [...period.options].slice(2))option.hidden=!simple;
+  subNote.textContent=simple?at('Ödənişi etdikdən sonra qeyd et.','Log a payment after you pay it.'):snTr(original[0]);
+  exNote.textContent=simple?at('CSV-yə yalnız görünən qeydlər düşür.','CSV includes only the results shown.'):snTr(original[1]);
+  search.placeholder=simple?at('Ad, kateqoriya və ya məbləğ','Name, category or amount'):snTr(original[2]);
+  search.setAttribute('aria-label',search.placeholder);
+  period.setAttribute('aria-label',simple?at('Dövr','Date range'):at('Ay','Month'));
+  $('slHelp').textContent=at('Təqvim hər abunəliyin növbəti tarixini göstərir. Gecikənlər 14 günlük cəmə daxil deyil. “Qeyd et” ödənişi xərc kimi saxlayır. Kartdan pul çıxılmır.','The calendar shows each subscription’s next date. Overdue items are separate from the 14-day total. Log records an expense. No money is taken from your card.');
+  $('slReset').textContent=at('Təmizlə','Clear filters');
+  $('slBillsLabel').textContent=at('Növbəti 14 gün','Next 14 days');
+  $('slLegend').textContent=at('Ödəniş günü','Payment day');
+ }
+ // Use integer cents for an exact amount. Names can still include digits.
+ function results(){
+  const raw=search.value.trim(),q=normalize(raw),cat=category.value,t=today(),m=t.slice(0,7);
+  const prev=shiftDay(m+'-01',-1).slice(0,7),week=shiftDay(t,-6);
+  const amt=raw.match(/^(?:₼\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:₼|azn|manat)?$/iu);
+  const amount=amt?cents(amt[1].replace(',','.')):null;
+  const list=sorted(state.expenses).filter(x=>{
+   if(cat&&cat!==x.category)return false;
+   if(period.value==='week'&&(x.date<week||x.date>t))return false;
+   if(period.value==='current'&&x.date.slice(0,7)!==m)return false;
+   if(period.value==='previous'&&x.date.slice(0,7)!==prev)return false;
+   if(amt)return amount===cents(x.amount);
+   const c=CATS[x.category].name;
+   return !q||normalize(x.name+' '+c+' '+snTr(c)).includes(q);
+  });
+  return high?list.sort((a,b)=>cents(b.amount)-cents(a.amount)):list;
+ }
+ function edits(x,kind){
+  const label=kind==='exp'?at('Xərci','expense'):at('Abunəliyi','subscription');
+  return ['edit','del'].map((op,i)=>{
+   const action=at(label+(i?' sil':' düzəlt'),(i?'Delete ':'Edit ')+label);
+   return `<button type="button" class="icon-btn" data-${op}-${kind}="${esc(x.id)}" aria-label="${action} · ${esc(x.name)}">${icon(i?'trash':'edit')}</button>`;
+  }).join('');
+ }
+ function total(id,value){
+  const el=$(id);el.textContent=value;
+  el.classList.toggle('sl-wide',value.length>9&&value.length<=12);
+  el.classList.toggle('sl-huge',value.length>12);
+ }
+ function expenses(){
+  ex.classList.toggle('sl-new',!state.expenses.length);
+  $('slStart').querySelector('p').textContent=at('İlk xərcini yaz. Məsələn, “Kofe 4 manat”.','Try a short entry like “Coffee 4 AZN”.');
+  $('slStart').querySelector('button').textContent=at('İlk xərci əlavə et','Add first expense');
+  const xs=results(), filtered=!!(search.value.trim()||category.value||period.value!=='all');
+  const amt=money(sum(xs)), n=xs.length;
+  $('slHistoryLabel').textContent=filtered?at('Seçilmiş xərclər','Matching expenses'):at('Ümumi xərc','Total spent');
+  total('slHistorySum',amt);
+  $('slHistoryMeta').textContent=n+at(' qeyd',' record'+(n===1?'':'s'))+'  ·  '+snTr(period.selectedOptions[0].textContent);
+  $('slSort').innerHTML=`<svg width="16" height="16" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h9M2 9h6M2 14h3M14 4v11l-3-3m3 3 3-3"/></svg>${at('Əvvəlcə böyük məbləğlər','Largest first')}`;
+  $('slSort').setAttribute('aria-pressed',String(high));$('slReset').hidden=!filtered&&!high;
+  $('csvBtn').disabled=!n;$('csvBtn').title=at('Nəticələri CSV kimi yüklə','Download results as CSV');
+  const daily=new Map();
+  if(!high)for(const x of xs)daily.set(x.date,(daily.get(x.date)||0)+cents(x.amount));
+  $('expenseRows').innerHTML=xs.map((x,i)=>{
+   const c=CATS[x.category],start=!high&&xs[i-1]?.date!==x.date;
+   const head=start?`<div class="sl-group"><span>${desc(x.date)}${[today(),shiftDay(today(),-1)].includes(x.date)?' · '+short(x.date):''}</span><b>${money(daily.get(x.date)/100)}</b></div>`:'';
+   return `${head}<div class="row"><div class="row-icon" style="background:${c.color}22">${c.emoji}</div><div class="row-main"><b title="${esc(x.name)}">${esc(x.name)}</b><small>${esc(snTr(c.name))}${high?' · '+short(x.date):''}</small></div><div class="row-amount">−${money(x.amount)}</div><div class="row-actions">${edits(x,'exp')}</div></div>`;
+  }).join('')||empty(filtered?at('Uyğun xərc tapılmadı.','No matching expenses.'):at('Hələ xərc qeydi yoxdur.','No expenses yet.'));
+  $('expenseCount').textContent=`${n}${at(' qeyd · Cəmi ',' records · Total ')}${amt}`;
+ }
+ $('slReset').onclick=()=>{clearSearch();expenses();search.focus()};
+ $('slSort').onclick=()=>{high=!high;expenses()};
+ function bill(x,paid){
+  const date=paid?x.date:x.next,days=diff(date,today());
+  const status=paid?at('Ödənilib','Paid'):days<0?at('Gecikib','Overdue'):days===0?at('Bu gün','Today'):days===1?at('Sabah','Tomorrow'):at(days+' gün sonra','In '+days+' days');
+  const id=esc(x.id),name=esc(x.name);
+  const tone=[...x.name].reduce((a,b)=>a+b.codePointAt(0),0)%5;
+  const badge=esc(Array.from(x.name.trim())[0].toLocaleUpperCase(at('az','en')));
+  return `<div class="row sl-bill" data-status="${paid?'paid':days<0?'late':days===0?'today':'soon'}">
+   <div class="sl-mark sl-m${tone}" aria-hidden="true">${paid?icon('check'):badge}</div><div class="row-main"><b title="${name}">${name}</b>
+   <small><em>${status}</em> · ${short(date)}</small></div>
+   <div class="row-amount">${money(x.amount)}</div>
+   ${paid?'':`<div class="row-actions"><button class="sl-pay" data-pay-sub="${id}" aria-label="${at('Ödənişi qeyd et','Log payment')} · ${name}">${at('Qeyd et','Log')}</button>${edits(x,'sub')}</div>`}</div>`;
+ }
+ function bills(){
+  const t=today(),end=shiftDay(t,13),all=dueSubs();
+  const upcoming=all.filter(x=>x.next>=t&&x.next<=end),late=all.filter(x=>x.next<t);
+  const paid=sorted(state.expenses.filter(x=>x.subId&&x.period&&x.date.slice(0,7)===month()&&x.date<=t));
+  sub.classList.toggle('sl-new',!all.length&&!paid.length);
+  const byDate=new Map();
+  for(const s of upcoming){if(!byDate.has(s.next))byDate.set(s.next,[]);byDate.get(s.next).push(s)}
+  const tabs=[['all',at('Hamısı','All'),all],['soon',at('14 gün','14 days'),upcoming],['late',at('Gecikən','Overdue'),late],['paid',at('Ödənilib','Paid'),paid]];
+  if(!all.length&&!paid.length)scope='all';
+  const selected=byDate.get(scope),chosen=tabs.find(([key])=>key===scope);
+  if(!selected&&!chosen)scope='all';
+  const list=selected||chosen?.[2]||all;
+  const first=selected?.[0]||upcoming[0];
+  total('slBillsSum',money(sum(upcoming)));
+  $('slBillsMeta').textContent=!all.length&&!paid.length?at('İlk abunəliyini əlavə et','Add your first subscription'):selected?short(scope)+' · '+money(sum(selected)):upcoming.length?at(upcoming.length+' ödəniş',upcoming.length+' payment'+(upcoming.length===1?'':'s'))+' · '+at('ilk ','first ')+short(upcoming[0].next):at('Planlı ödəniş yoxdur','No payments scheduled');
+  $('slMonth').textContent=first?months()[dateOf(first.next).getMonth()].toLocaleUpperCase(at('az','en')):'';
+  $('slDate').textContent=first?Number(first.next.slice(-2)):!all.length&&!paid.length?'+':'✓';
+  $('slDates').textContent=short(t)+' – '+short(end);
+  const weeks=at(['B','B.e.','Ç.a.','Ç','C.a.','C','Ş'],['Su','Mo','Tu','We','Th','Fr','Sa']);
+  $('slGrid').innerHTML=many(14,i=>{
+   const day=shiftDay(t,i),due=byDate.get(day),d=dateOf(day);
+   const label=short(day)+' · '+(due?money(sum(due)):at('Ödəniş yoxdur','No payments'));
+   return `<button type="button" data-day="${day}" ${!i?'aria-current="date"':''} ${due?'':'disabled'} aria-pressed="${scope===day}" title="${label}" aria-label="${label}"><small>${weeks[d.getDay()]}</small>${d.getDate()}<i></i></button>`;
+  });
+  $('slTabs').innerHTML=tabs.map(([key,title,xs])=>`<button type="button" data-scope="${key}" aria-pressed="${scope===key}">${title}${key==='late'&&xs.length?' · '+xs.length:''}</button>`).join('');
+  const caption=selected?short(scope):scope==='paid'?at('Bu ay ödənilib','Paid this month'):chosen?.[1];
+  $('slTabs').classList.toggle('sl-overdue',late.length>0);
+  $('slResult').hidden=scope==='all';
+  $('slResult').textContent=caption+' · '+money(sum(list));
+  $('subRows').innerHTML=list.map(x=>bill(x,scope==='paid')).join('')||empty(scope==='paid'?at('Bu ay ödəniş qeyd edilməyib.','No payments logged this month.'):scope==='late'?at('Gecikən ödəniş yoxdur.','No overdue payments.'):scope==='soon'?at('14 gün ərzində ödəniş yoxdur.','No payments in the next 14 days.'):at('İlk abunəliyini əlavə et.','Add your first subscription.'));
+ }
+ for(const id of ['slGrid','slTabs'])$(id).onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const value=b.dataset.day||b.dataset.scope;
+  scope=value===scope?'all':value;bills();
+  $(id).querySelector(`[${b.dataset.day?'data-day':'data-scope'}="${value}"]`)?.focus({preventScroll:true});
+ };
+ const language=snSetLanguage;
+ snSetLanguage=lang=>{
+  language(lang);labels();
+  if(active()&&view==='expenses')expenses();
+  if(active()&&view==='subscriptions')bills();
+ };
+ labels();
+ return {active,expenses,bills,results,prepare(){
+  const changed=previousMode!==active();sync();
+  if(changed){labels();$('csvBtn').disabled=false;$('csvBtn').title=''}
+ }};
 })();
 
 render();snStudioActivate(document.getElementById('view-dashboard'));if(storageOK)save();if(!storageOK)toast('Yerli yaddaş əlçatan deyil.',true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
