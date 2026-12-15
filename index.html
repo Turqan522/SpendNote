@@ -396,22 +396,18 @@ html[lang=az] .coast-more summary [lang=en],html[lang=en] .coast-more summary [l
 #snNav button.active{background:#d9ddff;color:#242b54}
 @media(max-width:620px){#view-dashboard .hero .coast{height:136px}#view-dashboard .hero.aurora-hero>.aurora-scrim{background:linear-gradient(0deg,#121d43 41%,transparent 49%),linear-gradient(90deg,#111c42 0%,#171d49c9 32%,transparent 72%)}}
 
-/* Everyday view. The full workspace and secondary screens use the existing app. */
+/* Daily budget and purchase preview */
 :root{--day-accent:#5145bf;--day-pale:#eeecff;--day-ink:#393477}
 html[data-sn-theme=dark]{--day-pale:#31315a;--day-ink:#dedaff}
-html[lang=en] :is(#dayMode,#dayNav,#dayEntry,#daySetup) [lang=az],
-html[lang=az] :is(#dayMode,#dayNav,#dayEntry,#daySetup) [lang=en],
+html[lang=en] :is(.prism-dock,#dayNav,#dayEntry,#daySetup,.focus-ui) [lang=az],
+html[lang=az] :is(.prism-dock,#dayNav,#dayEntry,#daySetup,.focus-ui) [lang=en],
 html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 .day-simple :is(#snNav,#snMobileMenu,.lumen-routebar,.footer,.aurora-trail),
 .day-simple #view-dashboard>:not(.hero,.dayLists,#dayEntry),
 .day-simple #view-dashboard .hero :is(.sn-hero-copy,.sn-motion),
 .day-simple :is(#view-expenses,#view-subscriptions,#view-settings,#view-analytics)>:is(.hero,.aurora-outline),
-.day-simple #view-settings>.card:last-child,
 .day-simple .main:has(#view-dashboard:not([hidden])) #newExpense,
 .day-simple .top #prismFind{display:none!important}
-#dayMode{display:flex;align-items:center;gap:3px;padding:4px;border-radius:13px;border:1px solid #ffffff24;background:#08122e54;flex:none;margin:0 4px 16px}
-#dayMode button{flex:1;padding:9px 8px;font-size:13px;color:#d3d9ee;font-weight:650;border-radius:9px;background:transparent}
-#dayMode button[aria-pressed=true]{background:#f2f3ff;color:#292650;box-shadow:0 4px 9px #060d2629}
 .day-simple .sidebar{background:linear-gradient(167deg,#22284f,#151e3c 48%,#16213c);padding-inline:19px}
 .day-simple .sidebar .brand{margin-bottom:25px;padding:6px 4px;font-size:24px}
 .day-simple .brand small{display:none}
@@ -420,7 +416,6 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 #dayNav button:hover{background:#ffffff16}
 #dayNav button[aria-current=page]{color:#282955;background:#e0e1ff;font-weight:700}
 #dayNav .icon{width:20px;height:20px}
-#dayNav #dayMore{border:1px solid #ffffff2e;margin-top:17px}
 .day-simple .main{max-width:1250px;margin-inline:auto;width:100%;padding:26px clamp(18px,3.3vw,56px) 45px}
 .day-simple .main .top{border:0;padding:0;margin-bottom:20px;align-items:center}
 .day-simple .top h1{font-size:clamp(24px,2vw,30px);letter-spacing:-1px}
@@ -490,12 +485,9 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 .day-simple :is(button,input,select):focus-visible{outline:3px solid #918bf2;outline-offset:2px}
 @media(max-width:1050px){.day-simple #view-dashboard .hero .coast{width:95%}#daySummary{width:53%}.day-simple .main{padding:20px}.day-simple #view-dashboard .dayLists{gap:13px}.day-simple #view-dashboard .dayLists>.card{padding:15px}}
 @media(max-width:850px){
- #dayMode{position:absolute;right:120px;top:6px;margin:0;border-radius:11px;gap:1px;padding:2px}
- #dayMode button{font-size:12px;padding:6px 10px;min-height:30px}
  .sidebar .brand small{display:none}
  .day-simple .sidebar{min-height:55px;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
  .day-simple .sidebar .brand{margin:0;padding:0;font-size:19px}
- .day-simple #dayMode{position:static}
  #dayNav{display:none}
  .day-simple .main{padding:16px 14px calc(90px + env(safe-area-inset-bottom,0px))}
  .day-simple .main .top{flex-direction:row;flex-wrap:nowrap;align-items:center;margin-bottom:13px}
@@ -541,8 +533,6 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 @media(max-width:395px){
  html:not(.day-simple) .sidebar .brand{font-size:15px;gap:5px;padding-right:0}
  html:not(.day-simple) .sidebar .logo{display:none}
- html:not(.day-simple) #dayMode{right:111px}
- html:not(.day-simple) #dayMode button{padding-inline:6px}
  #view-dashboard #dayEntry .examples button{font-size:11px;padding-inline:8px}
  #daySummary h2{font-size:20px}
  .day-presets button,.day-presets #snTryDemo{font-size:11px}
@@ -555,7 +545,6 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 @media(max-width:850px){
  .day-simple .shell .sidebar{flex-direction:row;flex-wrap:nowrap}
  .day-simple .shell .sidebar .brand{width:auto;flex:0 1 auto}
- .day-simple .shell .sidebar #dayMode{margin-left:auto}
 }
 #dayLimit{color-scheme:light;background:white!important;color:#232447!important}
 html[lang=az] #dayFromReport [lang=en],html[lang=en] #dayFromReport [lang=az],
@@ -565,7 +554,61 @@ html:not(.day-simple.day-unset) #dayFromReport,
 #dayFromReport{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.day-track i{animation:none}}
 
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body>
+
+.day-simple :is(#view-intelligence,#view-alerts,#view-receipts) > :is(.hero,.aurora-outline),.day-simple .side-bottom,.day-simple .nav-label,.day-simple #newExpense,.day-simple #infinityAi,.day-simple .focus-chat>.card-title .tag,.day-simple #view-settings>#aurora-jump-settings-3{display:none!important}
+#dayNav .prism-add{background:#a9f2db;color:#162247}
+.day-simple .sidebar .brand{margin-bottom:24px}
+#dayMath{margin:11px 0 0;color:#e4e6fe;font-size:13px}
+#dayMath summary,#otherTools summary,#moreAnalysis summary,#focusGoals summary{cursor:pointer;font-weight:650}
+#dayMath p{font-size:13px;color:white;margin:8px 0}
+#tryBuy{display:flex;justify-content:center;align-items:center;gap:8px;background:#d7faef;color:#142841;padding:10px 15px;border-radius:13px;font-size:14px;font-weight:700;min-height:42px;margin-top:15px}
+#tryBuy .icon,#focusReceipt .icon{width:17px;height:17px}
+#tryBuy .icon:last-child{margin-left:auto}
+#focusReceipt{background:none;color:var(--day-ink);display:flex;align-items:center;gap:4px;font-size:13px;font-weight:650;padding:6px 0}
+#dayEntry .day-head{gap:14px;flex-wrap:wrap}
+#dayEntry .day-head h2{margin-right:auto}
+#purchase h2,#trend h2{margin:0 0 15px;font-size:20px}
+#pricePanel label{font-size:13px;font-weight:600}
+.price-line,#focusLinks,#focusTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#focusLinks{margin-bottom:14px}
+.price-line{margin:7px 0 18px}
+.price-line input{font-size:22px;flex:1;width:100%;min-width:92px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--bg);padding:10px 12px}
+.price-line button,#focusLinks button,#focusTools button{border:1px solid var(--line);padding:10px 13px;border-radius:12px;min-height:42px;color:var(--day-ink);background:var(--paper);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.price-line button:hover,#focusLinks button:hover,#focusTools button:hover{box-shadow:inset 0 0 0 2px #8275d5}
+#comparison>div{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#comparison .pace b{color:var(--day-ink);font-size:17px}
+.verdict{background:#def8ec;color:#114e42;padding:12px;border-radius:12px;font-weight:650}
+.verdict.short{background:#ffeadc;color:#852d17}
+#view-intelligence .focus-single{display:block}
+#view-intelligence .focus-chat{min-width:0}
+#view-intelligence .chat-log{height:auto;min-height:72px;max-height:265px}
+#purchase,#trend{margin-bottom:16px}
+#otherTools,#moreAnalysis,#focusGoals{margin-top:16px}
+:is(#otherTools,#moreAnalysis,#focusGoals) summary{font-size:16px}
+:is(#otherTools,#moreAnalysis,#focusGoals)[open] summary{margin-bottom:16px}
+#moreAnalysis>.card{margin-bottom:16px}
+@media(max-width:850px){
+.day-simple .sidebar .brand{margin:0}
+#tryBuy{width:100%;margin-top:11px}
+#focusLinks button,.price-line button{font-size:12px;padding:8px}
+#focusLinks{gap:5px}
+#focusLinks button .icon{width:14px}
+.day-simple #dayBalance>strong{margin-bottom:27px}
+.day-simple #dayBalance .day-values b{font-size:13px}
+}
+@media(max-width:370px){#dayEntry .day-head{gap:7px}#dayEntry .day-head h2{font-size:15px}#dayManual,#focusReceipt{font-size:12px}.price-line{gap:4px}.price-line button{padding:6px}.day-simple #dayBalance .day-values b{font-size:12px}}
+#snFull,#snSimple{display:flex;align-items:center;justify-content:center;gap:8px;color:#d5d9ef;background:transparent;font-weight:600;font-size:13px;border-radius:12px;padding:12px}
+#snFull{margin-top:auto;justify-content:flex-start}
+#snFull:hover,#snSimple:hover{background:#ffffff19}
+#snSimple{border:1px solid #ffffff38;margin-bottom:12px}
+html:not(.day-simple) :is(#focusLinks,#purchase,#trend,#focusGoals,#otherTools,#moreAnalysis,#snFull),.day-simple #snSimple{display:none!important}
+@media(max-width:850px){.day-simple #snFull{display:none}#snSimple{position:absolute;right:103px;top:7px;padding:6px;min-height:34px;max-width:36vw;font-size:11px}}
+#recordPrice{margin-top:10px}
+#mobileAlerts{display:none}
+@media(max-width:850px){.day-simple #mobileAlerts{display:grid;place-items:center;background:#ffffff14;color:white;width:40px;height:40px;border-radius:13px;margin-left:auto}}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 012-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 01-2 2H3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 3 5-7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2m-7 9v3m-3 0h6"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8V5l13-3v3m5 6h-6a2 2 0 000 4h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1 12-12-3-3L5 16zM14 7l3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol></svg>
 <div class="shell"><aside class="sidebar"><div class="brand"><div class="logo"><svg class="icon"><use href="#i-logo"/></svg></div><div>SpendNote<small>SMART FINANCE</small></div></div><button class="sn-mobile-menu" id="snMobileMenu" type="button" aria-controls="snNav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Bölmələr</button><div class="nav-label">İDARƏETMƏ</div><nav class="nav" id="snNav" aria-label="Menyu"><div class="sn-nav-group" role="group" aria-label="GÜNDƏLİK İDARƏETMƏ"><div class="sn-nav-group-label" aria-hidden="true">GÜNDƏLİK İDARƏETMƏ</div><button data-view="dashboard" class="active" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>İcmal</button><button data-view="expenses"><svg class="icon"><use href="#i-list"/></svg>Xərclər</button><button data-view="subscriptions"><svg class="icon"><use href="#i-repeat"/></svg>Abunəliklər</button><button class="v4nav" data-view="receipts"><svg class="icon"><use href="#i-list"/></svg>Çeklər</button></div><div class="sn-nav-group" role="group" aria-label="PLAN VƏ QƏNAƏT"><div class="sn-nav-group-label" aria-hidden="true">PLAN VƏ QƏNAƏT</div><button class="v5nav" data-view="action"><svg class="icon"><use href="#i-spark"/></svg>Qənaət Lab</button><button class="v3nav" data-view="planner"><svg class="icon"><use href="#i-wallet"/></svg>Planlayıcı</button><button class="v4nav" data-view="life"><svg class="icon"><use href="#i-wallet"/></svg>Həyat planı</button><button class="v4nav" data-view="habits"><svg class="icon"><use href="#i-chart"/></svg>Vərdişlər</button></div><div class="sn-nav-group" role="group" aria-label="AĞILLI ANALİTİKA"><div class="sn-nav-group-label" aria-hidden="true">AĞILLI ANALİTİKA</div><button data-view="intelligence"><svg class="icon"><use href="#i-spark"/></svg>AI Copilot</button><button class="v4nav" data-view="future"><svg class="icon"><use href="#i-spark"/></svg>AI Gələcək</button><button data-view="analytics"><svg class="icon"><use href="#i-chart"/></svg>Analitika</button></div><div class="sn-nav-group" role="group" aria-label="TƏNZİMLƏMƏ"><div class="sn-nav-group-label" aria-hidden="true">TƏNZİMLƏMƏ</div><button data-view="alerts"><svg class="icon"><use href="#i-bell"/></svg>Bildirişlər</button><button class="v4nav" data-view="connect"><svg class="icon"><use href="#i-settings"/></svg>Bağlantılar</button><button data-view="settings"><svg class="icon"><use href="#i-settings"/></svg>Ayarlar</button></div></nav><div class="side-bottom"><div class="side-card"><strong>✦ SpendNote Intelligence</strong><p>Xərclərini anla, sabahını planla. Kiçik addımlar böyük fərq yaradır.</p></div><div class="side-footer">SpendNote · 7.2 · AZN</div></div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow"><span class="mobile-brand">SpendNote · </span><span id="dateLabel"></span></div><h1 id="pageTitle">Büdcə icmalı</h1></div><div class="top-actions"><span class="pill" id="monthLabel"></span><button class="btn" id="newExpense"><svg class="icon"><use href="#i-plus"/></svg> Yeni xərc</button><button id="v3Theme" class="btn alt v3toggle" type="button" aria-label="Qaranlıq rejim">☾</button><div class="avatar" aria-hidden="true">S</div></div></header><div class="demo-banner" id="demoBanner" hidden><span>Nümunə büdcə</span><button id="clearDemo">Öz büdcəmlə başla</button></div>
@@ -1543,7 +1586,7 @@ prismDialog.addEventListener('close',()=>{if(prismReturn?.isConnected&&document.
 prismDialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();prismDialog.close();return;}if(!prismRows.length)return;if(e.target===$('prismQuery')&&['ArrowDown','ArrowUp','Enter'].includes(e.key)){e.preventDefault();if(e.key==='Enter'){prismRows[prismIndex]?.click();return;}prismIndex=(prismIndex+(e.key==='ArrowDown'?1:-1)+prismRows.length)%prismRows.length;prismRows.forEach((b,i)=>b.classList.toggle('prism-current',i===prismIndex));prismRows[prismIndex].scrollIntoView({block:'nearest'});}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!e.altKey&&!document.querySelector('dialog[open]')){e.preventDefault();prismOpenSearch();}});
 const prismDock=document.createElement('nav');prismDock.className='prism-dock';prismDock.setAttribute('aria-label','Mobil sürətli naviqasiya');prismDock.innerHTML=[['dashboard','home','İcmal'],['expenses','list','Xərclər'],['add','plus','Yeni xərc'],['action','wallet','Qənaət'],['more','spark','Alətlər']].map(([key,icon,label])=>'<button type="button" data-prism-dock="'+key+'" '+(key==='add'?'class="prism-add"':'')+'>'+prismIcon(icon)+'<span>'+label+'</span></button>').join('');document.body.append(prismDock);
-prismDock.addEventListener('click',e=>{const b=e.target.closest('[data-prism-dock]');if(!b)return;const key=b.dataset.prismDock;if(key==='add')$('newExpense').click();else if(key==='more')prismOpenSearch();else if(view!==key)go(key);});
+prismDock.addEventListener('click',e=>{const b=e.target.closest('[data-prism-dock]');if(!b)return;const key=b.dataset.prismDock;if(key==='add'){if(document.documentElement.classList.contains('day-simple'))$('dayNav').querySelector('[data-go=add]').click();else $('newExpense').click();}else if(key==='more')prismOpenSearch();else if(view!==key)go(key);});
 function prismDockState(key){prismDock.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.prismDock===key?'page':'false'));}
 for(const hero of document.querySelectorAll('.aurora-hero')){const light=document.createElement('div');light.className='prism-light';light.setAttribute('aria-hidden','true');const paths=Array.from({length:5},(_,i)=>'<path class="prism-ribbon" style="--prism-delay:'+(i*110)+'ms" d="M0 '+(210+i*16)+' C300 '+(220-i*11)+' 410 '+(30+i*20)+' 665 '+(110+i*18)+' S900 '+(12+i*13)+' 1200 '+(76+i*13)+'"/>').join('');light.innerHTML='<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" focusable="false">'+paths+'<path class="prism-beam" d="M0 242 C300 210 410 70 665 146 S900 38 1200 102"/></svg>';hero.prepend(light);}
 const prismDashboard=$('view-dashboard');const prismCharts=prismDashboard.querySelector('.sn-dashboard-visuals');if(prismCharts)prismCharts.insertAdjacentElement('afterend',auroraFlow);
@@ -3330,7 +3373,7 @@ render=()=>{
  });
 };
 
-/* The everyday view reuses the same state, account, forms and history as Full. */
+/* Everyday budget and purchase preview. No separate data store. */
 (()=>{
  const root=document.documentElement,side=document.querySelector('.sidebar');
  const ui=(parent,tag,id,markup='',first=false)=>{
@@ -3339,36 +3382,30 @@ render=()=>{
   return el;
  };
  const both=(az,en)=>`<span lang="az">${az}</span><span lang="en">${en}</span>`;
- const key='spendnote.display.v1';
  let simple=true;
- try{simple=localStorage.getItem(key)!=='full';}catch{}
- const mode=ui(side,'div','dayMode',`<button id="snSimple" type="button">${both('Sadə','Simple')}</button><button id="snFull" type="button">${both('Tam','Full')}</button>`);
- $('snNav').before(mode);
+ const legacyDock=prismDock.innerHTML;
  const primary=ui(side,'nav','dayNav');
- const routes=[['dashboard','home','İcmal','Overview'],['expenses','list','Xərclər','Expenses'],['subscriptions','repeat','Abunəliklər','Subscriptions'],['analytics','chart','Hesabat','Reports'],['settings','settings','Ayarlar','Settings']];
- primary.innerHTML=routes.map(([id,symbol,az,en])=>`<button data-go="${id}">${icon(symbol)}${both(az,en)}</button>`).join('')+
- `<button id="dayMore">${icon('spark')}${both('Bütün alətlər','All tools')}</button>`;
- $('dayMore').onclick=prismOpenSearch;
+ const routes=[['dashboard','home','İcmal','Home'],['analytics','chart','Hesabat','Report'],['add','plus','Əlavə et','Add'],['intelligence','spark','Köməkçi','Assistant'],['settings','settings','Profil','Profile']];
+ const navButton=([id,symbol,az,en],mobile)=>`<button type="button" ${mobile?'data-prism-dock':'data-go'}="${id}" class="${id==='add'?'prism-add':''}">${icon(symbol)}${both(az,en)}</button>`;
+ primary.innerHTML=routes.map(r=>navButton(r,false)).join('');
+ prismDock.innerHTML=routes.map(r=>navButton(r,true)).join('');
+ function focusEntry(){go('dashboard');$('quickInput').focus({preventScroll:true});entry.scrollIntoView({block:'center'});}
+ primary.querySelector('[data-go=add]').onclick=e=>{e.stopPropagation();focusEntry();};
  const top=document.querySelector('.top-actions');
  const preferences=ui(top,'button','dayPrefs',icon('settings'));
  preferences.type='button';preferences.setAttribute('aria-expanded','false');
  const prefs=ui(top,'div','dayOptions');prefs.hidden=true;preferences.setAttribute('aria-controls',prefs.id);
  const options=[$('snLanguage'),$('v3Theme'),$('auroraMotionToggle')];
- const slots=options.map(el=>{const anchor=document.createComment('original location');el.before(anchor);return anchor;});
  function closePrefs(){prefs.hidden=true;preferences.setAttribute('aria-expanded','false');}
  preferences.onclick=()=>{prefs.hidden=!prefs.hidden;preferences.setAttribute('aria-expanded',String(!prefs.hidden));};
  document.addEventListener('click',e=>{if(!prefs.contains(e.target)&&!preferences.contains(e.target))closePrefs();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prefs.hidden){closePrefs();preferences.focus();}});
- const subDock=prismDock.querySelector('[data-prism-dock=action]');
- const dockMarkup=subDock.innerHTML;
- subDock.addEventListener('click',e=>{if(simple){e.stopPropagation();go('subscriptions');}});
- // Keep the original illustration and expense form. Move only their visible positions.
  const hero=coastHome.querySelector('.hero'),copy=hero.querySelector('.sn-hero-copy');
  const summary=ui(hero,'div','daySummary');
  const entry=ui(coastHome,'section','dayEntry',`<div class="day-head"><h2>${both('Xərc əlavə et','Add an expense')}</h2><button id="dayManual">${icon('edit')}${both('Əllə yaz','Enter manually')}</button></div>`);
  hero.after(entry);
  const quick=$('quickForm'),chips=copy.querySelector('.examples'),check=quick.querySelector('[type=submit]');
- const oldCheck=check.innerHTML,defaults=chips.innerHTML;
+
  const startFromReport=ui($('forecast').parentElement,'button','dayFromReport',both('Büdcəni təyin et','Set your budget'));
  startFromReport.className='btn';startFromReport.onclick=()=>{go('dashboard');amount.focus();};
  const hint=ui(entry,'div','dayHint');hint.setAttribute('aria-live','polite');
@@ -3394,15 +3431,15 @@ render=()=>{
    $('daySpent').textContent=used?at('Bu ay xərcləmisən','Spent this month')+' · '+money(used):'';
    return;
   }
-  const m=metrics(),used=m.used,left=m.remaining,over=left<0;
-  const pct=Math.min(100,Math.round(100*used/state.budget));
-  const planned=sum(m.xs.filter(x=>x.date>today()));
-  balance.innerHTML=`<div class="day-balance-title">${over?at('Büdcədən artıq','Over budget'):at('Bu ay qalıb','Left this month')}
+  const m=metrics(),{free,days,pace}=dailyPlan(m),over=free<0;
+  const open=$('dayMath')?.open;
+  balance.innerHTML=`<div class="day-balance-title">${over?at('Büdcə çatışmazlığı','Budget shortfall'):at('Gündəlik büdcə','Daily budget')}
    <button id="dayEdit">${icon('edit')}${at('Dəyiş','Edit')}</button></div>
-   <strong>${money(Math.abs(left))}</strong>
-   <div class="day-track" aria-hidden="true"><i style="width:${pct}%;background:${over?'#ff9878':'#90eccf'}"></i></div>
-   <div class="day-values"><span>${at('Xərclər','Expenses')} <b>${money(used)}</b></span><span>${at('Büdcə','Budget')} <b>${money(state.budget)}</b></span></div>
-   ${planned?'<small>'+at('Gələcək tarixli xərclər də daxildir','Includes future expenses')+' · '+money(planned)+'</small>':''}`;
+   <strong>${money(over?-free/100:pace/100)}</strong>
+   <div class="day-track" aria-hidden="true"><i style="width:${Math.min(100,100*(m.used+m.up)/state.budget)}%;background:${over?'#ff9878':'#90eccf'}"></i></div>
+   <div class="day-values"><span>${at('Aylıq büdcə','Budget')} <b>${money(state.budget)}</b></span><span>${at('Qeyd edilib','Recorded')} <b>${money(m.used)}</b></span><span>${at('Ödəniləcək','Bills due')} <b>${money(m.up)}</b></span></div>
+   <details id="dayMath" ${open?'open':''}><summary>${over?at('Necə hesablanır?','How is this calculated?'):money(free/100)+at(' qalıb · ',' left · ')+days+at(' gün',' days')}</summary>
+   <p>${at('Büdcədən bu aya yazılan bütün xərclər və ayın sonunadək ödənilməli abunəliklər çıxılır. Müsbət qalıq bu gün daxil qalan günlərə bölünür. Yalnız qeydlərinə əsaslanır.','The budget excludes all entries dated this month and unpaid subscriptions due through month-end. A positive balance is divided over the days left, including today. Based only on your entries.')}</p></details>`;
   $('dayEdit').onclick=()=>$('snBudgetEdit').click();
  }
  setup.addEventListener('click',e=>{
@@ -3498,50 +3535,163 @@ render=()=>{
   },{once:true});
  },true);
  const oldLanguage=snSetLanguage,oldRender=render;
+ // All arithmetic is in qəpik. Never round an allowance up.
+ function dailyPlan(m,price=0){
+  const days=m.total-m.elapsed+1;
+  const free=cents(m.remaining)-cents(m.up)-price;
+  return {days,free,pace:Math.floor(Math.max(0,free)/days)};
+ }
+ root.classList.add('day-simple');
+ closePrefs();snSetMobileMenu(false);
+ const slots=options.map(el=>{const anchor=document.createComment('control');el.before(anchor);return anchor;});
+ const examples=chips.innerHTML,originalCheck=check.innerHTML;
+ entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
+ const receipt=ui(entry.querySelector('.day-head'),'button','focusReceipt',icon('list')+both('Çek','Receipt'));
+ receipt.dataset.go='receipts';
+ const alerts=ui(side,"button","mobileAlerts",icon("bell"));alerts.dataset.go="alerts";
+ const tryBuy=ui(summary,'button','tryBuy',icon('spark')+both('Bunu ala bilərəm?','Can I afford it?')+icon('arrow'));
+ tryBuy.className='focus-ui';
+ tryBuy.onclick=()=>{go('intelligence');$('priceNow').focus({preventScroll:true});};
+ const assistant=$('view-intelligence');
+ const purchase=ui(assistant,'section','purchase',`
+  <h2>${both('Bunu ala bilərəm?','Can I afford it?')}</h2>
+  <button class="btn" data-go="dashboard" id="firstBudget">${both('Əvvəlcə büdcəni təyin et','Set a budget first')}</button>
+  <div id="pricePanel">
+   <label for="priceNow">${both('Alış qiyməti','Purchase price')} (₼)</label>
+   <div class="price-line"><input type="text" id="priceNow" inputmode="decimal" maxlength="12" placeholder="0,00" autocomplete="off">
+   ${[20,50,100].map(n=>'<button data-price="'+n+'">'+n+' ₼</button>').join('')}</div>
+   <div class="focus-output" id="comparison" aria-live="polite"></div>
+   <p class="note">${both('Bu hesablamaya yalnız qeyd etdiyin xərclər və abunəliklər daxildir. Sınaq büdcəni dəyişmir.','Only recorded expenses and subscriptions are included. This preview does not change your budget.')}</p>
+   <button class="btn" id="recordPrice" hidden>${icon('plus')}${both('Xərc kimi əlavə et','Add as expense')}</button>
+  </div>`,true);
+ purchase.className='card focus-ui';
+ const price=$('priceNow');
+ const priceValue=()=>{
+  const raw=price.value.trim().replace(',','.');
+  return /^\d+(?:\.\d{1,2})?$/.test(raw)&&validAmount(+raw)?cents(+raw):0;
+ };
+ purchase.querySelectorAll('[data-price]').forEach(b=>b.onclick=()=>{price.value=b.dataset.price;compare();});
+ price.oninput=compare;
+ $('recordPrice').onclick=()=>{
+  const n=priceValue();
+  if(!n||state.needsBudget)return;
+  openExp();$('expAmount').value=(n/100).toFixed(2);$('expName').focus();
+ };
+ $('expenseForm').addEventListener('submit',()=>{if(!$('expenseModal').open){price.value='';compare();}});
+ function compare(){
+  const unset=!!state.needsBudget;
+  tryBuy.hidden=unset;$('firstBudget').hidden=!unset;$('pricePanel').hidden=unset;
+  if(unset)return;
+  const m=metrics(),n=priceValue(),before=dailyPlan(m),after=dailyPlan(m,n);
+  const result=$('comparison');
+  $('recordPrice').hidden=!n;
+  if(!n&&price.value.trim()){result.textContent=at('0,01–100 000 000 ₼ arası qiymət yaz.','Enter a price from 0.01 to 100,000,000 AZN.');return;}
+  const row=(label,value)=>'<div><span>'+label+'</span><b>'+value+'</b></div>';
+  const short=after.free<0;
+  result.innerHTML=row(at('Abunəliklər üçün ayrılıb','Reserved for bills'),money(m.up))+
+   row(at('Alışdan əvvəl qalıq','Before purchase'),money(before.free/100))+
+   (n?row(at('Alışdan sonra qalıq','After purchase'),money(after.free/100)):'')+
+   '<div class="pace"><span>'+at('Gündəlik büdcə','Daily budget')+' · '+after.days+at(' gün',' days')+'</span><b>'+money(before.pace/100)+(n?' → '+money(after.pace/100):'')+'</b></div>'+
+   (n||short?'<p class="verdict '+(short?'short':'')+'">'+(short?at('Büdcədə çatışmayan məbləğ','Budget shortfall')+' · '+money(-after.free/100):after.free===0?at('Bu alışdan sonra büdcədə pul qalmır.','This purchase uses your entire remaining budget.'):at('Alış qeyd etdiyin büdcəyə sığır.','This fits your recorded budget.'))+'</p>':'');
+ }
+ const report=$('view-analytics');
+ const trend=ui(report,'div','trend','',true);trend.className='card focus-output';
+ function compareMonths(){
+  const d=dateOf(today()),y=d.getFullYear(),mo=d.getMonth();
+  const last=new Date(y,mo-1,1,12),end=Math.min(d.getDate(),daysIn(last.getFullYear(),last.getMonth()));
+  const period=date=>state.expenses.filter(x=>x.date.slice(0,7)===iso(date).slice(0,7)&&+x.date.slice(8)<=end);
+  const prev=period(last),now=period(d);
+  trend.hidden=!prev.length;
+  if(!prev.length)return;
+  const diff=cents(sum(now))-cents(sum(prev));
+  trend.innerHTML='<h2>'+at('Ayın ilk ','First ')+end+at(' günü',' days')+'</h2><p>'+at('Keçən ay','Last month')+' '+money(sum(prev))+' → '+at('bu ay','this month')+' '+money(sum(now))+'</p><b>'+(diff===0?at('Dəyişiklik yoxdur','No change'):money(Math.abs(diff)/100)+(diff>0?at(' çox',' more'):at(' az',' less')))+'</b>';
+ }
+ const chat=$('chatLog').closest('.card');
+ chat.classList.add('focus-chat');
+ const settings=$('view-settings');
+ const links=ui(settings,'div','focusLinks',[
+  ['expenses','list','Xərclər','Expenses'],['subscriptions','repeat','Abunəliklər','Subscriptions'],['alerts','bell','Bildirişlər','Alerts']
+ ].map(r=>navButton(r,false)).join(''),true);links.className='focus-ui';
+ const launch=ui(side,'button','snFull',icon('list')+both('Bütün alətlər','All tools'));
+ launch.className='focus-ui';
+ const back=ui(side,'button','snSimple',both('← İcmala qayıt','← Back to overview'));
+ back.className='focus-ui';
+ $('snNav').before(back);
+ const advanced=ui(settings,'details','otherTools','<summary>'+both('Əlavə alətlər','More tools')+'</summary>');advanced.className='card focus-ui';
+ const oldTools=ui(advanced,'div','focusTools');
+ for(const el of $('snNav').querySelectorAll('button')){
+  const id=el.dataset.view;
+  if(['life','planner','action','habits','future','connect','receipts'].includes(id)){
+   const b=document.createElement('button');b.dataset.go=id;b.textContent=el.textContent.trim();oldTools.append(b);
+  }
+ }
+ const analysis=ui(assistant,'details','moreAnalysis','<summary>'+both('Ətraflı təhlil','Detailed analysis')+'</summary>');
+ analysis.className='focus-ui card';
+ for(const el of [...assistant.children]){
+  if(el===purchase||el===analysis||el.contains(chat)||el.matches('.hero,.aurora-outline'))continue;
+  analysis.append(el);
+ }
+ analysis.prepend($('scenarioResult').closest('.card'));
+ chat.parentElement.classList.add('focus-single');
+ const goals=ui(report,'details','focusGoals','<summary>'+both('Yığım hədəfləri','Savings goals')+'</summary>');
+ goals.className='card focus-ui';
+ const goalCard=$('v3GoalForm').closest('.card');
+ const goalHome=document.createComment('goal slot');goalCard.before(goalHome);
+ // The separate tools workspace never changes the default landing page or the data.
+ const everydayDock=prismDock.innerHTML;
+ const assistantParts=[...assistant.children];
+ function workspace(expanded){
+  simple=!expanded;
+  root.classList.toggle('day-simple',simple);
+  closePrefs();snSetMobileMenu(false);
+  prismDock.innerHTML=simple?everydayDock:legacyDock;
+  if(expanded){
+   copy.append(quick,chips);chips.innerHTML=examples;check.innerHTML=originalCheck;
+   options.forEach((el,i)=>slots[i].after(el));
+   for(const el of [...analysis.children])if(el.tagName!=='SUMMARY')assistant.append(el);
+   chat.parentElement.append($('scenarioResult').closest('.card'));
+   chat.parentElement.classList.remove('focus-single');
+   if(goalCard.parentNode===goals)goalHome.after(goalCard);
+  }else{
+   entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
+   for(const el of [...assistant.children])if(!assistantParts.includes(el))analysis.append(el);
+   analysis.prepend($('scenarioResult').closest('.card'));
+   chat.parentElement.classList.add('focus-single');
+   updateLabels();
+  }
+  try{history.replaceState(null,'',location.href.split('#')[0]+(expanded?'#tools':''));}catch{}
+  go('dashboard');
+ }
+ launch.onclick=()=>workspace(true);back.onclick=()=>workspace(false);
+ const toolsLink=ui(oldTools,'button','openWorkspace',both('Bütün alətlər','All tools'));
+ toolsLink.onclick=launch.onclick;
+ function refresh(){
+  if(!simple)return;
+  if(view==='analytics'){goals.append(goalCard);compareMonths();}
+  else if(goalCard.parentNode===goals)goalHome.after(goalCard);
+  if(view==='intelligence'||view==='settings'||view==='analytics')$('pageTitle').textContent=view==='intelligence'?at('Köməkçi','Assistant'):view==='settings'?at('Profil','Profile'):at('Hesabat','Report');
+  for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
+  updateBalance();recent();preview();compare();
+ }
  function updateLabels(){
+  alerts.setAttribute("aria-label",at("Bildirişlər","Alerts"));
   preferences.setAttribute('aria-label',at('Dil və görünüş','Language and appearance'));
   primary.setAttribute('aria-label',at('Əsas menyu','Main navigation'));
-  if(simple){
-   check.innerHTML=at('Yoxla','Review')+icon('arrow');
-   $('quickInput').placeholder=at('Məsələn, kofe 4,50','e.g. coffee 4.50');
-   subDock.innerHTML=icon('repeat')+'<span>'+at('Abunələr','Bills')+'</span>';
-  }
-  if(simple){updateBalance();recent();preview();}
+  prismDock.setAttribute('aria-label',primary.getAttribute('aria-label'));
+  if(!simple)return;
+  check.innerHTML=at('Yoxla','Review')+icon('arrow');
+  $('quickInput').placeholder=at('Məsələn, kofe 4,50','e.g. coffee 4.50');
+  refresh();
  }
- function showMode(){
-  root.classList.toggle('day-simple',simple);
-  $('snFull').setAttribute('aria-pressed',String(!simple));$('snSimple').setAttribute('aria-pressed',String(simple));
-  closePrefs();snSetMobileMenu(false);
-  if(simple){
-   entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
-  }else{
-   copy.append(quick,chips);chips.innerHTML=defaults;check.innerHTML=oldCheck;subDock.innerHTML=dockMarkup;
-   options.forEach((el,i)=>slots[i].after(el));
-   $('quickInput').placeholder=at('Məsələn, kofe 4 ₼','e.g. coffee 4 AZN');
-  }
-  updateLabels();
- }
- function choose(value){
-  if(simple===value)return;
-  simple=value;try{localStorage.setItem(key,simple?'simple':'full');}catch{}
-  showMode();render();
-  if(simple&&!routes.some(r=>r[0]===view))go('dashboard');
- }
- $('snSimple').onclick=()=>choose(true);$('snFull').onclick=()=>choose(false);
  snSetLanguage=lang=>{oldLanguage(lang);updateLabels();};
  let owner=state;
  render=()=>{
   oldRender();
-  if(owner!==state){owner=state;amount.value=String(state.budget);$('dayError').textContent='';}
-  for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
-  if(simple){
-   subDock.setAttribute('aria-current',view==='subscriptions'?'page':'false');
-   updateBalance();recent();preview();
-  }
+  if(owner!==state){owner=state;price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
+  refresh();
  };
- const dockState=prismDockState;
- prismDockState=v=>{dockState(v);if(simple)subDock.setAttribute('aria-current',v==='subscriptions'?'page':'false');};
- showMode();
+ updateLabels();
+ if(location.hash==='#tools')workspace(true);
 })();
 
 render();snStudioActivate(document.getElementById('view-dashboard'));if(storageOK)save();if(!storageOK)toast('Yerli yaddaş əlçatan deyil.',true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});

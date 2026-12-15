@@ -1,19 +1,15 @@
-/* Everyday view. The full workspace and secondary screens use the existing app. */
+/* Daily budget and purchase preview */
 :root{--day-accent:#5145bf;--day-pale:#eeecff;--day-ink:#393477}
 html[data-sn-theme=dark]{--day-pale:#31315a;--day-ink:#dedaff}
-html[lang=en] :is(#dayMode,#dayNav,#dayEntry,#daySetup) [lang=az],
-html[lang=az] :is(#dayMode,#dayNav,#dayEntry,#daySetup) [lang=en],
+html[lang=en] :is(.prism-dock,#dayNav,#dayEntry,#daySetup,.focus-ui) [lang=az],
+html[lang=az] :is(.prism-dock,#dayNav,#dayEntry,#daySetup,.focus-ui) [lang=en],
 html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 .day-simple :is(#snNav,#snMobileMenu,.lumen-routebar,.footer,.aurora-trail),
 .day-simple #view-dashboard>:not(.hero,.dayLists,#dayEntry),
 .day-simple #view-dashboard .hero :is(.sn-hero-copy,.sn-motion),
 .day-simple :is(#view-expenses,#view-subscriptions,#view-settings,#view-analytics)>:is(.hero,.aurora-outline),
-.day-simple #view-settings>.card:last-child,
 .day-simple .main:has(#view-dashboard:not([hidden])) #newExpense,
 .day-simple .top #prismFind{display:none!important}
-#dayMode{display:flex;align-items:center;gap:3px;padding:4px;border-radius:13px;border:1px solid #ffffff24;background:#08122e54;flex:none;margin:0 4px 16px}
-#dayMode button{flex:1;padding:9px 8px;font-size:13px;color:#d3d9ee;font-weight:650;border-radius:9px;background:transparent}
-#dayMode button[aria-pressed=true]{background:#f2f3ff;color:#292650;box-shadow:0 4px 9px #060d2629}
 .day-simple .sidebar{background:linear-gradient(167deg,#22284f,#151e3c 48%,#16213c);padding-inline:19px}
 .day-simple .sidebar .brand{margin-bottom:25px;padding:6px 4px;font-size:24px}
 .day-simple .brand small{display:none}
@@ -22,7 +18,6 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 #dayNav button:hover{background:#ffffff16}
 #dayNav button[aria-current=page]{color:#282955;background:#e0e1ff;font-weight:700}
 #dayNav .icon{width:20px;height:20px}
-#dayNav #dayMore{border:1px solid #ffffff2e;margin-top:17px}
 .day-simple .main{max-width:1250px;margin-inline:auto;width:100%;padding:26px clamp(18px,3.3vw,56px) 45px}
 .day-simple .main .top{border:0;padding:0;margin-bottom:20px;align-items:center}
 .day-simple .top h1{font-size:clamp(24px,2vw,30px);letter-spacing:-1px}
@@ -92,12 +87,9 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 .day-simple :is(button,input,select):focus-visible{outline:3px solid #918bf2;outline-offset:2px}
 @media(max-width:1050px){.day-simple #view-dashboard .hero .coast{width:95%}#daySummary{width:53%}.day-simple .main{padding:20px}.day-simple #view-dashboard .dayLists{gap:13px}.day-simple #view-dashboard .dayLists>.card{padding:15px}}
 @media(max-width:850px){
- #dayMode{position:absolute;right:120px;top:6px;margin:0;border-radius:11px;gap:1px;padding:2px}
- #dayMode button{font-size:12px;padding:6px 10px;min-height:30px}
  .sidebar .brand small{display:none}
  .day-simple .sidebar{min-height:55px;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
  .day-simple .sidebar .brand{margin:0;padding:0;font-size:19px}
- .day-simple #dayMode{position:static}
  #dayNav{display:none}
  .day-simple .main{padding:16px 14px calc(90px + env(safe-area-inset-bottom,0px))}
  .day-simple .main .top{flex-direction:row;flex-wrap:nowrap;align-items:center;margin-bottom:13px}
@@ -143,8 +135,6 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 @media(max-width:395px){
  html:not(.day-simple) .sidebar .brand{font-size:15px;gap:5px;padding-right:0}
  html:not(.day-simple) .sidebar .logo{display:none}
- html:not(.day-simple) #dayMode{right:111px}
- html:not(.day-simple) #dayMode button{padding-inline:6px}
  #view-dashboard #dayEntry .examples button{font-size:11px;padding-inline:8px}
  #daySummary h2{font-size:20px}
  .day-presets button,.day-presets #snTryDemo{font-size:11px}
@@ -157,7 +147,6 @@ html:not(.day-simple) :is(#dayNav,#daySummary,#dayEntry,#dayPrefs,#dayOptions),
 @media(max-width:850px){
  .day-simple .shell .sidebar{flex-direction:row;flex-wrap:nowrap}
  .day-simple .shell .sidebar .brand{width:auto;flex:0 1 auto}
- .day-simple .shell .sidebar #dayMode{margin-left:auto}
 }
 #dayLimit{color-scheme:light;background:white!important;color:#232447!important}
 html[lang=az] #dayFromReport [lang=en],html[lang=en] #dayFromReport [lang=az],
@@ -166,3 +155,56 @@ html:not(.day-simple.day-unset) #dayFromReport,
 .day-simple.day-unset #view-analytics .card:has(#forecast) .tag{display:none!important}
 #dayFromReport{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.day-track i{animation:none}}
+
+
+.day-simple :is(#view-intelligence,#view-alerts,#view-receipts) > :is(.hero,.aurora-outline),.day-simple .side-bottom,.day-simple .nav-label,.day-simple #newExpense,.day-simple #infinityAi,.day-simple .focus-chat>.card-title .tag,.day-simple #view-settings>#aurora-jump-settings-3{display:none!important}
+#dayNav .prism-add{background:#a9f2db;color:#162247}
+.day-simple .sidebar .brand{margin-bottom:24px}
+#dayMath{margin:11px 0 0;color:#e4e6fe;font-size:13px}
+#dayMath summary,#otherTools summary,#moreAnalysis summary,#focusGoals summary{cursor:pointer;font-weight:650}
+#dayMath p{font-size:13px;color:white;margin:8px 0}
+#tryBuy{display:flex;justify-content:center;align-items:center;gap:8px;background:#d7faef;color:#142841;padding:10px 15px;border-radius:13px;font-size:14px;font-weight:700;min-height:42px;margin-top:15px}
+#tryBuy .icon,#focusReceipt .icon{width:17px;height:17px}
+#tryBuy .icon:last-child{margin-left:auto}
+#focusReceipt{background:none;color:var(--day-ink);display:flex;align-items:center;gap:4px;font-size:13px;font-weight:650;padding:6px 0}
+#dayEntry .day-head{gap:14px;flex-wrap:wrap}
+#dayEntry .day-head h2{margin-right:auto}
+#purchase h2,#trend h2{margin:0 0 15px;font-size:20px}
+#pricePanel label{font-size:13px;font-weight:600}
+.price-line,#focusLinks,#focusTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#focusLinks{margin-bottom:14px}
+.price-line{margin:7px 0 18px}
+.price-line input{font-size:22px;flex:1;width:100%;min-width:92px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--bg);padding:10px 12px}
+.price-line button,#focusLinks button,#focusTools button{border:1px solid var(--line);padding:10px 13px;border-radius:12px;min-height:42px;color:var(--day-ink);background:var(--paper);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.price-line button:hover,#focusLinks button:hover,#focusTools button:hover{box-shadow:inset 0 0 0 2px #8275d5}
+#comparison>div{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#comparison .pace b{color:var(--day-ink);font-size:17px}
+.verdict{background:#def8ec;color:#114e42;padding:12px;border-radius:12px;font-weight:650}
+.verdict.short{background:#ffeadc;color:#852d17}
+#view-intelligence .focus-single{display:block}
+#view-intelligence .focus-chat{min-width:0}
+#view-intelligence .chat-log{height:auto;min-height:72px;max-height:265px}
+#purchase,#trend{margin-bottom:16px}
+#otherTools,#moreAnalysis,#focusGoals{margin-top:16px}
+:is(#otherTools,#moreAnalysis,#focusGoals) summary{font-size:16px}
+:is(#otherTools,#moreAnalysis,#focusGoals)[open] summary{margin-bottom:16px}
+#moreAnalysis>.card{margin-bottom:16px}
+@media(max-width:850px){
+.day-simple .sidebar .brand{margin:0}
+#tryBuy{width:100%;margin-top:11px}
+#focusLinks button,.price-line button{font-size:12px;padding:8px}
+#focusLinks{gap:5px}
+#focusLinks button .icon{width:14px}
+.day-simple #dayBalance>strong{margin-bottom:27px}
+.day-simple #dayBalance .day-values b{font-size:13px}
+}
+@media(max-width:370px){#dayEntry .day-head{gap:7px}#dayEntry .day-head h2{font-size:15px}#dayManual,#focusReceipt{font-size:12px}.price-line{gap:4px}.price-line button{padding:6px}.day-simple #dayBalance .day-values b{font-size:12px}}
+#snFull,#snSimple{display:flex;align-items:center;justify-content:center;gap:8px;color:#d5d9ef;background:transparent;font-weight:600;font-size:13px;border-radius:12px;padding:12px}
+#snFull{margin-top:auto;justify-content:flex-start}
+#snFull:hover,#snSimple:hover{background:#ffffff19}
+#snSimple{border:1px solid #ffffff38;margin-bottom:12px}
+html:not(.day-simple) :is(#focusLinks,#purchase,#trend,#focusGoals,#otherTools,#moreAnalysis,#snFull),.day-simple #snSimple{display:none!important}
+@media(max-width:850px){.day-simple #snFull{display:none}#snSimple{position:absolute;right:103px;top:7px;padding:6px;min-height:34px;max-width:36vw;font-size:11px}}
+#recordPrice{margin-top:10px}
+#mobileAlerts{display:none}
+@media(max-width:850px){.day-simple #mobileAlerts{display:grid;place-items:center;background:#ffffff14;color:white;width:40px;height:40px;border-radius:13px;margin-left:auto}}

@@ -1,4 +1,4 @@
-/* The everyday view reuses the same state, account, forms and history as Full. */
+/* Everyday budget and purchase preview. No separate data store. */
 (()=>{
  const root=document.documentElement,side=document.querySelector('.sidebar');
  const ui=(parent,tag,id,markup='',first=false)=>{
@@ -7,36 +7,30 @@
   return el;
  };
  const both=(az,en)=>`<span lang="az">${az}</span><span lang="en">${en}</span>`;
- const key='spendnote.display.v1';
  let simple=true;
- try{simple=localStorage.getItem(key)!=='full';}catch{}
- const mode=ui(side,'div','dayMode',`<button id="snSimple" type="button">${both('Sadə','Simple')}</button><button id="snFull" type="button">${both('Tam','Full')}</button>`);
- $('snNav').before(mode);
+ const legacyDock=prismDock.innerHTML;
  const primary=ui(side,'nav','dayNav');
- const routes=[['dashboard','home','İcmal','Overview'],['expenses','list','Xərclər','Expenses'],['subscriptions','repeat','Abunəliklər','Subscriptions'],['analytics','chart','Hesabat','Reports'],['settings','settings','Ayarlar','Settings']];
- primary.innerHTML=routes.map(([id,symbol,az,en])=>`<button data-go="${id}">${icon(symbol)}${both(az,en)}</button>`).join('')+
- `<button id="dayMore">${icon('spark')}${both('Bütün alətlər','All tools')}</button>`;
- $('dayMore').onclick=prismOpenSearch;
+ const routes=[['dashboard','home','İcmal','Home'],['analytics','chart','Hesabat','Report'],['add','plus','Əlavə et','Add'],['intelligence','spark','Köməkçi','Assistant'],['settings','settings','Profil','Profile']];
+ const navButton=([id,symbol,az,en],mobile)=>`<button type="button" ${mobile?'data-prism-dock':'data-go'}="${id}" class="${id==='add'?'prism-add':''}">${icon(symbol)}${both(az,en)}</button>`;
+ primary.innerHTML=routes.map(r=>navButton(r,false)).join('');
+ prismDock.innerHTML=routes.map(r=>navButton(r,true)).join('');
+ function focusEntry(){go('dashboard');$('quickInput').focus({preventScroll:true});entry.scrollIntoView({block:'center'});}
+ primary.querySelector('[data-go=add]').onclick=e=>{e.stopPropagation();focusEntry();};
  const top=document.querySelector('.top-actions');
  const preferences=ui(top,'button','dayPrefs',icon('settings'));
  preferences.type='button';preferences.setAttribute('aria-expanded','false');
  const prefs=ui(top,'div','dayOptions');prefs.hidden=true;preferences.setAttribute('aria-controls',prefs.id);
  const options=[$('snLanguage'),$('v3Theme'),$('auroraMotionToggle')];
- const slots=options.map(el=>{const anchor=document.createComment('original location');el.before(anchor);return anchor;});
  function closePrefs(){prefs.hidden=true;preferences.setAttribute('aria-expanded','false');}
  preferences.onclick=()=>{prefs.hidden=!prefs.hidden;preferences.setAttribute('aria-expanded',String(!prefs.hidden));};
  document.addEventListener('click',e=>{if(!prefs.contains(e.target)&&!preferences.contains(e.target))closePrefs();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!prefs.hidden){closePrefs();preferences.focus();}});
- const subDock=prismDock.querySelector('[data-prism-dock=action]');
- const dockMarkup=subDock.innerHTML;
- subDock.addEventListener('click',e=>{if(simple){e.stopPropagation();go('subscriptions');}});
- // Keep the original illustration and expense form. Move only their visible positions.
  const hero=coastHome.querySelector('.hero'),copy=hero.querySelector('.sn-hero-copy');
  const summary=ui(hero,'div','daySummary');
  const entry=ui(coastHome,'section','dayEntry',`<div class="day-head"><h2>${both('Xərc əlavə et','Add an expense')}</h2><button id="dayManual">${icon('edit')}${both('Əllə yaz','Enter manually')}</button></div>`);
  hero.after(entry);
  const quick=$('quickForm'),chips=copy.querySelector('.examples'),check=quick.querySelector('[type=submit]');
- const oldCheck=check.innerHTML,defaults=chips.innerHTML;
+
  const startFromReport=ui($('forecast').parentElement,'button','dayFromReport',both('Büdcəni təyin et','Set your budget'));
  startFromReport.className='btn';startFromReport.onclick=()=>{go('dashboard');amount.focus();};
  const hint=ui(entry,'div','dayHint');hint.setAttribute('aria-live','polite');
@@ -62,15 +56,15 @@
    $('daySpent').textContent=used?at('Bu ay xərcləmisən','Spent this month')+' · '+money(used):'';
    return;
   }
-  const m=metrics(),used=m.used,left=m.remaining,over=left<0;
-  const pct=Math.min(100,Math.round(100*used/state.budget));
-  const planned=sum(m.xs.filter(x=>x.date>today()));
-  balance.innerHTML=`<div class="day-balance-title">${over?at('Büdcədən artıq','Over budget'):at('Bu ay qalıb','Left this month')}
+  const m=metrics(),{free,days,pace}=dailyPlan(m),over=free<0;
+  const open=$('dayMath')?.open;
+  balance.innerHTML=`<div class="day-balance-title">${over?at('Büdcə çatışmazlığı','Budget shortfall'):at('Gündəlik büdcə','Daily budget')}
    <button id="dayEdit">${icon('edit')}${at('Dəyiş','Edit')}</button></div>
-   <strong>${money(Math.abs(left))}</strong>
-   <div class="day-track" aria-hidden="true"><i style="width:${pct}%;background:${over?'#ff9878':'#90eccf'}"></i></div>
-   <div class="day-values"><span>${at('Xərclər','Expenses')} <b>${money(used)}</b></span><span>${at('Büdcə','Budget')} <b>${money(state.budget)}</b></span></div>
-   ${planned?'<small>'+at('Gələcək tarixli xərclər də daxildir','Includes future expenses')+' · '+money(planned)+'</small>':''}`;
+   <strong>${money(over?-free/100:pace/100)}</strong>
+   <div class="day-track" aria-hidden="true"><i style="width:${Math.min(100,100*(m.used+m.up)/state.budget)}%;background:${over?'#ff9878':'#90eccf'}"></i></div>
+   <div class="day-values"><span>${at('Aylıq büdcə','Budget')} <b>${money(state.budget)}</b></span><span>${at('Qeyd edilib','Recorded')} <b>${money(m.used)}</b></span><span>${at('Ödəniləcək','Bills due')} <b>${money(m.up)}</b></span></div>
+   <details id="dayMath" ${open?'open':''}><summary>${over?at('Necə hesablanır?','How is this calculated?'):money(free/100)+at(' qalıb · ',' left · ')+days+at(' gün',' days')}</summary>
+   <p>${at('Büdcədən bu aya yazılan bütün xərclər və ayın sonunadək ödənilməli abunəliklər çıxılır. Müsbət qalıq bu gün daxil qalan günlərə bölünür. Yalnız qeydlərinə əsaslanır.','The budget excludes all entries dated this month and unpaid subscriptions due through month-end. A positive balance is divided over the days left, including today. Based only on your entries.')}</p></details>`;
   $('dayEdit').onclick=()=>$('snBudgetEdit').click();
  }
  setup.addEventListener('click',e=>{
@@ -166,48 +160,161 @@
   },{once:true});
  },true);
  const oldLanguage=snSetLanguage,oldRender=render;
+ // All arithmetic is in qəpik. Never round an allowance up.
+ function dailyPlan(m,price=0){
+  const days=m.total-m.elapsed+1;
+  const free=cents(m.remaining)-cents(m.up)-price;
+  return {days,free,pace:Math.floor(Math.max(0,free)/days)};
+ }
+ root.classList.add('day-simple');
+ closePrefs();snSetMobileMenu(false);
+ const slots=options.map(el=>{const anchor=document.createComment('control');el.before(anchor);return anchor;});
+ const examples=chips.innerHTML,originalCheck=check.innerHTML;
+ entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
+ const receipt=ui(entry.querySelector('.day-head'),'button','focusReceipt',icon('list')+both('Çek','Receipt'));
+ receipt.dataset.go='receipts';
+ const alerts=ui(side,"button","mobileAlerts",icon("bell"));alerts.dataset.go="alerts";
+ const tryBuy=ui(summary,'button','tryBuy',icon('spark')+both('Bunu ala bilərəm?','Can I afford it?')+icon('arrow'));
+ tryBuy.className='focus-ui';
+ tryBuy.onclick=()=>{go('intelligence');$('priceNow').focus({preventScroll:true});};
+ const assistant=$('view-intelligence');
+ const purchase=ui(assistant,'section','purchase',`
+  <h2>${both('Bunu ala bilərəm?','Can I afford it?')}</h2>
+  <button class="btn" data-go="dashboard" id="firstBudget">${both('Əvvəlcə büdcəni təyin et','Set a budget first')}</button>
+  <div id="pricePanel">
+   <label for="priceNow">${both('Alış qiyməti','Purchase price')} (₼)</label>
+   <div class="price-line"><input type="text" id="priceNow" inputmode="decimal" maxlength="12" placeholder="0,00" autocomplete="off">
+   ${[20,50,100].map(n=>'<button data-price="'+n+'">'+n+' ₼</button>').join('')}</div>
+   <div class="focus-output" id="comparison" aria-live="polite"></div>
+   <p class="note">${both('Bu hesablamaya yalnız qeyd etdiyin xərclər və abunəliklər daxildir. Sınaq büdcəni dəyişmir.','Only recorded expenses and subscriptions are included. This preview does not change your budget.')}</p>
+   <button class="btn" id="recordPrice" hidden>${icon('plus')}${both('Xərc kimi əlavə et','Add as expense')}</button>
+  </div>`,true);
+ purchase.className='card focus-ui';
+ const price=$('priceNow');
+ const priceValue=()=>{
+  const raw=price.value.trim().replace(',','.');
+  return /^\d+(?:\.\d{1,2})?$/.test(raw)&&validAmount(+raw)?cents(+raw):0;
+ };
+ purchase.querySelectorAll('[data-price]').forEach(b=>b.onclick=()=>{price.value=b.dataset.price;compare();});
+ price.oninput=compare;
+ $('recordPrice').onclick=()=>{
+  const n=priceValue();
+  if(!n||state.needsBudget)return;
+  openExp();$('expAmount').value=(n/100).toFixed(2);$('expName').focus();
+ };
+ $('expenseForm').addEventListener('submit',()=>{if(!$('expenseModal').open){price.value='';compare();}});
+ function compare(){
+  const unset=!!state.needsBudget;
+  tryBuy.hidden=unset;$('firstBudget').hidden=!unset;$('pricePanel').hidden=unset;
+  if(unset)return;
+  const m=metrics(),n=priceValue(),before=dailyPlan(m),after=dailyPlan(m,n);
+  const result=$('comparison');
+  $('recordPrice').hidden=!n;
+  if(!n&&price.value.trim()){result.textContent=at('0,01–100 000 000 ₼ arası qiymət yaz.','Enter a price from 0.01 to 100,000,000 AZN.');return;}
+  const row=(label,value)=>'<div><span>'+label+'</span><b>'+value+'</b></div>';
+  const short=after.free<0;
+  result.innerHTML=row(at('Abunəliklər üçün ayrılıb','Reserved for bills'),money(m.up))+
+   row(at('Alışdan əvvəl qalıq','Before purchase'),money(before.free/100))+
+   (n?row(at('Alışdan sonra qalıq','After purchase'),money(after.free/100)):'')+
+   '<div class="pace"><span>'+at('Gündəlik büdcə','Daily budget')+' · '+after.days+at(' gün',' days')+'</span><b>'+money(before.pace/100)+(n?' → '+money(after.pace/100):'')+'</b></div>'+
+   (n||short?'<p class="verdict '+(short?'short':'')+'">'+(short?at('Büdcədə çatışmayan məbləğ','Budget shortfall')+' · '+money(-after.free/100):after.free===0?at('Bu alışdan sonra büdcədə pul qalmır.','This purchase uses your entire remaining budget.'):at('Alış qeyd etdiyin büdcəyə sığır.','This fits your recorded budget.'))+'</p>':'');
+ }
+ const report=$('view-analytics');
+ const trend=ui(report,'div','trend','',true);trend.className='card focus-output';
+ function compareMonths(){
+  const d=dateOf(today()),y=d.getFullYear(),mo=d.getMonth();
+  const last=new Date(y,mo-1,1,12),end=Math.min(d.getDate(),daysIn(last.getFullYear(),last.getMonth()));
+  const period=date=>state.expenses.filter(x=>x.date.slice(0,7)===iso(date).slice(0,7)&&+x.date.slice(8)<=end);
+  const prev=period(last),now=period(d);
+  trend.hidden=!prev.length;
+  if(!prev.length)return;
+  const diff=cents(sum(now))-cents(sum(prev));
+  trend.innerHTML='<h2>'+at('Ayın ilk ','First ')+end+at(' günü',' days')+'</h2><p>'+at('Keçən ay','Last month')+' '+money(sum(prev))+' → '+at('bu ay','this month')+' '+money(sum(now))+'</p><b>'+(diff===0?at('Dəyişiklik yoxdur','No change'):money(Math.abs(diff)/100)+(diff>0?at(' çox',' more'):at(' az',' less')))+'</b>';
+ }
+ const chat=$('chatLog').closest('.card');
+ chat.classList.add('focus-chat');
+ const settings=$('view-settings');
+ const links=ui(settings,'div','focusLinks',[
+  ['expenses','list','Xərclər','Expenses'],['subscriptions','repeat','Abunəliklər','Subscriptions'],['alerts','bell','Bildirişlər','Alerts']
+ ].map(r=>navButton(r,false)).join(''),true);links.className='focus-ui';
+ const launch=ui(side,'button','snFull',icon('list')+both('Bütün alətlər','All tools'));
+ launch.className='focus-ui';
+ const back=ui(side,'button','snSimple',both('← İcmala qayıt','← Back to overview'));
+ back.className='focus-ui';
+ $('snNav').before(back);
+ const advanced=ui(settings,'details','otherTools','<summary>'+both('Əlavə alətlər','More tools')+'</summary>');advanced.className='card focus-ui';
+ const oldTools=ui(advanced,'div','focusTools');
+ for(const el of $('snNav').querySelectorAll('button')){
+  const id=el.dataset.view;
+  if(['life','planner','action','habits','future','connect','receipts'].includes(id)){
+   const b=document.createElement('button');b.dataset.go=id;b.textContent=el.textContent.trim();oldTools.append(b);
+  }
+ }
+ const analysis=ui(assistant,'details','moreAnalysis','<summary>'+both('Ətraflı təhlil','Detailed analysis')+'</summary>');
+ analysis.className='focus-ui card';
+ for(const el of [...assistant.children]){
+  if(el===purchase||el===analysis||el.contains(chat)||el.matches('.hero,.aurora-outline'))continue;
+  analysis.append(el);
+ }
+ analysis.prepend($('scenarioResult').closest('.card'));
+ chat.parentElement.classList.add('focus-single');
+ const goals=ui(report,'details','focusGoals','<summary>'+both('Yığım hədəfləri','Savings goals')+'</summary>');
+ goals.className='card focus-ui';
+ const goalCard=$('v3GoalForm').closest('.card');
+ const goalHome=document.createComment('goal slot');goalCard.before(goalHome);
+ // The separate tools workspace never changes the default landing page or the data.
+ const everydayDock=prismDock.innerHTML;
+ const assistantParts=[...assistant.children];
+ function workspace(expanded){
+  simple=!expanded;
+  root.classList.toggle('day-simple',simple);
+  closePrefs();snSetMobileMenu(false);
+  prismDock.innerHTML=simple?everydayDock:legacyDock;
+  if(expanded){
+   copy.append(quick,chips);chips.innerHTML=examples;check.innerHTML=originalCheck;
+   options.forEach((el,i)=>slots[i].after(el));
+   for(const el of [...analysis.children])if(el.tagName!=='SUMMARY')assistant.append(el);
+   chat.parentElement.append($('scenarioResult').closest('.card'));
+   chat.parentElement.classList.remove('focus-single');
+   if(goalCard.parentNode===goals)goalHome.after(goalCard);
+  }else{
+   entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
+   for(const el of [...assistant.children])if(!assistantParts.includes(el))analysis.append(el);
+   analysis.prepend($('scenarioResult').closest('.card'));
+   chat.parentElement.classList.add('focus-single');
+   updateLabels();
+  }
+  try{history.replaceState(null,'',location.href.split('#')[0]+(expanded?'#tools':''));}catch{}
+  go('dashboard');
+ }
+ launch.onclick=()=>workspace(true);back.onclick=()=>workspace(false);
+ const toolsLink=ui(oldTools,'button','openWorkspace',both('Bütün alətlər','All tools'));
+ toolsLink.onclick=launch.onclick;
+ function refresh(){
+  if(!simple)return;
+  if(view==='analytics'){goals.append(goalCard);compareMonths();}
+  else if(goalCard.parentNode===goals)goalHome.after(goalCard);
+  if(view==='intelligence'||view==='settings'||view==='analytics')$('pageTitle').textContent=view==='intelligence'?at('Köməkçi','Assistant'):view==='settings'?at('Profil','Profile'):at('Hesabat','Report');
+  for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
+  updateBalance();recent();preview();compare();
+ }
  function updateLabels(){
+  alerts.setAttribute("aria-label",at("Bildirişlər","Alerts"));
   preferences.setAttribute('aria-label',at('Dil və görünüş','Language and appearance'));
   primary.setAttribute('aria-label',at('Əsas menyu','Main navigation'));
-  if(simple){
-   check.innerHTML=at('Yoxla','Review')+icon('arrow');
-   $('quickInput').placeholder=at('Məsələn, kofe 4,50','e.g. coffee 4.50');
-   subDock.innerHTML=icon('repeat')+'<span>'+at('Abunələr','Bills')+'</span>';
-  }
-  if(simple){updateBalance();recent();preview();}
+  prismDock.setAttribute('aria-label',primary.getAttribute('aria-label'));
+  if(!simple)return;
+  check.innerHTML=at('Yoxla','Review')+icon('arrow');
+  $('quickInput').placeholder=at('Məsələn, kofe 4,50','e.g. coffee 4.50');
+  refresh();
  }
- function showMode(){
-  root.classList.toggle('day-simple',simple);
-  $('snFull').setAttribute('aria-pressed',String(!simple));$('snSimple').setAttribute('aria-pressed',String(simple));
-  closePrefs();snSetMobileMenu(false);
-  if(simple){
-   entry.insertBefore(quick,hint);entry.append(chips);options.forEach(el=>prefs.append(el));
-  }else{
-   copy.append(quick,chips);chips.innerHTML=defaults;check.innerHTML=oldCheck;subDock.innerHTML=dockMarkup;
-   options.forEach((el,i)=>slots[i].after(el));
-   $('quickInput').placeholder=at('Məsələn, kofe 4 ₼','e.g. coffee 4 AZN');
-  }
-  updateLabels();
- }
- function choose(value){
-  if(simple===value)return;
-  simple=value;try{localStorage.setItem(key,simple?'simple':'full');}catch{}
-  showMode();render();
-  if(simple&&!routes.some(r=>r[0]===view))go('dashboard');
- }
- $('snSimple').onclick=()=>choose(true);$('snFull').onclick=()=>choose(false);
  snSetLanguage=lang=>{oldLanguage(lang);updateLabels();};
  let owner=state;
  render=()=>{
   oldRender();
-  if(owner!==state){owner=state;amount.value=String(state.budget);$('dayError').textContent='';}
-  for(const b of primary.querySelectorAll('[data-go]'))b.setAttribute('aria-current',b.dataset.go===view?'page':'false');
-  if(simple){
-   subDock.setAttribute('aria-current',view==='subscriptions'?'page':'false');
-   updateBalance();recent();preview();
-  }
+  if(owner!==state){owner=state;price.value='';amount.value=String(state.budget);$('dayError').textContent='';}
+  refresh();
  };
- const dockState=prismDockState;
- prismDockState=v=>{dockState(v);if(simple)subDock.setAttribute('aria-current',v==='subscriptions'?'page':'false');};
- showMode();
+ updateLabels();
+ if(location.hash==='#tools')workspace(true);
 })();

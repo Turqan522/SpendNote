@@ -1,4 +1,4 @@
-# SpendNote 7.4 — AZ / EN
+# SpendNote 7.5 — AZ / EN
 
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
@@ -12,9 +12,13 @@ For an encrypted offline profile choose **Cihaz profilini aç**. On a standalone
 
 ## Quick start
 
-Open `index.html` in Chrome or Edge. New profiles start with no transactions. In **Sadə / Simple**, set your monthly budget (600 AZN is the editable default). Type a short note such as “kofe 4,50”, review the suggested amount and category, then save. Tap a recent transaction to edit it, or a suggestion to repeat it. A new single expense can be undone for seven seconds while the budget is unchanged.
+Open `index.html` in Chrome or Edge. New profiles start with no transactions. Set your monthly budget (600 AZN is the editable default). Type a short note such as “kofe 4,50”, review the suggested amount and category, then save. Tap a recent transaction to edit it, or a suggestion to repeat it. A new single expense can be undone for seven seconds while the budget is unchanged.
 
-To explore with sample data, choose **Nümunəyə bax / Try a demo** from an untouched guest profile. **Tam / Full** restores the complete workspace. Both views share the same records and the view preference is remembered on this device. Use the gear next to sign-in to switch languages and appearance in Simple mode.
+To explore with sample data, choose **Nümunəyə bax / Try a demo** from an untouched guest profile. The five main actions are Home, Report, Add, Assistant and Profile. The gear changes language and appearance. More tools are under Profile or at the foot of the desktop sidebar.
+
+**Can I afford it?** previews a purchase without saving it. The daily amount is the budget less recorded monthly expenses and outstanding subscriptions due by month-end, divided by days remaining including today and rounded down to cents. Savings goals are tracked separately. Mark a subscription paid using its own Pay button. This is a planning estimate based on your entries.
+
+[Azərbaycan bazarı və ilk 30 gün üçün sınaq planı](docs/BAZAR-AZ.md)
 
 Data is saved per browser origin in localStorage. Export a JSON backup before changing origins or clearing browser storage.
 
@@ -30,7 +34,7 @@ Personalized ML fits a shrinkage weekday model on up to 90 recorded days, exclud
 
 ## Bilingual interface 6.1 — Azerbaijani / English
 
-Use AZ / EN under the gear in Simple mode or directly in the top bar in Full mode. The choice persists in a separate localStorage key; language changes preserve financial records, entered form values, category IDs and all existing video/motion functionality. The English dictionary covers navigation, common forms, main panels, labels, validation and many generated messages across the 14 views and six Savings Lab tabs. English natural-language expense entry supports numeric AZN amounts, common date words and existing categories. Local English Copilot covers common finance intents using the existing calculation engines. Optional local LLM output, user-entered names/notes, exported reports, external browser services and less-common generated messages may remain in their original language. No cloud translation service is used; amounts remain AZN. `dev/i18n-en.js` and `dev/i18n.js` are reference source copies; inline HTML is the runtime. See CI for the actual bilingual regression results.
+Use AZ / EN under the gear or in the top bar of All tools. The choice persists in a separate localStorage key; language changes preserve financial records, entered form values, category IDs and all existing video/motion functionality. The English dictionary covers navigation, common forms, main panels, labels, validation and many generated messages across the 14 views and six Savings Lab tabs. English natural-language expense entry supports numeric AZN amounts, common date words and existing categories. Local English Copilot covers common finance intents using the existing calculation engines. Optional local LLM output, user-entered names/notes, exported reports, external browser services and less-common generated messages may remain in their original language. No cloud translation service is used; amounts remain AZN. `dev/i18n-en.js` and `dev/i18n.js` are reference source copies; inline HTML is the runtime. See CI for the actual bilingual regression results.
 
 ## Infinity 6.0 — cinematic composition
 
