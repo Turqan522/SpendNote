@@ -1,5 +1,24 @@
 # SpendNote 7.8 — AZ / EN
 
+## SpendNote · recurring costs and everyday expenses
+
+[**Launch the demo ↗**](https://turqan522.github.io/SpendNote/) · [Screenshot](preview.jpg)
+
+A low daily spend can hide subscription commitments later in the month. My contribution focuses on turning short expense descriptions into a budget view and tracking recurring payments.
+
+<details>
+<summary>Demo walkthrough, architecture and limitations</summary>
+
+![SpendNote · recurring costs and everyday expenses screenshot](preview.jpg)
+
+**Inputs and exploration** · The demo uses guest inputs. Try a small purchase and a recurring expense, then compare recorded spending with upcoming obligations. No customer dataset or measured savings claim is used.
+
+**System architecture** · Short entry → category and amount → expense ledger → subscription timeline → budget summary.
+
+**Results and evaluation** · The overview helps separate amounts spent from scheduled payments. Missing entries and misclassified purchases can distort projections. A next evaluation would compare parsed categories with manually labeled Azerbaijani expense descriptions.
+
+</details>
+
 > Kiçik xərclər, böyük fərq. — Explainable, privacy-first personal budgeting.
 
 Azerbaijani-first personal finance platform: short expense descriptions become structured records, subscriptions are monitored, and month-end budget risk is estimated. Guest budgeting works offline. Hosted email sign-in uses Firebase Authentication.
@@ -277,3 +296,4 @@ git push -u origin main
 ```
 
 Alternatively use GitHub CLI after authentication and committing: `gh repo create SpendNote --public --source=. --remote=origin --push` (public source visibility; choose `--private` if desired). For static hosting, enable GitHub Pages under Settings → Pages → Deploy from a branch → main → / (root). Do not commit personal budget exports.
+
